@@ -1,0 +1,12 @@
+node_modules/
+graphify-out/
+.claude/
+.DS_Store
+
+# Impeccable working material (keep config.json, design.json and surfaces/)
+.impeccable/questions/
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/reference/
+.impeccable/hook.cache.json
+.impeccable/config.local.json

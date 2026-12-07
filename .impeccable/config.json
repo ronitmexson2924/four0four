@@ -1,0 +1,47 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "graphify-out/graph.html"
+        ],
+        "createdAt": "2026-12-07T11:47:16.579Z",
+        "reason": "Claude: tool-generated graphify visualization, not project UI; regenerated on every graphify export so edits would be overwritten"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "graphify-out/graph.html"
+        ],
+        "createdAt": "2026-12-07T11:47:16.594Z",
+        "reason": "Claude: tool-generated graphify visualization, not project UI; regenerated on every graphify export so edits would be overwritten"
+      },
+      {
+        "rule": "overused-font",
+        "value": "plus jakarta sans",
+        "createdAt": "2026-12-07T12:31:57.529Z",
+        "reason": "Claude: font was already the project's chosen face before this session and matches the geometric sans in the user's reference video (docs/this_is_the_current_landing_pa.mp4)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-07T12:31:57.544Z",
+        "reason": "Claude: warm grey studio background is reproduced from the user's reference video, which the user asked to match"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-07T13:16:01.422Z",
+        "reason": "Claude: Inter is SkillMantle's existing brand font, read from skillmantle.com's computed styles; this page is built for that site"
+      }
+    ]
+  }
+}

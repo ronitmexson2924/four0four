@@ -1,38 +1,47 @@
 /* ==========================================================================
-   SkillSpring 3D Landing Page Stylesheet
-   Design System & Layout Architecture
+   SkillMantle landing: one piece of matte black silk, stitched with graphite
+   channels, with one gold cord through it. The 3D laptop journey, then the
+   site sections. Purple is the action; gold is the cord; yellow is the logo.
    ========================================================================== */
 
 :root {
-  /* Color Palette */
-  --bg-primary: #F4F3ED;
-  --bg-secondary: #EBEAE3;
-  --bg-card: #FFFFFF;
-  
-  --text-main: #1C1D21;
-  --text-muted: #6B6D76;
-  --text-light: #90929C;
+  /* Material */
+  --silk: #0B0B0D;
+  --silk-raised: #111114;
+  --silk-deep: #08080A;
+  --graphite: #2B2E33;
+  --seam: rgba(122, 128, 140, 0.38);
+  --seam-soft: rgba(122, 128, 140, 0.22);
+  --slate: #4A515B;
+  --gold: #D4AF37;
+  --gold-light: #E9CF7A;
+  --gold-deep: #9C7C1E;
 
-  --accent-purple: #7C5CFC;
-  --accent-purple-light: #ECE7FF;
-  --accent-dark: #1E1F24;
-  --accent-orange: #FF9F43;
-  --accent-mint: #2ECC71;
+  /* Text */
+  --ivory: #EDE8DC;
+  --text: #C4C2BB;
+  --muted: #90949C;
 
-  /* Typography */
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-heading: 'Plus Jakarta Sans', sans-serif;
-  --font-mono: 'Space Grotesk', monospace;
+  /* Action */
+  --purple: #6E5BF0;
+  --purple-hover: #7F6EF5;
+  --purple-deep: #5A42DC;
 
-  /* Elevation & Glassmorphism */
-  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.03);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 20px 48px rgba(0, 0, 0, 0.1);
-  --glass-bg: rgba(255, 255, 255, 0.75);
-  --glass-border: 1px solid rgba(255, 255, 255, 0.8);
+  /* The drawcord: a two-strand braid in flat gold tones, as a repeating tile */
+  --cord: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='3'%3E%3Crect width='6' height='3' fill='%239c7c1e'/%3E%3Cpath d='M-1 3.5L2.5 -.5M2 3.5L5.5 -.5M5 3.5L8.5 -.5' stroke='%23d4af37' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x left center;
+  --cord-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='6'%3E%3Crect width='3' height='6' fill='%239c7c1e'/%3E%3Cpath d='M-.5 -1L3.5 2.5M-.5 2L3.5 5.5M-.5 5L3.5 8.5' stroke='%23d4af37' stroke-width='1.5'/%3E%3C/svg%3E") repeat-y center top;
+  /* The cord stop: a flat gold barrel with a stitched band at each end */
+  --barrel: linear-gradient(90deg, #7d6318 0 1px, var(--gold) 1px calc(100% - 1px), #7d6318 calc(100% - 1px));
+  --barrel-bands: linear-gradient(180deg, transparent 2px, rgba(60, 46, 10, 0.55) 2px 3px, transparent 3px calc(100% - 3px), rgba(60, 46, 10, 0.55) calc(100% - 3px) calc(100% - 2px), transparent calc(100% - 2px));
+  /* Stitched seams: dashed graphite thread */
+  --seam-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='1'%3E%3Crect width='6' height='1' fill='%237a808c' fill-opacity='.42'/%3E%3C/svg%3E");
+  --seam-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='12'%3E%3Crect width='1' height='6' fill='%237a808c' fill-opacity='.42'/%3E%3C/svg%3E");
+
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --nav-h: 68px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Reset & Global Defaults */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -40,609 +49,1313 @@
 }
 
 html {
-  scroll-behavior: auto; /* Lenis handles smooth scroll */
   font-size: 16px;
-  background-color: var(--bg-primary);
-  color: var(--text-main);
+  background: var(--silk);
+  color: var(--text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+  scrollbar-color: var(--graphite) var(--silk);
+  caret-color: var(--gold);
 }
 
 body {
   overflow-x: hidden;
-  position: relative;
+  background: var(--silk);
 }
 
-/* Typography Defaults */
-h1, h2, h3, h4 {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--silk); }
+::-webkit-scrollbar-thumb { background: var(--graphite); border: 2px solid var(--silk); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: var(--slate); }
+
+h1, h2, h3 {
+  color: var(--ivory);
+  text-wrap: balance;
+}
+
+/* The display voice: Inter, light, uppercase, tailored with wide tracking */
+h1, h2 {
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  line-height: 1.16;
+}
+
+h3 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  line-height: 1.4;
 }
 
 p {
-  line-height: 1.6;
-  color: var(--text-muted);
+  line-height: 1.65;
+  color: var(--text);
+  text-wrap: pretty;
 }
 
 a {
-  text-decoration: none;
   color: inherit;
+  text-decoration: none;
 }
 
-/* Containers */
+ul, ol {
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--silk);
+}
+
+a:focus-visible,
+summary:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+  border-radius: 2px;
+}
+
 .container {
-  max-width: 1240px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 32px;
+}
+
+/* A stitched frame: a graphite edge with a dashed seam sewn just inside it */
+.stitched {
+  border: 1px solid var(--graphite);
+  outline: 1px dashed var(--seam-soft);
+  outline-offset: -8px;
 }
 
 /* ==========================================================================
-   Header / Navigation Bar
+   Buttons: purple is the action; a gold cord toggle hangs inside the primary
+   ========================================================================== */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 42px;
+  padding: 11px 20px;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 4px;
+}
+
+.btn-lg {
+  min-height: 54px;
+  padding: 16px 30px;
+  font-size: 0.8rem;
+}
+
+.btn-block {
+  display: flex;
+  width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.btn-primary {
+  padding-right: 52px;
+  background: var(--purple);
+  color: #FFFFFF;
+  border-color: var(--purple-hover);
+  box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.9);
+}
+
+.btn-primary:hover {
+  background: var(--purple-deep);
+}
+
+.btn-primary:active {
+  background: #4B35C4;
+}
+
+/* The cord toggle: a short gold cord ending in a barrel stopper */
+.pull {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 26px;
+  height: 3px;
+  margin-top: -1.5px;
+  background: var(--cord);
+  border-radius: 1px;
+}
+
+.pull::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  width: 8px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 3px;
+  background: var(--barrel-bands), var(--barrel);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.btn-primary:hover .pull::after {
+  transform: translateX(4px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--ivory);
+  border-color: rgba(212, 175, 55, 0.45);
+  outline: 1px dashed rgba(212, 175, 55, 0.28);
+  outline-offset: -5px;
+}
+
+.btn-outline:hover {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.06);
+}
+
+.btn-outline:focus-visible {
+  outline-style: solid;
+  outline-color: var(--gold);
+  outline-offset: 4px;
+}
+
+.btn-ghost {
+  color: var(--text);
+}
+
+.btn-ghost:hover {
+  color: var(--ivory);
+}
+
+/* ==========================================================================
+   Navbar
    ========================================================================== */
 .navbar {
   position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
+  inset: 0 0 auto 0;
   z-index: 100;
-  padding: 16px 32px;
-  transition: background-color 0.3s ease, backdrop-filter 0.3s ease, border-bottom 0.3s ease;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  background: rgba(244, 243, 237, 0.85);
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  transition: background-color 0.4s ease;
+}
+
+.navbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--seam-h);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(11, 11, 13, 0.95);
+}
+
+.navbar.scrolled::after {
+  opacity: 1;
 }
 
 .nav-container {
-  max-width: 1360px;
+  width: 100%;
+  max-width: 1160px;
   margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
 }
 
 .brand-logo {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  font-size: 1.35rem;
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: var(--text-main);
+  gap: 11px;
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ivory);
 }
 
-.logo-icon {
-  width: 12px;
-  height: 12px;
-  background-color: var(--accent-purple);
-  border-radius: 50%;
-  box-shadow: 0 0 12px rgba(124, 92, 252, 0.6);
-}
-
-.nav-menu {
+.nav-links {
   display: flex;
-  align-items: center;
-  gap: 36px;
+  gap: 6px;
 }
 
-.nav-link {
-  font-size: 0.95rem;
+.nav-links a {
+  position: relative;
+  padding: 10px 14px;
+  font-size: 0.7rem;
   font-weight: 500;
-  color: var(--text-muted);
-  transition: color 0.2s ease;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.25s ease;
 }
 
-.nav-link:hover {
-  color: var(--text-main);
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 4px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s var(--ease-out);
+}
+
+.nav-links a:hover {
+  color: var(--ivory);
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
 }
 
 .nav-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 22px;
-  border-radius: 999px;
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: all 0.2s ease;
-  cursor: pointer;
-  border: none;
-}
-
-.btn-secondary {
-  background: transparent;
-  color: var(--text-main);
-}
-
-.btn-secondary:hover {
-  background: rgba(0, 0, 0, 0.04);
-}
-
-.btn-primary {
-  background: var(--accent-dark);
-  color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(30, 31, 36, 0.2);
-}
-
-.btn-primary:hover {
-  background: #2C2D35;
-  transform: translateY(-1px);
+.label-short {
+  display: none;
 }
 
 /* ==========================================================================
-   Hero 3D Pinned Stage & Scroll Track
+   Journey: pinned stage inside a tall scroll track (timing in src/journey.js)
    ========================================================================== */
-.scroll-track-container {
+.journey-track {
   position: relative;
-  height: 380vh; /* Provides scroll length for GSAP pinning */
+  height: 1000vh;
 }
 
-.hero-pinned-stage {
+.journey-anchor {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.journey-stage {
   position: sticky;
   top: 0;
-  left: 0;
-  width: 100vw;
   height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   overflow: hidden;
-  background: radial-gradient(circle at 50% 40%, #FAFAF7 0%, #F4F3ED 70%);
+  background: var(--silk);
 }
 
-.bg-glow-canvas {
+.bg-canvas {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   z-index: 1;
   pointer-events: none;
 }
 
-/* Central Typography */
-.hero-header-content {
+.laptop-layer {
   position: absolute;
-  top: 14vh;
-  left: 50%;
-  transform: translateX(-50%);
-  text-align: center;
-  z-index: 10;
-  max-width: 820px;
-  padding: 0 20px;
-  pointer-events: none;
-  transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-.hero-title {
-  font-size: 3.8rem;
-  font-weight: 800;
-  color: #1A1A1E;
-  letter-spacing: -0.04em;
-  margin-bottom: 20px;
-}
-
-.title-highlight {
-  color: #1A1A1E;
-  position: relative;
-  display: inline-block;
-}
-
-.hero-subtitle {
-  font-size: 1.15rem;
-  line-height: 1.6;
-  color: #5A5C66;
-  max-width: 620px;
-  margin: 0 auto;
-  font-weight: 400;
-}
-
-/* Canvas 3D Wrapper */
-.canvas-3d-wrapper {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
+  inset: 0;
   z-index: 5;
 }
 
 #laptopCanvas {
+  display: block;
   width: 100%;
   height: 100%;
+}
+
+/* Hero: the headline and its description, nothing else */
+.hero {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(1180px, 92vw);
+  text-align: center;
+  z-index: 10;
+}
+
+.hero-title {
+  font-size: clamp(1.7rem, 4.1vw, 3.9rem);
+  letter-spacing: 0.18em;
+  line-height: 1.2;
+  margin-right: -0.18em; /* tracking trails the last letter; keep lines optically centred */
+}
+
+.title-line {
   display: block;
 }
 
-/* ==========================================================================
-   Left Vertical Specs Ruler Gauge
-   ========================================================================== */
-.specs-ruler {
-  position: absolute;
-  left: 48px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 20;
-  display: flex;
+.title-highlight {
+  color: var(--gold);
+}
+
+.hero-subtitle {
+  max-width: 600px;
+  margin: 32px auto 0;
+  font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+  line-height: 1.7;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.scroll-cue {
+  display: inline-flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 38px;
-}
-
-.ruler-line {
-  position: absolute;
-  left: 5px;
-  top: 10px;
-  bottom: 10px;
-  width: 2px;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.25), rgba(0,0,0,0.1));
-  z-index: 1;
-}
-
-.ruler-marker {
-  position: relative;
-  z-index: 2;
-  display: flex;
   align-items: center;
   gap: 14px;
-  cursor: pointer;
-  opacity: 0.4;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  margin-top: 60px;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-.ruler-marker.active {
-  opacity: 1;
-  transform: translateX(4px);
+.scroll-cue-cord {
+  position: relative;
+  width: 3px;
+  height: 46px;
+  background: var(--cord-v);
+  border-radius: 1px;
 }
 
-.marker-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background: var(--bg-primary);
-  border: 2px solid #8E909B;
-  transition: all 0.3s ease;
-}
-
-.ruler-marker.active .marker-dot {
-  background: var(--text-main);
-  border-color: var(--text-main);
-  box-shadow: 0 0 0 4px rgba(28, 29, 33, 0.15);
-}
-
-.marker-label {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-main);
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-
-/* ==========================================================================
-   Floating Spec Callout Overlay Badges
-   ========================================================================== */
-.callout-badges-wrapper {
+.scroll-cue-cord::after {
+  content: '';
   position: absolute;
-  right: 8%;
+  left: 50%;
+  bottom: -6px;
+  width: 9px;
+  height: 13px;
+  margin-left: -4.5px;
+  border-radius: 3px;
+  background: var(--barrel-bands), var(--barrel);
+  animation: cue-pull 2.8s var(--ease-out) infinite;
+}
+
+@keyframes cue-pull {
+  0%, 40% { transform: translateY(0); }
+  65% { transform: translateY(9px); }
+  100% { transform: translateY(0); }
+}
+
+/* With the hero cord drawn, its curved label replaces the plain one */
+.cue-label {
+  visibility: hidden;
+}
+
+/* The hero cord: from the navbar Start toggle down to the cue */
+.hero-cord {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 9;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.rope-base,
+.rope-twist {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.rope-base { stroke: var(--gold-deep); }
+.rope-twist { stroke: var(--gold); stroke-dasharray: 2.5 2.5; }
+
+.cue-arc-label {
+  fill: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+/* Captions: one at a time, beside the laptop on wide screens */
+.journey-captions {
+  position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  z-index: 25;
+  right: 6vw;
+  width: 380px;
+  z-index: 20;
   pointer-events: none;
 }
 
-.callout-card {
+.journey-caption {
   position: absolute;
-  right: 0;
-  width: 380px;
-  padding: 28px;
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.95);
-  border-radius: 24px;
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.08);
+  top: 0;
+  left: 0;
+  width: 100%;
   opacity: 0;
-  transform: translateX(40px) scale(0.95);
-  transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  pointer-events: auto;
+  transform: translateY(-50%) translateY(16px);
+  /* leaving: quick, so two captions never read on top of each other */
+  transition: opacity 0.2s ease, transform 0.3s ease;
 }
 
-.callout-card.visible {
+.journey-caption.visible {
   opacity: 1;
-  transform: translateX(0) scale(1);
+  transform: translateY(-50%);
+  /* arriving: after the previous caption has cleared */
+  transition: opacity 0.6s ease 0.2s, transform 0.9s var(--ease-out) 0.2s;
 }
 
-.badge-tag {
-  display: inline-block;
-  font-size: 0.75rem;
-  font-weight: 700;
+.journey-caption h2 {
+  font-size: clamp(1.3rem, 1.8vw, 1.75rem);
+  letter-spacing: 0.14em;
+}
+
+.journey-caption p {
+  margin-top: 18px;
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+
+/* The gold cord: a stitched channel down the left edge, one stop per beat,
+   an extra stop the roadmap adds, and the toggle at "now" */
+.journey-cord {
+  --pull: 0;
+  position: absolute;
+  left: max(24px, 3vw);
+  top: 50%;
+  width: 18px;
+  height: 54vh;
+  transform: translateY(-50%);
+  z-index: 20;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.journey-cord.visible {
+  opacity: 1;
+}
+
+.cord-channel {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  bottom: -14px;
+  border-left: 1px dashed var(--seam);
+}
+
+.cord-line {
+  position: absolute;
+  left: 50%;
+  top: -14px;
+  width: 3px;
+  margin-left: -1px;
+  height: calc(var(--pull) * (100% + 14px) + 14px);
+  background: var(--cord-v);
+  border-radius: 1px;
+}
+
+.cord-stop {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--at) * 100%);
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3px;
+  border-radius: 50%;
+  background: var(--silk);
+  border: 1px solid var(--slate);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
+}
+
+.cord-stop.passed {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.cord-stop.current {
+  border-color: var(--gold);
+}
+
+.cord-stop-added {
+  background: var(--gold);
+  border-color: var(--gold-light);
+  transform: scale(0);
+  transition: transform 0.7s var(--ease-out);
+}
+
+.cord-stop-added.shown {
+  transform: scale(1);
+}
+
+.cord-stop-added::after {
+  content: 'added';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent-purple);
-  margin-bottom: 8px;
+  color: var(--gold);
 }
 
-.callout-card h3 {
-  font-size: 1.6rem;
-  color: var(--text-main);
-  margin-bottom: 6px;
+.cord-toggle {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--pull) * 100%);
+  width: 10px;
+  height: 18px;
+  margin: -9px 0 0 -4.5px;
+  border-radius: 4px;
+  background: var(--barrel-bands), var(--barrel);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
-.big-metric {
-  font-size: 3rem;
-  font-weight: 800;
-  color: var(--text-main);
-  line-height: 1;
-  margin: 12px 0 6px 0;
-  font-family: var(--font-mono);
-  letter-spacing: -0.04em;
-}
-
-.metric-desc {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-  margin-bottom: 16px;
-}
-
-.spec-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
-}
-
-.spec-list li {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.spec-list li span {
-  font-weight: 700;
-  color: var(--text-main);
-  font-family: var(--font-mono);
-}
-
-.card-detail {
-  font-size: 0.88rem;
-  line-height: 1.5;
-  color: var(--text-muted);
+.cord-count {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--ivory);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
 }
 
 /* ==========================================================================
-   Section 2: Why SkillSpring?
+   Sections after the journey
    ========================================================================== */
-.section-why-skillspring {
+.section {
   position: relative;
   z-index: 30;
-  background-color: var(--bg-primary);
-  padding: 120px 0 160px 0;
+  padding: 144px 0;
+  /* the silk keeps a faint woven sheen below the stage */
+  background:
+    linear-gradient(112deg, rgba(210, 214, 224, 0) 30%, rgba(210, 214, 224, 0.035) 46%, rgba(210, 214, 224, 0) 60%),
+    var(--silk);
 }
 
-.section-header {
-  text-align: center;
-  max-width: 680px;
-  margin: 0 auto 64px auto;
+.section::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--seam-h);
 }
 
-.section-title {
-  font-size: 3.2rem;
-  font-weight: 800;
-  color: var(--text-main);
-  margin-bottom: 16px;
-  letter-spacing: -0.04em;
+.section-tint {
+  background:
+    linear-gradient(68deg, rgba(210, 214, 224, 0) 35%, rgba(210, 214, 224, 0.03) 52%, rgba(210, 214, 224, 0) 66%),
+    var(--silk-raised);
 }
 
-.section-subtitle {
-  font-size: 1.15rem;
-  color: var(--text-muted);
+.section-head {
+  max-width: 720px;
+  margin-bottom: 64px;
 }
 
-/* Features Grid */
-.features-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
-  margin-bottom: 80px;
+.section-head h2,
+.curriculum-copy h2 {
+  font-size: clamp(1.55rem, 2.7vw, 2.35rem);
 }
 
-.feature-card {
-  padding: 32px 28px;
-  border-radius: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  min-height: 320px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid rgba(0, 0, 0, 0.03);
+.section-head p,
+.curriculum-copy > p {
+  margin-top: 22px;
+  max-width: 62ch;
+  font-size: 1.06rem;
 }
 
-.feature-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-md);
-}
-
-.card-lavender { background: #E8E3FA; }
-.card-peach    { background: #FDE8DB; }
-.card-mint     { background: #E0F5EB; }
-.card-blue     { background: #E3F2FD; }
-
-.card-icon {
-  width: 52px;
-  height: 52px;
-  background: #FFFFFF;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--text-main);
-  margin-bottom: 24px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-}
-
-.feature-card h3 {
-  font-size: 1.35rem;
-  color: var(--text-main);
-  margin-bottom: 12px;
-}
-
-.feature-card p {
-  font-size: 0.92rem;
-  line-height: 1.55;
-  color: #4A4C56;
-  margin-bottom: 24px;
-}
-
-.card-pill {
-  align-self: flex-start;
-  font-size: 0.75rem;
-  font-weight: 700;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--text-main);
-}
-
-/* Testimonials Grid */
-.testimonials-header {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.testimonials-header h3 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-main);
-}
-
-.testimonials-grid {
+/* Who it's for: three situations hanging at staggered drops from one cord */
+.who-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  gap: 64px;
+  padding-top: 64px;
 }
 
-.testimonial-card {
-  background: #FFFFFF;
-  padding: 32px;
-  border-radius: 20px;
-  border: 1px solid rgba(0, 0, 0, 0.05);
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.3s ease;
+.who-grid::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 12px;
+  height: 3px;
+  background: var(--cord);
 }
 
-.testimonial-card:hover {
-  transform: translateY(-4px);
+.who-item {
+  --drop: 0px;
+  position: relative;
+  margin-top: var(--drop);
+  padding: 34px 36px 40px;
+  background: var(--silk-raised);
+  border: 1px solid var(--graphite);
+  outline: 1px dashed var(--seam-soft);
+  outline-offset: -8px;
 }
 
-.user-meta {
+.who-item:nth-child(2) { --drop: 56px; }
+.who-item:nth-child(3) { --drop: 112px; }
+
+/* the thread each one hangs from, and its stop on the cord */
+.who-item::before {
+  content: '';
+  position: absolute;
+  left: 36px;
+  top: calc(-51px - var(--drop));
+  height: calc(51px + var(--drop));
+  width: 1px;
+  background: var(--seam-v);
+}
+
+.who-item::after {
+  content: '';
+  position: absolute;
+  left: 31px;
+  top: calc(-59px - var(--drop));
+  width: 11px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--barrel-bands), var(--barrel);
+}
+
+.who-item p {
+  margin-top: 16px;
+}
+
+/* Curriculum */
+.curriculum {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 72px;
+  align-items: center;
+}
+
+/* The three tracks hang on one gold cord */
+.track-path {
+  position: relative;
+  margin-top: 44px;
+  display: grid;
+  gap: 26px;
+}
+
+.track-path::before {
+  content: '';
+  position: absolute;
+  left: 4.5px;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  background: var(--cord-v);
+  border-radius: 1px;
+}
+
+.track-path li {
+  position: relative;
   display: flex;
   align-items: center;
+  gap: 22px;
+  font-size: 1.04rem;
+  font-weight: 500;
+  color: var(--ivory);
+}
+
+.track-stop {
+  position: relative;
+  width: 12px;
+  height: 18px;
+  flex-shrink: 0;
+  border-radius: 4px;
+  background: var(--silk);
+  border: 1px solid var(--gold);
+}
+
+.track-path li:last-child .track-stop {
+  background: var(--barrel-bands), var(--barrel);
+}
+
+.lang-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 40px;
+}
+
+.lang-list li {
+  padding: 11px 16px;
+  border: 1px solid var(--graphite);
+  outline: 1px dashed var(--seam-soft);
+  outline-offset: -5px;
+  border-radius: 2px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+
+.community-note {
+  position: relative;
+  margin-top: 48px;
+  padding-top: 28px;
+}
+
+.community-note::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--seam-h);
+}
+
+.community-note p {
+  margin-top: 12px;
+}
+
+/* The lesson screenshot, set in a stitched mount */
+.product-shot {
+  padding: 14px;
+  background: var(--silk-deep);
+  border: 1px solid var(--graphite);
+  outline: 1px dashed var(--seam-soft);
+  outline-offset: -7px;
+  box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.95);
+}
+
+.product-shot img {
+  border-radius: 2px;
+}
+
+/* Pricing: one stitched panel, two plans divided by a seam */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 980px;
+  background: var(--silk-raised);
+}
+
+.plan {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 52px 44px 48px;
+}
+
+.plan + .plan {
+  background: var(--seam-v) left top / 1px 12px repeat-y;
+}
+
+.plan-pro.plan {
+  background:
+    var(--seam-v) left top / 1px 12px repeat-y,
+    linear-gradient(180deg, rgba(110, 91, 240, 0.1), rgba(110, 91, 240, 0) 60%);
+}
+
+/* The cord runs across the whole cloth and is gathered at the seam */
+.plans {
+  position: relative;
+}
+
+.plans::before {
+  content: '';
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  top: 22px;
+  height: 3px;
+  background: var(--cord);
+}
+
+.plans::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 6px);
+  top: 15px;
+  width: 12px;
+  height: 18px;
+  border-radius: 3px;
+  background: var(--barrel-bands), var(--barrel);
+}
+
+.plan-pro {
+  background: linear-gradient(180deg, rgba(110, 91, 240, 0.1), rgba(110, 91, 240, 0) 60%);
+}
+
+.plan-price {
+  margin-top: 22px;
+  color: var(--ivory);
+  font-variant-numeric: tabular-nums;
+}
+
+.plan-price .amount {
+  font-size: 3.4rem;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+.plan-price .per {
+  margin-left: 4px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.plan-desc {
+  margin: 14px 0 32px;
+  min-height: 3.3em;
+}
+
+.plan-features {
+  margin-top: 36px;
+  display: grid;
   gap: 14px;
-  margin-bottom: 18px;
 }
 
-.avatar {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
+.plan-features li,
+.checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.plan-features li::before,
+.checks li::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  flex-shrink: 0;
+  background: var(--gold);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8.5l3.2 3.2L13 4.5' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* FAQ */
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 72px;
+  align-items: start;
+}
+
+.faq .section-head {
+  margin-bottom: 0;
+}
+
+.faq-list {
+  background: var(--seam-h) left top / 12px 1px repeat-x;
+}
+
+.faq-list details {
+  background: var(--seam-h) left bottom / 12px 1px repeat-x;
+}
+
+.faq-list summary {
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.9rem;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 0;
+  font-size: 1.04rem;
+  font-weight: 500;
+  color: var(--ivory);
+  cursor: pointer;
+  list-style: none;
+  transition: color 0.25s ease;
+}
+
+.faq-list summary:hover {
   color: #FFFFFF;
 }
 
-.avatar-1 { background: #6E56CF; }
-.avatar-2 { background: #FF9F43; }
-.avatar-3 { background: #2ECC71; }
-
-.user-meta h4 {
-  font-size: 1rem;
-  color: var(--text-main);
+.faq-list summary::-webkit-details-marker {
+  display: none;
 }
 
-.user-meta p {
-  font-size: 0.8rem;
-  color: var(--text-light);
+.faq-list summary::after {
+  content: '';
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  background: var(--gold);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1v12M1 7h12' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1v12M1 7h12' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.45s var(--ease-out);
 }
 
-.quote {
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: #4A4C56;
+.faq-list details[open] summary::after {
+  transform: rotate(45deg);
+}
+
+.faq-list details p {
+  max-width: 64ch;
+  padding: 0 40px 28px 0;
+}
+
+/* Closing call to action: the cord drops to the button */
+.section-cta {
+  overflow: hidden;
+  padding: 0 0 160px;
+  background: var(--silk);
+}
+
+.cta-card {
+  position: relative;
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.cta-card > :not(.cta-fan) {
+  position: relative;
+}
+
+/* channels fanning out from the point where the cord comes down */
+.cta-fan {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1100px;
+  height: 520px;
+  transform: translateX(-50%);
+  color: rgba(122, 128, 140, 0.22);
+  -webkit-mask: linear-gradient(180deg, #000 30%, transparent);
+  mask: linear-gradient(180deg, #000 30%, transparent);
+  pointer-events: none;
+}
+
+.cta-card::before {
+  content: '';
+  display: block;
+  width: 2px;
+  height: 120px;
+  margin: 0 auto 56px;
+  width: 3px;
+  background: var(--cord-v);
+  -webkit-mask: linear-gradient(180deg, transparent, #000 45%);
+  mask: linear-gradient(180deg, transparent, #000 45%);
+}
+
+.cta-card h2 {
+  font-size: clamp(1.8rem, 3.8vw, 3.3rem);
+  letter-spacing: 0.16em;
+}
+
+.cta-card > p {
+  margin: 22px auto 44px;
+  font-size: 1.06rem;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 32px;
+  margin-top: 36px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.checks li {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.checks li::before {
+  margin-top: 0;
+}
+
+/* Footer */
+.footer {
+  position: relative;
+  z-index: 30;
+  background: var(--seam-h) left top / 12px 1px repeat-x, var(--silk-deep);
+  padding: 80px 0 36px;
+}
+
+.footer p {
+  color: var(--muted);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+.footer-brand p {
+  margin-top: 18px;
+  max-width: 320px;
+}
+
+.footer .footer-langs {
+  margin-top: 12px;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.footer h3 {
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+
+.footer ul {
+  margin-top: 18px;
+  display: grid;
+  gap: 12px;
+}
+
+.footer ul a {
+  color: var(--text);
+  font-size: 0.92rem;
+  transition: color 0.25s ease;
+}
+
+.footer ul a:hover {
+  color: var(--gold-light);
+}
+
+.footer-base {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 64px;
+  padding-top: 28px;
+  background: var(--seam-h) left top / 12px 1px repeat-x;
+  font-size: 0.85rem;
 }
 
 /* ==========================================================================
-   Floating Support Chat Widget
+   Responsive
    ========================================================================== */
-.floating-chat-widget {
-  position: fixed;
-  bottom: 32px;
-  right: 32px;
-  z-index: 99;
+@media (max-width: 1080px) {
+  .nav-links { display: none; }
+  .journey-captions { right: 4vw; width: 320px; }
 }
 
-.chat-btn {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--accent-dark);
-  color: #FFFFFF;
-  border: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 8px 24px rgba(30, 31, 36, 0.3);
-  cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease;
-}
-
-.chat-btn:hover {
-  transform: scale(1.06);
-  background: #2C2D35;
-}
-
-.chat-badge {
-  position: absolute;
-  top: -4px;
-  right: -4px;
-  width: 20px;
-  height: 20px;
-  background: var(--accent-purple);
-  color: #FFFFFF;
-  border-radius: 50%;
-  font-size: 0.75rem;
-  font-weight: 800;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid var(--bg-primary);
-}
-
-/* Responsive Media Queries */
-@media (max-width: 1024px) {
-  .hero-title { font-size: 3rem; }
-  .features-grid { grid-template-columns: repeat(2, 1fr); }
-  .testimonials-grid { grid-template-columns: repeat(1, 1fr); }
-  .specs-ruler { left: 20px; }
-  .callout-card { width: 320px; }
+@media (max-width: 900px) {
+  .who-grid { grid-template-columns: 1fr; gap: 28px; padding: 0 0 0 40px; }
+  .who-grid::before { left: 4px; right: auto; top: 0; bottom: 0; width: 3px; height: auto; background: var(--cord-v); }
+  .who-item { --drop: 0px !important; }
+  .who-item::before { left: -36px; top: 26px; width: 36px; height: 1px; background: var(--seam-h); }
+  .who-item::after { left: -41px; top: 20px; }
+  .curriculum,
+  .faq { grid-template-columns: 1fr; gap: 56px; }
+  .plans { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
+  .plan + .plan,
+  .plan-pro.plan { background-position: left top; }
+  .plan + .plan { background: var(--seam-h) left top / 12px 1px repeat-x; }
+  .plan-pro.plan { background: var(--seam-h) left top / 12px 1px repeat-x, linear-gradient(180deg, rgba(110, 91, 240, 0.1), rgba(110, 91, 240, 0) 60%); }
+  .plans::after { left: auto; right: 38px; }
+  .plan-desc { min-height: 0; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-brand { grid-column: 1 / -1; }
 }
 
 @media (max-width: 768px) {
-  .nav-menu { display: none; }
-  .hero-title { font-size: 2.2rem; }
-  .hero-subtitle { font-size: 0.95rem; }
-  .specs-ruler { display: none; }
-  .features-grid { grid-template-columns: 1fr; }
+  .container { padding: 0 22px; }
+  .navbar { padding: 0 16px; }
+  .nav-container { gap: 12px; }
+  .brand-logo { gap: 8px; font-size: 0.96rem; }
+  .brand-logo img { width: 28px; height: 28px; }
+  .nav-actions { gap: 4px; }
+  .nav-actions .btn-ghost { padding: 11px 8px; }
+  .nav-actions .btn-primary { padding-left: 14px; padding-right: 40px; letter-spacing: 0.12em; }
+  .nav-actions .pull { width: 16px; }
+  .label-long { display: none; }
+  .label-short { display: inline; }
+  .section { padding: 96px 0; }
+  .section-head { margin-bottom: 44px; }
+  .who-item { padding: 40px 28px 44px; }
+  .plan { padding: 48px 28px 40px; }
+  .plans::before { left: 28px; right: 28px; }
+  .plans::after { right: 24px; }
+  .section-cta { padding-bottom: 112px; }
+  .footer-base { flex-direction: column; }
+}
+
+/* Phones and any portrait screen: the caption sits under the laptop and the
+   cord runs across the foot of the stage (keep in sync with stackedLayout in main.js) */
+@media (max-width: 768px), (max-aspect-ratio: 1/1) {
+  .hero-cord { display: none; }
+  .cue-label { visibility: visible; }
+
+  .journey-captions {
+    top: auto;
+    right: auto;
+    left: 50%;
+    bottom: 7vh;
+    width: min(88vw, 560px);
+    transform: translateX(-50%);
+  }
+
+  .journey-caption {
+    top: auto;
+    bottom: 0;
+    text-align: center;
+    transform: translateY(16px);
+  }
+
+  .journey-caption.visible {
+    transform: translateY(0);
+  }
+
+  .journey-caption p {
+    margin-top: 12px;
+    font-size: 0.96rem;
+  }
+
+  .journey-cord {
+    left: 50%;
+    top: auto;
+    bottom: 2.6vh;
+    width: min(70vw, 340px);
+    height: 18px;
+    transform: translateX(-50%);
+  }
+
+  .cord-channel {
+    left: -12px;
+    right: -12px;
+    top: 50%;
+    bottom: auto;
+    border-left: 0;
+    border-top: 1px dashed var(--seam);
+  }
+
+  .cord-line {
+    left: -12px;
+    top: 50%;
+    width: calc(var(--pull) * (100% + 12px) + 12px);
+    height: 3px;
+    margin: -1px 0 0;
+    background: var(--cord);
+  }
+
+  .cord-stop {
+    left: calc(var(--at) * 100%);
+    top: 50%;
+    margin: -3.5px 0 0 -3.5px;
+  }
+
+  .cord-stop-added::after {
+    content: none;
+  }
+
+  .cord-toggle {
+    left: calc(var(--pull) * 100%);
+    top: 50%;
+    width: 18px;
+    height: 10px;
+    margin: -5px 0 0 -9px;
+    background: linear-gradient(90deg, transparent 2px, rgba(60,46,10,.55) 2px 3px, transparent 3px calc(100% - 3px), rgba(60,46,10,.55) calc(100% - 3px) calc(100% - 2px), transparent calc(100% - 2px)), linear-gradient(180deg, #7d6318 0 1px, var(--gold) 1px calc(100% - 1px), #7d6318 calc(100% - 1px));
+  }
+
+  .cord-count {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion: the journey as a plain stacked list (set up in main.js)
+   ========================================================================== */
+.static-journey .journey-track { height: auto; }
+.static-journey .journey-stage { position: relative; height: auto; overflow: visible; }
+.static-journey .bg-canvas,
+.static-journey .laptop-layer,
+.static-journey .journey-cord,
+.static-journey .scroll-cue,
+.static-journey .hero-cord { display: none; }
+
+.static-journey .hero {
+  position: static;
+  transform: none;
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + 112px) 0 112px;
+}
+
+.static-journey .journey-captions {
+  position: static;
+  transform: none;
+  width: auto;
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 0 24px 112px;
+  display: grid;
+  gap: 88px;
+}
+
+.static-journey .journey-caption {
+  position: static;
+  opacity: 1;
+  transform: none;
+  text-align: left;
+}
+
+.static-journey .journey-caption img {
+  margin-bottom: 28px;
+  padding: 10px;
+  background: var(--silk-deep);
+  border: 1px solid var(--graphite);
+  outline: 1px dashed var(--seam-soft);
+  outline-offset: -6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .pull::after,
+  .nav-links a::after,
+  .faq-list summary::after,
+  .cord-stop-added { transition: none; }
+  .scroll-cue-cord::after { animation: none; }
+}
+
+/* Small phones: the mark alone carries the brand so the action fits beside it */
+@media (max-width: 370px) {
+  .nav-actions .btn-ghost { display: none; }
 }

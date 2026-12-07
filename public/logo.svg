@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="SkillMantle">
+  <title>SkillMantle</title>
+  <rect x="31" y="42" width="467" height="446" rx="42" fill="#000"/>
+  <rect x="9" y="22" width="467" height="446" rx="42" fill="#FDF403" stroke="#000" stroke-width="16"/>
+  <path fill="#000" d="M134 102H331V167H168A12 12 0 0 0 156 179V197A12 12 0 0 0 168 209H294A45 45 0 0 1 339 254V340A50 50 0 0 1 289 390H79V323H248A12 12 0 0 0 260 311V287A12 12 0 0 0 248 275H124A45 45 0 0 1 79 230V157A55 55 0 0 1 134 102Z"/>
+  <circle cx="391" cy="360" r="38" fill="#8A54FA"/>
+</svg>
