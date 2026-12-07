@@ -7,7 +7,7 @@
 :root {
   /* Material */
   --silk: #0B0B0D;
-  --silk-raised: #111114;
+  --silk-raised: #0E0E11;
   --silk-deep: #08080A;
   --graphite: #2B2E33;
   --seam: rgba(122, 128, 140, 0.38);
@@ -470,11 +470,6 @@ summary:focus-visible {
   100% { transform: translateY(0); }
 }
 
-/* With the hero cord drawn, its curved label replaces the plain one */
-.cue-label {
-  visibility: hidden;
-}
-
 /* The hero cord: from the navbar Start toggle down to the cue */
 .hero-cord {
   position: absolute;
@@ -495,14 +490,6 @@ summary:focus-visible {
 
 .rope-base { stroke: var(--gold-deep); }
 .rope-twist { stroke: var(--gold); stroke-dasharray: 2.5 2.5; }
-
-.cue-arc-label {
-  fill: var(--muted);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-}
 
 /* Captions: one at a time, beside the laptop on wide screens */
 .journey-captions {
@@ -662,7 +649,7 @@ summary:focus-visible {
   padding: 144px 0;
   /* the silk keeps a faint woven sheen below the stage */
   background:
-    linear-gradient(112deg, rgba(210, 214, 224, 0) 30%, rgba(210, 214, 224, 0.035) 46%, rgba(210, 214, 224, 0) 60%),
+    linear-gradient(112deg, rgba(210, 214, 224, 0) 30%, rgba(210, 214, 224, 0.016) 46%, rgba(210, 214, 224, 0) 60%),
     var(--silk);
 }
 
@@ -678,7 +665,7 @@ summary:focus-visible {
 
 .section-tint {
   background:
-    linear-gradient(68deg, rgba(210, 214, 224, 0) 35%, rgba(210, 214, 224, 0.03) 52%, rgba(210, 214, 224, 0) 66%),
+    linear-gradient(68deg, rgba(210, 214, 224, 0) 35%, rgba(210, 214, 224, 0.014) 52%, rgba(210, 214, 224, 0) 66%),
     var(--silk-raised);
 }
 
@@ -863,11 +850,13 @@ summary:focus-visible {
   border-radius: 2px;
 }
 
-/* Pricing: one stitched panel, two plans divided by a seam */
+/* Pricing: one stitched cloth. The cord is drawn up at the seam, so the cloth
+   gathers there: Free is the narrow plain side, Pro the full side. */
 .plans {
+  --split: 41.666%;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 980px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  max-width: 1040px;
   background: var(--silk-raised);
 }
 
@@ -906,7 +895,7 @@ summary:focus-visible {
 .plans::after {
   content: '';
   position: absolute;
-  left: calc(50% - 6px);
+  left: calc(var(--split) - 6px);
   top: 15px;
   width: 12px;
   height: 18px;
@@ -916,6 +905,19 @@ summary:focus-visible {
 
 .plan-pro {
   background: linear-gradient(180deg, rgba(110, 91, 240, 0.1), rgba(110, 91, 240, 0) 60%);
+}
+
+/* the pleats the pull draws into the cloth, fanning out from the barrel */
+.plans-gather {
+  position: absolute;
+  left: calc(var(--split) - 110px);
+  top: 24px;
+  width: 220px;
+  height: 150px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 150'%3E%3Cg fill='none' stroke='%237a808c' stroke-opacity='.4' stroke-dasharray='4 5'%3E%3Cpath d='M110 0Q70 60 8 150'/%3E%3Cpath d='M110 0Q84 70 52 150'/%3E%3Cpath d='M110 0Q100 80 92 150'/%3E%3Cpath d='M110 0Q120 80 128 150'/%3E%3Cpath d='M110 0Q136 70 168 150'/%3E%3Cpath d='M110 0Q150 60 212 150'/%3E%3C/g%3E%3C/svg%3E") center top / 100% 100% no-repeat;
+  -webkit-mask: linear-gradient(180deg, #000 40%, transparent);
+  mask: linear-gradient(180deg, #000 40%, transparent);
 }
 
 .plan-price {
@@ -1192,6 +1194,7 @@ summary:focus-visible {
   .plan + .plan { background: var(--seam-h) left top / 12px 1px repeat-x; }
   .plan-pro.plan { background: var(--seam-h) left top / 12px 1px repeat-x, linear-gradient(180deg, rgba(110, 91, 240, 0.1), rgba(110, 91, 240, 0) 60%); }
   .plans::after { left: auto; right: 38px; }
+  .plans-gather { display: none; }
   .plan-desc { min-height: 0; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
@@ -1222,8 +1225,10 @@ summary:focus-visible {
 /* Phones and any portrait screen: the caption sits under the laptop and the
    cord runs across the foot of the stage (keep in sync with stackedLayout in main.js) */
 @media (max-width: 768px), (max-aspect-ratio: 1/1) {
-  .hero-cord { display: none; }
-  .cue-label { visibility: visible; }
+  /* keep the copy clear of the hero cord running down the right margin */
+  .hero {
+    width: calc(100vw - 56px);
+  }
 
   .journey-captions {
     top: auto;

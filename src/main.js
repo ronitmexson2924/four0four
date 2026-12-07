@@ -76,8 +76,10 @@ async function startScrollJourney() {
     });
   });
 
+  const stackedLayout = window.matchMedia('(max-width: 768px), (max-aspect-ratio: 1/1)'); // same as style.css
+
   // The hero cord: hangs from the navbar Start button's toggle and drapes down
-  // to the scroll cue, with "Pull to begin" set on an arc above the cue
+  // to the scroll cue
   const heroCord = document.getElementById('heroCord');
   const layoutHeroCord = () => {
     const s = stage.getBoundingClientRect();
@@ -88,15 +90,18 @@ async function startScrollJourney() {
     const ex = cue.left + cue.width / 2 - s.left;
     const ey = cue.top - s.top;
     const dy = ey - sy;
-    // drops straight down beside the copy, then sweeps in beneath it to the cue
-    const d = `M${sx} ${sy} C${sx} ${sy + dy * 0.95} ${ex + (sx - ex) * 0.5} ${ey} ${ex} ${ey}`;
+    let d;
+    if (stackedLayout.matches) {
+      // phones and portrait: the headline spans the width, so the cord runs
+      // down the right margin and turns in beneath the copy
+      const x = s.width - 7;
+      d = `M${sx} ${sy} C${x} ${sy} ${x} ${sy + 24} ${x} ${sy + 48} L${x} ${ey - 70} C${x} ${ey - 10} ${ex + 70} ${ey} ${ex} ${ey}`;
+    } else {
+      // drops straight down beside the copy, then sweeps in beneath it to the cue
+      d = `M${sx} ${sy} C${sx} ${sy + dy * 0.95} ${ex + (sx - ex) * 0.5} ${ey} ${ex} ${ey}`;
+    }
     heroCord.setAttribute('viewBox', `0 0 ${s.width} ${s.height}`);
     heroCord.querySelectorAll('.rope-base, .rope-twist').forEach((path) => path.setAttribute('d', d));
-    // the cue's label, set on a gentle curve cupping the cord's stopper
-    const r = 150;
-    const label = document.querySelector('.scroll-cue > span:last-child').getBoundingClientRect();
-    const cy = label.top + label.height * 0.75 - s.top - r;
-    heroCord.querySelector('#cueArc').setAttribute('d', `M${ex - r} ${cy} A${r} ${r} 0 0 0 ${ex + r} ${cy}`);
   };
   layoutHeroCord();
   window.addEventListener('resize', layoutHeroCord);
@@ -107,7 +112,6 @@ async function startScrollJourney() {
   const laptopScene = new Laptop3D(document.getElementById('laptopCanvas'));
 
   // Free screen area for the laptop: below the navbar, beside or above the caption
-  const stackedLayout = window.matchMedia('(max-width: 768px), (max-aspect-ratio: 1/1)'); // same as style.css
   const measureSafeAreas = () => {
     const s = stage.getBoundingClientRect();
     const gap = 20;

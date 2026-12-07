@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-07T19:30:09Z",
+  "generatedAt": "2026-12-08T12:00:00Z",
   "title": "Design System: SkillMantle",
   "extensions": {
     "colorMeta": {
@@ -22,7 +22,7 @@
       "silk-raised": {
         "role": "neutral",
         "displayName": "Raised Silk",
-        "canonical": "#111114",
+        "canonical": "#0E0E11",
         "tonalRamp": [
           "#141415",
           "#313137",
@@ -154,6 +154,36 @@
           "#F7F4EE"
         ]
       },
+      "barrel-edge": {
+        "role": "primary",
+        "displayName": "Barrel Edge",
+        "canonical": "#7D6318",
+        "tonalRamp": [
+          "#1B170C",
+          "#4A3E1A",
+          "#7D6318",
+          "#B08C26",
+          "#D0AE4C",
+          "#DAC588",
+          "#E6DBBE",
+          "#F7F4EE"
+        ]
+      },
+      "barrel-band": {
+        "role": "primary",
+        "displayName": "Barrel Band",
+        "canonical": "rgba(60, 46, 10, 0.55)",
+        "tonalRamp": [
+          "#14110A",
+          "#3C2E0A",
+          "#6A5318",
+          "#9C7C1E",
+          "#C9A53A",
+          "#D9C384",
+          "#E6DBBE",
+          "#F7F4EE"
+        ]
+      },
       "ivory": {
         "role": "neutral",
         "displayName": "Ivory",
@@ -231,7 +261,7 @@
       },
       "purple-deep": {
         "role": "secondary",
-        "displayName": "Pressed Purple",
+        "displayName": "Deep Purple",
         "canonical": "#5A42DC",
         "tonalRamp": [
           "#0F0D1C",
@@ -242,6 +272,36 @@
           "#978ADC",
           "#C5BFE6",
           "#EFEEF7"
+        ]
+      },
+      "purple-pressed": {
+        "role": "secondary",
+        "displayName": "Pressed Purple",
+        "canonical": "#4B35C4",
+        "tonalRamp": [
+          "#0E0C1C",
+          "#211A4B",
+          "#33238A",
+          "#4B35C4",
+          "#6652DA",
+          "#988CDC",
+          "#C6C0E6",
+          "#EFEEF7"
+        ]
+      },
+      "on-action": {
+        "role": "neutral",
+        "displayName": "Action White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#141414",
+          "#333333",
+          "#555555",
+          "#777777",
+          "#999999",
+          "#BBBBBB",
+          "#DDDDDD",
+          "#FFFFFF"
         ]
       },
       "logo-yellow": {
@@ -269,21 +329,89 @@
         "displayName": "Headline",
         "purpose": "Section titles; smaller step for journey captions, larger for the closing call to action."
       },
+      "headline-sm": {
+        "displayName": "Headline Small",
+        "purpose": "Journey caption titles; 0.14em."
+      },
+      "headline-lg": {
+        "displayName": "Headline Large",
+        "purpose": "Closing call to action title."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "Wordmark beside the logo; the only tightly tracked text."
+      },
+      "brand-sm": {
+        "displayName": "Brand Small",
+        "purpose": "Wordmark on phones."
+      },
+      "title-row": {
+        "displayName": "Row Title",
+        "purpose": "FAQ questions and curriculum track steps; mixed case, Ivory."
+      },
       "title": {
         "displayName": "Title",
         "purpose": "Card, plan and footer column titles; uppercase."
       },
+      "lead-hero": {
+        "displayName": "Hero Lead",
+        "purpose": "Hero subtitle under the display line; balanced."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Section intros; held to 62ch."
+      },
+      "body-caption": {
+        "displayName": "Caption Body",
+        "purpose": "Journey caption copy beside the laptop."
+      },
       "body": {
         "displayName": "Body",
-        "purpose": "Reading text; never uppercase or tracked; leads at 1.06rem within 62ch."
+        "purpose": "Reading text; never uppercase or tracked; FAQ answers within 64ch."
+      },
+      "body-caption-sm": {
+        "displayName": "Caption Body Small",
+        "purpose": "Journey caption copy when stacked under the laptop."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Footer links."
+      },
+      "body-xs": {
+        "displayName": "Body Extra Small",
+        "purpose": "Footer base line."
+      },
+      "label-lg": {
+        "displayName": "Label Large",
+        "purpose": "Price units and the closing checklist."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Nav links, chips, price units, checklist, scroll cue; uppercase, 0.18-0.32em, wider as it gets smaller."
+        "purpose": "Nav links and chips; uppercase, 0.18-0.2em."
+      },
+      "label-sm": {
+        "displayName": "Label Small",
+        "purpose": "Footer column heads."
+      },
+      "label-cue": {
+        "displayName": "Cue Label",
+        "purpose": "Scroll cue; widest tracking (0.32em)."
+      },
+      "label-count": {
+        "displayName": "Count Label",
+        "purpose": "Journey step count; tabular figures."
+      },
+      "label-xs": {
+        "displayName": "Label Extra Small",
+        "purpose": "The 'added' tag on the roadmap stop."
       },
       "button": {
         "displayName": "Button",
-        "purpose": "Button labels; uppercase; 0.8rem in the large size."
+        "purpose": "Button labels; uppercase."
+      },
+      "button-lg": {
+        "displayName": "Button Large",
+        "purpose": "Large button labels."
       },
       "numeral": {
         "displayName": "Numeral",
@@ -370,7 +498,7 @@
       {
         "name": "barrel",
         "value": "var(--barrel-bands), var(--barrel)",
-        "purpose": "Gold barrel stopper with darker edges and a stitched band near each end."
+        "purpose": "Gold barrel stopper with Barrel Edge lips and a Barrel Band near each end."
       },
       {
         "name": "seam",
@@ -379,8 +507,13 @@
       },
       {
         "name": "silk-sheen",
-        "value": "linear-gradient(112deg, rgba(210,214,224,0) 30%, rgba(210,214,224,0.035) 46%, rgba(210,214,224,0) 60%), var(--silk)",
-        "purpose": "Faint woven sheen on section bands (68deg variant on raised silk)."
+        "value": "linear-gradient(112deg, rgba(210,214,224,0) 30%, rgba(210,214,224,0.016) 46%, rgba(210,214,224,0) 60%), var(--silk)",
+        "purpose": "Faint woven sheen on section bands, about 1.5% (68deg at 0.014 on raised silk)."
+      },
+      {
+        "name": "pleat-fan",
+        "value": "six dashed quadratic strokes, seam grey at 40%, dasharray 4 5, masked to fade by 60%",
+        "purpose": "The gather a pull draws into the cloth, fanning down from the pricing seam barrel."
       }
     ]
   },
@@ -434,6 +567,14 @@
       "css": ".ds-hang{position:relative;padding-top:64px;max-width:360px}.ds-hang::before{content:'';position:absolute;left:0;right:0;top:12px;height:3px;background:var(--cord)}.ds-card{position:relative;padding:34px 36px 40px;background:var(--silk-raised);border:1px solid var(--graphite);outline:1px dashed var(--seam-soft);outline-offset:-8px}.ds-card::before{content:'';position:absolute;left:36px;top:-51px;height:51px;width:1px;background:var(--seam-v)}.ds-card::after{content:'';position:absolute;left:31px;top:-59px;width:11px;height:18px;border-radius:3px;background:var(--barrel-bands),var(--barrel)}.ds-card h3{margin:0;color:var(--ivory);font-family: var(--font-sans);font-size:.95rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.4}.ds-card p{margin:16px 0 0;color:var(--text);font-family: var(--font-sans);line-height:1.65}"
     },
     {
+      "name": "Pricing Cloth",
+      "kind": "card",
+      "refersTo": "plan-panel",
+      "description": "Two plans on one stitched cloth split 5fr/7fr; the cord runs taut across and is gathered by a barrel on the seam, with pleats fanning from it.",
+      "html": "<div class=\"ds-plans\"><span class=\"ds-gather\"></span><div class=\"ds-plan\"><h3>Free Starter</h3><p class=\"ds-price\"><span>₹0</span></p></div><div class=\"ds-plan ds-pro\"><h3>Pro</h3><p class=\"ds-price\"><span>₹149</span><small>/ month</small></p></div></div>",
+      "css": ".ds-plans{--split:41.666%;position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);max-width:640px;background:var(--silk-raised);border:1px solid var(--graphite);outline:1px dashed var(--seam-soft);outline-offset:-8px;font-family:var(--font-sans)}.ds-plans::before{content:'';position:absolute;left:44px;right:44px;top:22px;height:3px;background:var(--cord)}.ds-plans::after{content:'';position:absolute;left:calc(var(--split) - 6px);top:15px;width:12px;height:18px;border-radius:3px;background:var(--barrel-bands),var(--barrel)}.ds-gather{position:absolute;left:calc(var(--split) - 110px);top:24px;width:220px;height:150px;pointer-events:none;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 150'%3E%3Cg fill='none' stroke='%237a808c' stroke-opacity='.4' stroke-dasharray='4 5'%3E%3Cpath d='M110 0Q70 60 8 150'/%3E%3Cpath d='M110 0Q84 70 52 150'/%3E%3Cpath d='M110 0Q100 80 92 150'/%3E%3Cpath d='M110 0Q120 80 128 150'/%3E%3Cpath d='M110 0Q136 70 168 150'/%3E%3Cpath d='M110 0Q150 60 212 150'/%3E%3C/g%3E%3C/svg%3E\") center top/100% 100% no-repeat;-webkit-mask:linear-gradient(180deg,#000 40%,transparent);mask:linear-gradient(180deg,#000 40%,transparent)}.ds-plan{position:relative;padding:52px 44px 48px}.ds-plan+.ds-plan{background:var(--seam-v) left top/1px 12px repeat-y}.ds-pro.ds-plan{background:var(--seam-v) left top/1px 12px repeat-y,linear-gradient(180deg,rgba(110,91,240,.1),rgba(110,91,240,0) 60%)}.ds-plan h3{margin:0;color:var(--ivory);font-size:.95rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}.ds-price{margin:22px 0 0;color:var(--ivory);font-variant-numeric:tabular-nums}.ds-price span{font-size:3.4rem;font-weight:300;letter-spacing:.01em}.ds-price small{margin-left:4px;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}"
+    },
+    {
       "name": "Journey Drawcord",
       "kind": "custom",
       "refersTo": "",
@@ -452,7 +593,7 @@
   ],
   "narrative": {
     "northStar": "The Drawcord Cape",
-    "overview": "The page is one continuous piece of matte black silk. Graphite channels are stitched into it as every divider and frame, and a single gold drawcord runs its full length: it hangs from the primary button, drapes down to the scroll cue, tracks the journey down the left edge, strings the audience cards, threads the curriculum, crosses the pricing cloth and drops into the closing call to action. A course is a flat cloth; the cord is what gathers it into the shape of the learner. Every surface is part of the same garment, so nothing floats as a card on a white page.\n\nThe mood is tailored, quiet and dark. Display type is light Inter, uppercase, set wide like a label sewn into a collar; body text is plain Inter on silk. Density is low: generous section padding (144px), wide gutters (64-72px), one idea per band. Motion is a slow pull and settle on an expo-out curve; nothing bounces. Depth comes from cloth and light (a faint woven sheen, a soft pool under the laptop, gold rim light on its edges), not from stacked shadows.\n\nTwo hues do work outside the cloth. Purple is the action and nothing else. SkillMantle yellow lives only in the logo mark.",
+    "overview": "The page is one continuous piece of matte black silk. Graphite channels are stitched into it as every divider and frame, and a single gold drawcord runs its full length: it hangs from the primary button, drapes down to the scroll cue, tracks the journey down the left edge, strings the audience cards, threads the curriculum, is pulled taut across the pricing cloth and gathered at its seam, and drops into the closing call to action. A course is a flat cloth; the cord is what gathers it into the shape of the learner. Every surface is part of the same garment, so nothing floats as a card on a white page.\n\nThe mood is tailored, quiet and dark. Display type is light Inter, uppercase, set wide like a label sewn into a collar; body text is plain Inter on silk. Density is low: generous section padding (144px), wide gutters (64-72px), one idea per band. Motion is a slow pull and settle on an expo-out curve; nothing bounces. Depth comes from cloth and light (a faint woven sheen, a soft pool under the laptop, gold rim light on its edges), not from stacked shadows.\n\nTwo hues do work outside the cloth. Purple is the action and nothing else. SkillMantle yellow lives only in the logo mark.",
     "keyCharacteristics": [
       "Matte black silk ground with a faint diagonal woven sheen, never flat CSS black alone on large bands.",
       "Dashed graphite seams as every divider and inset frame stitch.",
@@ -464,7 +605,7 @@
     "rules": [
       {
         "name": "The One Cord Rule",
-        "body": "Gold is the cord and what the cord touches: lines, stops, toggles, marks and focus. It is never a background fill for panels or buttons, and only one headline line per page is set in gold.",
+        "body": "Gold is the cord and what the cord touches: lines, stops, toggles, marks, focus, and the rim light that catches the laptop. It is never a solid fill for panels or buttons (the outline button's 6% hover wash is the ceiling), and only one headline line per page is set in gold.",
         "section": "colors"
       },
       {

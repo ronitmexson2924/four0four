@@ -98,9 +98,11 @@ export const SCREENS = BEATS.flatMap((beat, i) => {
 /**
  * UI cards that lift out of the display (the signature moment). Each is cut
  * from one frame's screenshot: rect = [x, y, w, h] in that 1600x1000 image.
- * liftAt = where in its beat (0..1) the card starts to rise; tilt = slight turn (rad).
+ * liftAt = where in its beat (0..1) the card starts to rise; tilt = slight turn (rad);
+ * grow = how much larger it gets when lifted (default 0.1).
  */
 export const POP_CARDS = [
+  { beat: 3, frame: 'beat-04b-building', rect: [462, 152, 682, 704], liftAt: 0.24, tilt: -0.015, grow: 0.34 },
   { beat: 3, frame: 'beat-04c-roadmap', rect: [450, 120, 960, 266], liftAt: 0.47, tilt: 0.02 },
   { beat: 6, frame: 'beat-07b-editor-passed', rect: [876, 756, 708, 174], liftAt: 0.38, tilt: -0.025 },
   { beat: 7, frame: 'beat-08b-tutor-hint', rect: [610, 168, 660, 352], liftAt: 0.38, tilt: 0.02 },

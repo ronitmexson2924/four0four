@@ -173,13 +173,13 @@ export class Laptop3D {
     keyLight.shadow.bias = -0.0002;
     this.scene.add(keyLight);
 
-    // Warm gold rims from behind on both sides: on the black silk stage they are
-    // what draws the space black edges
-    const rimLight = new THREE.DirectionalLight(0xeccb7e, 1.7);
-    rimLight.position.set(4, 5, -7);
+    // Gold rims grazing the edges from behind on both sides: on the black silk
+    // stage they draw the space black outline in drawcord gold
+    const rimLight = new THREE.DirectionalLight(0xd9a634, 5.5);
+    rimLight.position.set(7, 2.2, -4);
     this.scene.add(rimLight);
-    const rimLeft = new THREE.DirectionalLight(0xdcc28a, 0.9);
-    rimLeft.position.set(-5, 3, -6);
+    const rimLeft = new THREE.DirectionalLight(0xd4a232, 4.2);
+    rimLeft.position.set(-7, 2.2, -4);
     this.scene.add(rimLeft);
   }
 
@@ -456,11 +456,11 @@ export class Laptop3D {
       card.group.visible = card.lift > 0.002;
       card.face.position.y = -0.003 - t * 0.6;           // toward the viewer
       card.face.position.z = t * 0.03;                     // a touch upward
-      card.face.scale.setScalar(1 + t * 0.1);
+      card.face.scale.setScalar(1 + t * (card.grow ?? 0.1));
       card.face.rotation.z = t * card.tilt;                 // slight in-plane turn
       card.faceMat.color.setScalar(brightness);
       card.shadow.position.z = -t * 0.12;                  // shadow falls below the lifted card
-      card.shadow.scale.setScalar(1 + t * 0.12);
+      card.shadow.scale.setScalar(1 + t * ((card.grow ?? 0.1) + 0.02));
       card.shadowMat.opacity = t * 0.7;
     });
   }
@@ -534,7 +534,7 @@ export class Laptop3D {
    * along its view line until the laptop fits, then returns the 2D view offset
    * that centres it there (on phones, it may also move in to fill the space).
    */
-  frameIntoSafeArea({ camPos, look, side }) {
+  frameIntoSafeArea({ camPos: shotPos, look, side }) {
     const vw = this.container.clientWidth;
     const vh = this.container.clientHeight;
     const areas = this.safeAreas || {
@@ -546,6 +546,9 @@ export class Laptop3D {
     const areaW = Math.max(1, area.right - area.left);
     const areaH = Math.max(1, area.bottom - area.top);
     const portrait = this.camera.aspect <= 1; // matches the stacked layout in style.css
+    // On phones the steps are shot nearly straight on, so when the camera moves
+    // in close the crop falls evenly on both sides of the base
+    const camPos = portrait ? [shotPos[0] * (1 - side), shotPos[1], shotPos[2]] : shotPos;
 
     // Distance: projected size scales roughly with 1/distance, so a few passes converge
     let pos = camPos;
@@ -553,7 +556,7 @@ export class Laptop3D {
       const box = this.projectedBounds(pos, look);
       // On phones the base may run past the screen edges while a step shows, so
       // the display itself fills the width and its screens stay readable
-      const widthAllowance = portrait ? 0.94 + 0.3 * side : 0.94;
+      const widthAllowance = portrait ? 0.94 + 0.42 * side : 0.94;
       let scale = Math.max(box.w / (areaW * widthAllowance), box.h / (areaH * 0.94));
       if (!portrait || side < 0.5) scale = Math.max(1, scale);  // only phones may move in
       scale = Math.max(0.7, scale);
