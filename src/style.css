@@ -1806,7 +1806,7 @@ summary:focus-visible {
 }
 
 @media (max-width: 768px) {
-  [data-family="studio"] .nav-actions .btn-primary { padding-right: 12px; }
+  [data-family="studio"] .nav-actions .btn-primary { padding-right: 14px; padding-left: 14px; letter-spacing: 0; }
   [data-family="studio"] .nav-actions .btn-ghost { letter-spacing: 0; }
   [data-family="studio"] .cta-card { padding: 56px 22px; }
 }
@@ -1825,7 +1825,7 @@ summary:focus-visible {
 }
 
 /* ==========================================================================
-   Theme picker: a stitched sheet of four cloth swatches
+   Utilities
    ========================================================================== */
 .visually-hidden {
   position: absolute;
@@ -1834,32 +1834,6 @@ summary:focus-visible {
   overflow: hidden;
   clip: rect(0 0 0 0);
   clip-path: inset(50%);
-  white-space: nowrap;
-}
-
-.btn-theme {
-  gap: 9px;
-  padding-left: 14px;
-  padding-right: 14px;
-  background: none;
-  font-family: inherit;
-}
-
-.btn-theme:focus-visible {
-  outline: 1px solid var(--accent);
-  outline-offset: 2px;
-}
-
-/* the current cloth and its cord, cut on the diagonal */
-.theme-swatch {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  border: 1px solid var(--slate);
-  background: linear-gradient(135deg, var(--silk) 0 50%, var(--accent) 50%);
-}
-
-.btn-theme .theme-toggle-label {
   white-space: nowrap;
 }
 
@@ -2259,8 +2233,6 @@ summary:focus-visible {
   .nav-actions .pull { right: 10px; width: 14px; }
   .label-long { display: none; }
   .label-short { display: inline; }
-  .nav-actions .btn-theme { padding-left: 7px; padding-right: 7px; }
-  .theme-toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .section { padding: 96px 0; }
   .section-head { margin-bottom: 44px; }
   .who-item { padding: 40px 28px 44px; }
