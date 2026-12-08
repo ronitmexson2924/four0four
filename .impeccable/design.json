@@ -1,470 +1,576 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-08T12:00:00Z",
+  "generatedAt": "2026-12-08T22:23:24Z",
   "title": "Design System: SkillMantle",
   "extensions": {
     "colorMeta": {
-      "silk": {
+      "cream": {
         "role": "neutral",
-        "displayName": "Silk Black",
-        "canonical": "#0B0B0D",
+        "displayName": "Cream",
+        "canonical": "#F6F3EC",
         "tonalRamp": [
-          "#131315",
-          "#313137",
-          "#4E4E59",
-          "#6A6A7D",
-          "#8B8B9B",
-          "#AEAEB8",
-          "#D0D0D5",
-          "#F2F2F3"
+          "#1C170D",
+          "#453A21",
+          "#6F5D34",
+          "#988048",
+          "#B79F67",
+          "#CBB990",
+          "#DED3BA",
+          "#F5F2EA"
         ]
       },
-      "silk-raised": {
+      "cream-tint": {
         "role": "neutral",
-        "displayName": "Raised Silk",
-        "canonical": "#0E0E11",
+        "displayName": "Cream Tint",
+        "canonical": "#F1EDE4",
         "tonalRamp": [
-          "#141415",
-          "#313137",
-          "#4E4E59",
-          "#6B6B7C",
-          "#8B8B9B",
-          "#AEAEB8",
-          "#D0D0D5",
-          "#F2F2F3"
+          "#1B170E",
+          "#433923",
+          "#6B5C38",
+          "#947E4D",
+          "#B29C6B",
+          "#C7B794",
+          "#DCD2BC",
+          "#F5F2EB"
         ]
       },
-      "silk-deep": {
+      "cream-deep": {
         "role": "neutral",
-        "displayName": "Deep Silk",
-        "canonical": "#08080A",
+        "displayName": "Cream Deep",
+        "canonical": "#ECE7DC",
         "tonalRamp": [
-          "#131316",
-          "#303038",
-          "#4C4C5B",
-          "#676780",
-          "#88889E",
-          "#ACACB9",
-          "#CFCFD6",
-          "#F2F2F3"
+          "#1A170E",
+          "#423924",
+          "#6A5B39",
+          "#917D4F",
+          "#B09B6E",
+          "#C6B695",
+          "#DBD2BD",
+          "#F4F1EB"
         ]
       },
-      "graphite": {
+      "paper": {
         "role": "neutral",
-        "displayName": "Channel Graphite",
-        "canonical": "#2B2E33",
+        "displayName": "Paper",
+        "canonical": "#FFFFFF",
         "tonalRamp": [
-          "#131415",
-          "#313337",
-          "#4E525A",
-          "#6A717D",
-          "#8B919C",
-          "#AEB2B8",
-          "#D0D2D5",
-          "#F2F2F3"
+          "#141414",
+          "#333333",
+          "#525252",
+          "#707070",
+          "#8F8F8F",
+          "#ADADAD",
+          "#CCCCCC",
+          "#F0F0F0"
         ]
       },
-      "seam": {
+      "pro-cream": {
+        "role": "tertiary",
+        "displayName": "Pro Cream",
+        "canonical": "#FFF6DB",
+        "tonalRamp": [
+          "#271E02",
+          "#614A05",
+          "#9B7608",
+          "#D5A30B",
+          "#F4C12A",
+          "#F7D264",
+          "#FAE39E",
+          "#FDF7E2"
+        ]
+      },
+      "butter": {
+        "role": "tertiary",
+        "displayName": "Butter",
+        "canonical": "#FCEB82",
+        "tonalRamp": [
+          "#272202",
+          "#615405",
+          "#9B8708",
+          "#D5B90B",
+          "#F4D82A",
+          "#F7E264",
+          "#FAED9E",
+          "#FDFAE2"
+        ]
+      },
+      "ink": {
         "role": "neutral",
-        "displayName": "Seam",
-        "canonical": "rgba(122, 128, 140, 0.38)",
+        "displayName": "Ink",
+        "canonical": "#2B2A33",
         "tonalRamp": [
-          "#141415",
-          "#323337",
-          "#4F5259",
-          "#6C717B",
-          "#8C919A",
-          "#AFB1B7",
-          "#D0D2D5",
-          "#F2F2F3"
+          "#131216",
+          "#2F2E38",
+          "#4B4A59",
+          "#68657B",
+          "#86849A",
+          "#A7A6B5",
+          "#C8C7D1",
+          "#EFEEF1"
         ]
       },
-      "seam-soft": {
+      "ink-shadow": {
         "role": "neutral",
-        "displayName": "Soft Seam",
-        "canonical": "rgba(122, 128, 140, 0.22)",
+        "displayName": "Ink Shadow",
+        "canonical": "#07080B",
         "tonalRamp": [
-          "#141415",
-          "#323337",
-          "#4F5259",
-          "#6C717B",
-          "#8C919A",
-          "#AFB1B7",
-          "#D0D2D5",
-          "#F2F2F3"
+          "#101219",
+          "#282D3E",
+          "#3F4964",
+          "#576489",
+          "#7682A8",
+          "#9BA4C0",
+          "#C1C6D7",
+          "#ECEEF3"
         ]
       },
-      "slate": {
+      "ink-rule": {
         "role": "neutral",
-        "displayName": "Gather Slate",
-        "canonical": "#4A515B",
-        "tonalRamp": [
-          "#131416",
-          "#303338",
-          "#4D535B",
-          "#68717F",
-          "#89919D",
-          "#ADB2B9",
-          "#D0D2D5",
-          "#F2F2F3"
-        ]
+        "displayName": "Ink Rule",
+        "canonical": "rgba(43, 42, 51, 0.14)"
       },
-      "gold": {
-        "role": "primary",
-        "displayName": "Drawcord Gold",
-        "canonical": "#D4AF37",
-        "tonalRamp": [
-          "#1B180D",
-          "#4B401D",
-          "#806B28",
-          "#BA992D",
-          "#D3B553",
-          "#D9C78D",
-          "#E5DCC0",
-          "#F6F4EE"
-        ]
-      },
-      "gold-light": {
-        "role": "primary",
-        "displayName": "Polished Gold",
-        "canonical": "#E9CF7A",
-        "tonalRamp": [
-          "#1C190D",
-          "#4D411B",
-          "#846E23",
-          "#C29D25",
-          "#DAB94D",
-          "#DDC988",
-          "#E7DDBE",
-          "#F7F5EE"
-        ]
-      },
-      "gold-deep": {
-        "role": "primary",
-        "displayName": "Cord Shadow Gold",
-        "canonical": "#9C7C1E",
-        "tonalRamp": [
-          "#1C180D",
-          "#4C401C",
-          "#826A26",
-          "#BE9829",
-          "#D6B450",
-          "#DBC78B",
-          "#E6DCBF",
-          "#F7F4EE"
-        ]
-      },
-      "barrel-edge": {
-        "role": "primary",
-        "displayName": "Barrel Edge",
-        "canonical": "#7D6318",
-        "tonalRamp": [
-          "#1B170C",
-          "#4A3E1A",
-          "#7D6318",
-          "#B08C26",
-          "#D0AE4C",
-          "#DAC588",
-          "#E6DBBE",
-          "#F7F4EE"
-        ]
-      },
-      "barrel-band": {
-        "role": "primary",
-        "displayName": "Barrel Band",
-        "canonical": "rgba(60, 46, 10, 0.55)",
-        "tonalRamp": [
-          "#14110A",
-          "#3C2E0A",
-          "#6A5318",
-          "#9C7C1E",
-          "#C9A53A",
-          "#D9C384",
-          "#E6DBBE",
-          "#F7F4EE"
-        ]
-      },
-      "ivory": {
+      "ink-seam": {
         "role": "neutral",
-        "displayName": "Ivory",
-        "canonical": "#EDE8DC",
-        "tonalRamp": [
-          "#181611",
-          "#3F3929",
-          "#6A5D3E",
-          "#978250",
-          "#B3A074",
-          "#C6BBA0",
-          "#DCD6C9",
-          "#F4F3F0"
-        ]
+        "displayName": "Ink Seam",
+        "canonical": "rgba(43, 42, 51, 0.22)"
       },
       "text": {
         "role": "neutral",
-        "displayName": "Linen",
-        "canonical": "#C4C2BB",
+        "displayName": "Slate Text",
+        "canonical": "#4B5265",
         "tonalRamp": [
-          "#151514",
-          "#373532",
-          "#59564F",
-          "#7B786C",
-          "#9A978C",
-          "#B7B5AF",
-          "#D5D4D1",
-          "#F3F3F2"
+          "#111317",
+          "#2B303B",
+          "#464C5E",
+          "#606981",
+          "#7E879F",
+          "#A1A8B9",
+          "#C4C9D4",
+          "#EDEFF2"
         ]
       },
       "muted": {
         "role": "neutral",
-        "displayName": "Ash",
-        "canonical": "#90949C",
+        "displayName": "Slate Muted",
+        "canonical": "#5E6478",
+        "tonalRamp": [
+          "#121317",
+          "#2D3039",
+          "#484C5C",
+          "#63697E",
+          "#81879C",
+          "#A3A8B7",
+          "#C6C9D2",
+          "#EEEFF2"
+        ]
+      },
+      "slate": {
+        "role": "neutral",
+        "displayName": "Slate",
+        "canonical": "#8A8790",
         "tonalRamp": [
           "#141415",
-          "#323336",
-          "#505258",
-          "#6D717A",
-          "#8E9199",
-          "#AFB2B6",
-          "#D1D2D4",
-          "#F2F2F3"
+          "#323135",
+          "#514E55",
+          "#6F6C75",
+          "#8D8A93",
+          "#ACAAB1",
+          "#CBCACE",
+          "#F0EFF0"
+        ]
+      },
+      "violet": {
+        "role": "primary",
+        "displayName": "Roadmap Violet",
+        "canonical": "#5A42DC",
+        "tonalRamp": [
+          "#0B0622",
+          "#1B1056",
+          "#2B198A",
+          "#3B23BD",
+          "#5A42DC",
+          "#8775E6",
+          "#B4A9EF",
+          "#E8E5FA"
+        ]
+      },
+      "violet-light": {
+        "role": "primary",
+        "displayName": "Violet Light",
+        "canonical": "#8F7FF2",
+        "tonalRamp": [
+          "#080425",
+          "#15095D",
+          "#220F94",
+          "#2E15CC",
+          "#4D33EA",
+          "#7D6BF0",
+          "#AEA2F6",
+          "#E7E3FC"
         ]
       },
       "purple": {
-        "role": "secondary",
+        "role": "primary",
         "displayName": "Action Purple",
         "canonical": "#6E5BF0",
         "tonalRamp": [
-          "#0E0B1E",
-          "#1E1751",
-          "#2A1B8C",
-          "#3018CF",
-          "#5641E5",
-          "#8E82E4",
-          "#C1BBEA",
-          "#EEEDF8"
+          "#080325",
+          "#13095D",
+          "#1F0E96",
+          "#2B13CE",
+          "#4931EC",
+          "#7B69F1",
+          "#ACA2F6",
+          "#E6E3FC"
         ]
       },
       "purple-hover": {
-        "role": "secondary",
-        "displayName": "Lifted Purple",
-        "canonical": "#7F6EF5",
+        "role": "primary",
+        "displayName": "Purple Hover",
+        "canonical": "#5E4AE6",
         "tonalRamp": [
-          "#0D0B1E",
-          "#1D1553",
-          "#27198F",
-          "#2C14D3",
-          "#533DE9",
-          "#8C7FE6",
-          "#C0BAEB",
-          "#EEEDF8"
-        ]
-      },
-      "purple-deep": {
-        "role": "secondary",
-        "displayName": "Deep Purple",
-        "canonical": "#5A42DC",
-        "tonalRamp": [
-          "#0F0D1C",
-          "#231C4C",
-          "#342583",
-          "#4028BF",
-          "#644FD7",
-          "#978ADC",
-          "#C5BFE6",
-          "#EFEEF7"
+          "#090524",
+          "#160C5A",
+          "#24148F",
+          "#311BC5",
+          "#503AE4",
+          "#7F70EB",
+          "#AFA5F3",
+          "#E7E4FB"
         ]
       },
       "purple-pressed": {
-        "role": "secondary",
-        "displayName": "Pressed Purple",
+        "role": "primary",
+        "displayName": "Purple Pressed",
         "canonical": "#4B35C4",
         "tonalRamp": [
-          "#0E0C1C",
-          "#211A4B",
-          "#33238A",
-          "#4B35C4",
-          "#6652DA",
-          "#988CDC",
-          "#C6C0E6",
-          "#EFEEF7"
+          "#0C0920",
+          "#1F1650",
+          "#312380",
+          "#4430B1",
+          "#624ECF",
+          "#8D7FDC",
+          "#B8AFE9",
+          "#EAE7F8"
         ]
       },
       "on-action": {
-        "role": "neutral",
+        "role": "primary",
         "displayName": "Action White",
         "canonical": "#FFFFFF",
         "tonalRamp": [
           "#141414",
           "#333333",
-          "#555555",
-          "#777777",
-          "#999999",
-          "#BBBBBB",
-          "#DDDDDD",
-          "#FFFFFF"
+          "#525252",
+          "#707070",
+          "#8F8F8F",
+          "#ADADAD",
+          "#CCCCCC",
+          "#F0F0F0"
+        ]
+      },
+      "brand-red": {
+        "role": "secondary",
+        "displayName": "Signal Red",
+        "canonical": "#B3261E",
+        "tonalRamp": [
+          "#230706",
+          "#57130F",
+          "#8C1E17",
+          "#C02920",
+          "#DF473F",
+          "#E87973",
+          "#F0ACA8",
+          "#FBE6E5"
+        ]
+      },
+      "brand-red-hover": {
+        "role": "secondary",
+        "displayName": "Signal Red Hover",
+        "canonical": "#9A2019",
+        "tonalRamp": [
+          "#230706",
+          "#58120E",
+          "#8C1D17",
+          "#C1281F",
+          "#E0473E",
+          "#E87973",
+          "#F1ABA7",
+          "#FBE6E5"
+        ]
+      },
+      "brand-yellow": {
+        "role": "secondary",
+        "displayName": "Checkpoint Yellow",
+        "canonical": "#FFC83D",
+        "tonalRamp": [
+          "#271C02",
+          "#614705",
+          "#9B7108",
+          "#D59C0B",
+          "#F4BB2A",
+          "#F7CD64",
+          "#FAE09E",
+          "#FDF6E2"
+        ]
+      },
+      "brand-yellow-hover": {
+        "role": "secondary",
+        "displayName": "Checkpoint Yellow Hover",
+        "canonical": "#F5B91F",
+        "tonalRamp": [
+          "#271C02",
+          "#614705",
+          "#9B7208",
+          "#D59D0B",
+          "#F4BB2A",
+          "#F7CE64",
+          "#FAE09E",
+          "#FDF6E2"
+        ]
+      },
+      "check-green": {
+        "role": "secondary",
+        "displayName": "Check Green",
+        "canonical": "#1F8F5A",
+        "tonalRamp": [
+          "#072215",
+          "#125435",
+          "#1D8654",
+          "#28B874",
+          "#47D793",
+          "#79E2B0",
+          "#ABEDCE",
+          "#E6FAF0"
+        ]
+      },
+      "night": {
+        "role": "neutral",
+        "displayName": "Night",
+        "canonical": "#13141A",
+        "tonalRamp": [
+          "#111218",
+          "#2B2D3B",
+          "#45495E",
+          "#5F6482",
+          "#7D82A0",
+          "#A1A4BA",
+          "#C4C6D4",
+          "#EDEEF2"
+        ]
+      },
+      "night-text": {
+        "role": "neutral",
+        "displayName": "Night Text",
+        "canonical": "#E6E4EE",
+        "tonalRamp": [
+          "#121019",
+          "#2C273F",
+          "#463F64",
+          "#61578A",
+          "#7F75A8",
+          "#A29BC0",
+          "#C5C0D8",
+          "#EEECF3"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted",
+        "canonical": "#A9ADBC",
+        "tonalRamp": [
+          "#121317",
+          "#2D2F39",
+          "#474C5C",
+          "#62687E",
+          "#81879D",
+          "#A3A8B8",
+          "#C6C8D2",
+          "#EEEFF2"
         ]
       },
       "logo-yellow": {
         "role": "tertiary",
-        "displayName": "Mantle Yellow",
+        "displayName": "Logo Yellow",
         "canonical": "#FDF403",
         "tonalRamp": [
-          "#1F1E0A",
-          "#575411",
-          "#979211",
-          "#DFD708",
-          "#F4ED32",
-          "#EDE979",
-          "#EFEDB6",
-          "#F9F8EC"
+          "#272502",
+          "#615E05",
+          "#9B9608",
+          "#D5CE0B",
+          "#F4ED2A",
+          "#F7F264",
+          "#FAF79E",
+          "#FDFCE2"
+        ]
+      },
+      "logo-violet": {
+        "role": "tertiary",
+        "displayName": "Logo Violet",
+        "canonical": "#8A54FA",
+        "tonalRamp": [
+          "#0E0227",
+          "#230561",
+          "#38089B",
+          "#4D0BD5",
+          "#6C2AF4",
+          "#9464F7",
+          "#BC9EFA",
+          "#EBE2FD"
+        ]
+      },
+      "laptop-citrus": {
+        "role": "tertiary",
+        "displayName": "Citrus",
+        "canonical": "#F7C22A",
+        "tonalRamp": [
+          "#271D02",
+          "#614905",
+          "#9B7508",
+          "#D5A10B",
+          "#F4C02A",
+          "#F7D164",
+          "#FAE29E",
+          "#FDF6E2"
         ]
       }
     },
     "typographyMeta": {
       "display": {
         "displayName": "Display",
-        "purpose": "Hero headline only; uppercase, optically centred with a negative right margin equal to its tracking."
+        "purpose": "Hero headline only; second line in Roadmap Violet."
+      },
+      "headline-lg": {
+        "displayName": "Headline Lg",
+        "purpose": "Closing call-to-action title."
       },
       "headline": {
         "displayName": "Headline",
-        "purpose": "Section titles; smaller step for journey captions, larger for the closing call to action."
+        "purpose": "Section titles."
       },
       "headline-sm": {
-        "displayName": "Headline Small",
-        "purpose": "Journey caption titles; 0.14em."
-      },
-      "headline-lg": {
-        "displayName": "Headline Large",
-        "purpose": "Closing call to action title."
-      },
-      "brand": {
-        "displayName": "Brand",
-        "purpose": "Wordmark beside the logo; the only tightly tracked text."
-      },
-      "brand-sm": {
-        "displayName": "Brand Small",
-        "purpose": "Wordmark on phones."
-      },
-      "title-row": {
-        "displayName": "Row Title",
-        "purpose": "FAQ questions and curriculum track steps; mixed case, Ivory."
+        "displayName": "Headline Sm",
+        "purpose": "Journey caption titles."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Card, plan and footer column titles; uppercase."
+        "purpose": "Card and plan titles."
+      },
+      "title-row": {
+        "displayName": "Title Row",
+        "purpose": "FAQ questions and curriculum steps."
+      },
+      "brand": {
+        "displayName": "Brand",
+        "purpose": "Wordmark beside the logo."
       },
       "lead-hero": {
-        "displayName": "Hero Lead",
-        "purpose": "Hero subtitle under the display line; balanced."
+        "displayName": "Lead Hero",
+        "purpose": "Hero description under the headline."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "Section intros; held to 62ch."
-      },
-      "body-caption": {
-        "displayName": "Caption Body",
-        "purpose": "Journey caption copy beside the laptop."
+        "purpose": "Section intros, held to 62ch."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Reading text; never uppercase or tracked; FAQ answers within 64ch."
-      },
-      "body-caption-sm": {
-        "displayName": "Caption Body Small",
-        "purpose": "Journey caption copy when stacked under the laptop."
+        "purpose": "Reading text; FAQ answers held to 64ch."
       },
       "body-sm": {
-        "displayName": "Body Small",
+        "displayName": "Body Sm",
         "purpose": "Footer links."
       },
-      "body-xs": {
-        "displayName": "Body Extra Small",
-        "purpose": "Footer base line."
-      },
-      "label-lg": {
-        "displayName": "Label Large",
-        "purpose": "Price units and the closing checklist."
-      },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Nav links and chips; uppercase, 0.18-0.2em."
-      },
-      "label-sm": {
-        "displayName": "Label Small",
-        "purpose": "Footer column heads."
-      },
-      "label-cue": {
-        "displayName": "Cue Label",
-        "purpose": "Scroll cue; widest tracking (0.32em)."
-      },
-      "label-count": {
-        "displayName": "Count Label",
-        "purpose": "Journey step count; tabular figures."
-      },
-      "label-xs": {
-        "displayName": "Label Extra Small",
-        "purpose": "The 'added' tag on the roadmap stop."
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Navbar section links."
       },
       "button": {
         "displayName": "Button",
-        "purpose": "Button labels; uppercase."
+        "purpose": "Button labels, sentence case."
       },
-      "button-lg": {
-        "displayName": "Button Large",
-        "purpose": "Large button labels."
+      "chip": {
+        "displayName": "Chip",
+        "purpose": "Language chips."
+      },
+      "label-head": {
+        "displayName": "Label Head",
+        "purpose": "Footer column heads, uppercase."
+      },
+      "label-cue": {
+        "displayName": "Label Cue",
+        "purpose": "Scroll cue label, uppercase."
+      },
+      "label-count": {
+        "displayName": "Label Count",
+        "purpose": "Journey step count, tabular."
       },
       "numeral": {
         "displayName": "Numeral",
-        "purpose": "Plan prices; tabular figures."
+        "purpose": "Plan prices, tabular."
       }
     },
     "shadows": [
       {
-        "name": "barrel-drop",
-        "value": "0 1px 3px rgba(0, 0, 0, 0.5)",
-        "purpose": "Barrel stopper on a button cord."
+        "name": "ink-offset",
+        "value": "3px 3px 0 #07080B",
+        "purpose": "Every inked card, button, chip, plan, panel and the screenshot mount at rest."
       },
       {
-        "name": "toggle-drop",
-        "value": "0 2px 6px rgba(0, 0, 0, 0.6)",
-        "purpose": "Journey cord toggle."
+        "name": "ink-lift",
+        "value": "4px 4px 0 #07080B",
+        "purpose": "A button on hover, with translate(-1px, -1px)."
       },
       {
-        "name": "tab-drop",
-        "value": "0 12px 24px -14px rgba(0, 0, 0, 0.9)",
-        "purpose": "Primary button only."
+        "name": "ink-press",
+        "value": "1px 1px 0 #07080B",
+        "purpose": "A button held down, with translate(2px, 2px)."
       },
       {
-        "name": "mount-drop",
-        "value": "0 50px 90px -40px rgba(0, 0, 0, 0.95)",
-        "purpose": "Screenshot mounted on deep silk."
+        "name": "ink-small",
+        "value": "2px 2px 0 #07080B",
+        "purpose": "The scroll cue mouse."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Pull and settle: cord barrels, nav underline, FAQ plus, added stop, caption arrival."
+        "purpose": "Every reveal, settle and underline draw."
       },
       {
-        "name": "color-shift",
-        "value": "0.25s ease",
-        "purpose": "Color, background and border state changes."
+        "name": "press",
+        "value": "transform 0.15s ease, box-shadow 0.15s ease",
+        "purpose": "Button lift and press."
       },
       {
-        "name": "pull",
-        "value": "0.45s var(--ease-out)",
-        "purpose": "Barrel slide, underline draw, plus rotation."
+        "name": "road-draw",
+        "value": "1.8s var(--ease-out) 0.2s",
+        "purpose": "The roadmap line drawing itself in on arrival."
       },
       {
-        "name": "caption-arrive",
-        "value": "opacity 0.6s ease 0.2s, transform 0.9s var(--ease-out) 0.2s",
-        "purpose": "Journey caption arriving after the previous one clears (leaving: 0.2-0.3s)."
+        "name": "road-flow",
+        "value": "1.4s linear infinite",
+        "purpose": "Dashes below the cue travelling downward."
       },
       {
-        "name": "cue-pull",
-        "value": "2.8s var(--ease-out) infinite",
-        "purpose": "Scroll cue barrel tugging down 9px; disabled under reduced motion."
+        "name": "node-pop",
+        "value": "0.6s var(--ease-out)",
+        "purpose": "Roadmap nodes scaling in (start at 0.15s, checkpoint at 1.2s)."
+      },
+      {
+        "name": "wheel-roll",
+        "value": "1.6s var(--ease-out) infinite",
+        "purpose": "The scroll cue wheel dot rolling down."
+      },
+      {
+        "name": "nav-arrive",
+        "value": "opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out)",
+        "purpose": "Log In and the Start button fading up after the first screen."
+      },
+      {
+        "name": "laptop-float",
+        "value": "sin(t / 650ms) at 0.8% of viewport height",
+        "purpose": "The peeking laptop floating on the first screen."
       }
     ],
     "breakpoints": [
@@ -491,29 +597,29 @@
     ],
     "materials": [
       {
-        "name": "cord",
-        "value": "var(--cord) / var(--cord-v)",
-        "purpose": "3px two-strand braided gold tile (gold-deep base, gold strands)."
+        "name": "ink-outline",
+        "value": "2px solid #2B2A33",
+        "purpose": "Every inked object."
       },
       {
-        "name": "barrel",
-        "value": "var(--barrel-bands), var(--barrel)",
-        "purpose": "Gold barrel stopper with Barrel Edge lips and a Barrel Band near each end."
+        "name": "section-rule",
+        "value": "2px #2B2A33 inside the content width",
+        "purpose": "Opens each band."
       },
       {
-        "name": "seam",
-        "value": "var(--seam-h) / var(--seam-v)",
-        "purpose": "Dashed graphite thread, 6px on / 6px off at 42% opacity, as every divider."
+        "name": "row-rule",
+        "value": "1px rgba(43, 42, 51, 0.14)",
+        "purpose": "FAQ row dividers."
       },
       {
-        "name": "silk-sheen",
-        "value": "linear-gradient(112deg, rgba(210,214,224,0) 30%, rgba(210,214,224,0.016) 46%, rgba(210,214,224,0) 60%), var(--silk)",
-        "purpose": "Faint woven sheen on section bands, about 1.5% (68deg at 0.014 on raised silk)."
+        "name": "stage-light",
+        "value": "cream ground, peach pool rgba(255, 226, 204, 0.55), warm vignette rgba(222, 214, 200, 0.35)",
+        "purpose": "The journey stage behind the laptop."
       },
       {
-        "name": "pleat-fan",
-        "value": "six dashed quadratic strokes, seam grey at 40%, dasharray 4 5, masked to fade by 60%",
-        "purpose": "The gather a pull draws into the cloth, fanning down from the pricing seam barrel."
+        "name": "laptop",
+        "value": "matte painted aluminium #F7C22A, roughness 0.6, ink keys #2B2A33, even black screen border, round feet",
+        "purpose": "The 3D laptop, after the reference recording."
       }
     ]
   },
@@ -522,134 +628,131 @@
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "The one action: purple tab carrying a gold cord toggle that pulls outward on hover.",
-      "html": "<a href=\"#\" class=\"ds-btn ds-btn-primary\">Start Learning Free<span class=\"ds-pull\" aria-hidden=\"true\"></span></a>",
-      "css": ".ds-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:11px 20px;border-radius:2px;border:1px solid transparent;font-family: var(--font-sans);font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;text-decoration:none;cursor:pointer;transition:background-color .25s ease,border-color .25s ease,color .25s ease}.ds-btn:focus-visible{outline:1px solid var(--gold);outline-offset:4px}.ds-btn-primary{padding-right:52px;background:var(--purple);color:#fff;border-color:var(--purple-hover);box-shadow:0 12px 24px -14px rgba(0,0,0,.9)}.ds-btn-primary:hover{background:var(--purple-deep)}.ds-btn-primary:active{background:#4B35C4}.ds-pull{position:absolute;right:12px;top:50%;width:26px;height:3px;margin-top:-1.5px;background:var(--cord);border-radius:1px}.ds-pull::after{content:'';position:absolute;right:-2px;top:50%;width:8px;height:12px;margin-top:-6px;border-radius:3px;background:var(--barrel-bands),var(--barrel);box-shadow:0 1px 3px rgba(0,0,0,.5);transition:transform .45s var(--ease-out)}.ds-btn-primary:hover .ds-pull::after{transform:translateX(4px)}"
+      "description": "The main action: Action Purple, inked, on the hard offset; lifts on hover and presses in when held.",
+      "html": "<a href=\"#\" class=\"ds-btn ds-btn-primary\">Start Learning Free</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:11px 22px;border:2px solid #2B2A33;border-radius:12px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:.92rem;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 #07080B;transition:transform .15s ease,box-shadow .15s ease,background-color .2s ease}.ds-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #07080B}.ds-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #07080B}.ds-btn:focus-visible{outline:1px solid #5A42DC;outline-offset:4px}.ds-btn-primary{background:#6E5BF0;color:#fff}.ds-btn-primary:hover{background:#5E4AE6}.ds-btn-primary:active{background:#4B35C4}"
+    },
+    {
+      "name": "Navbar Start Button",
+      "kind": "button",
+      "refersTo": "button-nav",
+      "description": "The navbar action in Signal Red; hidden on the first screen, it fades up once the journey begins.",
+      "html": "<a href=\"#\" class=\"ds-btn ds-btn-nav\">Start Learning Free</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:11px 22px;border:2px solid #2B2A33;border-radius:12px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:.92rem;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 #07080B;transition:transform .15s ease,box-shadow .15s ease,background-color .2s ease}.ds-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #07080B}.ds-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #07080B}.ds-btn:focus-visible{outline:1px solid #5A42DC;outline-offset:4px}.ds-btn-nav{background:#B3261E;color:#fff}.ds-btn-nav:hover{background:#9A2019}"
+    },
+    {
+      "name": "Pro Button",
+      "kind": "button",
+      "refersTo": "button-pro",
+      "description": "The Pro plan action in Checkpoint Yellow with an Ink label.",
+      "html": "<a href=\"#\" class=\"ds-btn ds-btn-pro\">Get Pro access for ₹149/mo</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:11px 22px;border:2px solid #2B2A33;border-radius:12px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:.92rem;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 #07080B;transition:transform .15s ease,box-shadow .15s ease,background-color .2s ease}.ds-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #07080B}.ds-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #07080B}.ds-btn:focus-visible{outline:1px solid #5A42DC;outline-offset:4px}.ds-btn-pro{background:#FFC83D;color:#2B2A33}.ds-btn-pro:hover{background:#F5B91F}"
     },
     {
       "name": "Outline Button",
       "kind": "button",
       "refersTo": "button-outline",
-      "description": "Secondary action: gold edge with a dashed gold stitch inset.",
-      "html": "<a href=\"#\" class=\"ds-btn-outline\">Start free</a>",
-      "css": ".ds-btn-outline{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:11px 20px;border-radius:2px;font-family: var(--font-sans);font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;background:transparent;color:var(--ivory);border:1px solid rgba(212,175,55,.45);outline:1px dashed rgba(212,175,55,.28);outline-offset:-5px;transition:background-color .25s ease,border-color .25s ease}.ds-btn-outline:hover{border-color:var(--gold);background:rgba(212,175,55,.06)}.ds-btn-outline:focus-visible{outline-style:solid;outline-color:var(--gold);outline-offset:4px}"
-    },
-    {
-      "name": "Ghost Button",
-      "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "Quiet text action such as Log In.",
-      "html": "<a href=\"#\" class=\"ds-btn-ghost\">Log In</a>",
-      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;min-height:42px;padding:11px 20px;font-family: var(--font-sans);font-size:.74rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--text);transition:color .25s ease}.ds-btn-ghost:hover{color:var(--ivory)}.ds-btn-ghost:focus-visible{outline:1px solid var(--gold);outline-offset:4px}"
-    },
-    {
-      "name": "Nav Links",
-      "kind": "nav",
-      "refersTo": "nav-link",
-      "description": "Tracked uppercase links; a gold thread draws in underneath on hover.",
-      "html": "<nav class=\"ds-nav\"><a href=\"#\">How it works</a><a href=\"#\">Curriculum</a><a href=\"#\">Pricing</a></nav>",
-      "css": ".ds-nav{display:flex;gap:6px;background:var(--silk);padding:8px}.ds-nav a{position:relative;padding:10px 14px;font-family: var(--font-sans);font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .25s ease}.ds-nav a::after{content:'';position:absolute;left:14px;right:14px;bottom:4px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left center;transition:transform .45s var(--ease-out)}.ds-nav a:hover{color:var(--ivory)}.ds-nav a:hover::after{transform:scaleX(1)}.ds-nav a:focus-visible{outline:1px solid var(--gold);outline-offset:4px;border-radius:2px}"
+      "description": "Paper with an Ink label, inked and offset like the primary.",
+      "html": "<a href=\"#\" class=\"ds-btn ds-btn-outline\">Start free</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:11px 22px;border:2px solid #2B2A33;border-radius:12px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:.92rem;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 #07080B;transition:transform .15s ease,box-shadow .15s ease,background-color .2s ease}.ds-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #07080B}.ds-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #07080B}.ds-btn:focus-visible{outline:1px solid #5A42DC;outline-offset:4px}.ds-btn-outline{background:#fff;color:#2B2A33}"
     },
     {
       "name": "Language Chip",
       "kind": "chip",
       "refersTo": "chip-language",
-      "description": "Static stitched tag naming a language.",
-      "html": "<ul class=\"ds-chips\"><li>Python</li><li>Java</li><li>C++</li><li>JavaScript</li></ul>",
-      "css": ".ds-chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}.ds-chips li{padding:11px 16px;border:1px solid var(--graphite);outline:1px dashed var(--seam-soft);outline-offset:-5px;border-radius:2px;font-family: var(--font-sans);font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ivory)}"
+      "description": "A Paper pill with an Ink outline; static.",
+      "html": "<span class=\"ds-chip\">JavaScript</span>",
+      "css": ".ds-chip{display:inline-block;padding:11px 16px;background:#fff;border:2px solid #2B2A33;border-radius:999px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:.86rem;font-weight:600;color:#2B2A33}"
     },
     {
-      "name": "Stitched Card",
+      "name": "Card",
       "kind": "card",
-      "refersTo": "card-stitched",
-      "description": "Raised silk panel with an inset stitch, hung from the cord by a thread and barrel.",
-      "html": "<div class=\"ds-hang\"><article class=\"ds-card\"><h3>Starting from scratch</h3><p>Pick Python, Java, C++ or JavaScript. A short assessment places you.</p></article></div>",
-      "css": ".ds-hang{position:relative;padding-top:64px;max-width:360px}.ds-hang::before{content:'';position:absolute;left:0;right:0;top:12px;height:3px;background:var(--cord)}.ds-card{position:relative;padding:34px 36px 40px;background:var(--silk-raised);border:1px solid var(--graphite);outline:1px dashed var(--seam-soft);outline-offset:-8px}.ds-card::before{content:'';position:absolute;left:36px;top:-51px;height:51px;width:1px;background:var(--seam-v)}.ds-card::after{content:'';position:absolute;left:31px;top:-59px;width:11px;height:18px;border-radius:3px;background:var(--barrel-bands),var(--barrel)}.ds-card h3{margin:0;color:var(--ivory);font-family: var(--font-sans);font-size:.95rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;line-height:1.4}.ds-card p{margin:16px 0 0;color:var(--text);font-family: var(--font-sans);line-height:1.65}"
+      "refersTo": "card",
+      "description": "Paper on the desk: 2px Ink outline, 16px corners, the 3px hard offset.",
+      "html": "<article class=\"ds-card\"><h3>Starting from scratch</h3><p>Pick Python, Java, C++ or JavaScript. A short assessment places you, and your roadmap starts with the basics, one week at a time.</p></article>",
+      "css": ".ds-card{max-width:340px;padding:32px 30px 34px;background:#fff;border:2px solid #2B2A33;border-radius:16px;box-shadow:3px 3px 0 #07080B;font-family:Inter,ui-sans-serif,system-ui,sans-serif}.ds-card h3{margin:0;font-size:1.12rem;font-weight:700;letter-spacing:-.01em;color:#2B2A33}.ds-card p{margin:16px 0 0;line-height:1.65;color:#4B5265}"
     },
     {
-      "name": "Pricing Cloth",
+      "name": "Pro Plan",
       "kind": "card",
-      "refersTo": "plan-panel",
-      "description": "Two plans on one stitched cloth split 5fr/7fr; the cord runs taut across and is gathered by a barrel on the seam, with pleats fanning from it.",
-      "html": "<div class=\"ds-plans\"><span class=\"ds-gather\"></span><div class=\"ds-plan\"><h3>Free Starter</h3><p class=\"ds-price\"><span>₹0</span></p></div><div class=\"ds-plan ds-pro\"><h3>Pro</h3><p class=\"ds-price\"><span>₹149</span><small>/ month</small></p></div></div>",
-      "css": ".ds-plans{--split:41.666%;position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);max-width:640px;background:var(--silk-raised);border:1px solid var(--graphite);outline:1px dashed var(--seam-soft);outline-offset:-8px;font-family:var(--font-sans)}.ds-plans::before{content:'';position:absolute;left:44px;right:44px;top:22px;height:3px;background:var(--cord)}.ds-plans::after{content:'';position:absolute;left:calc(var(--split) - 6px);top:15px;width:12px;height:18px;border-radius:3px;background:var(--barrel-bands),var(--barrel)}.ds-gather{position:absolute;left:calc(var(--split) - 110px);top:24px;width:220px;height:150px;pointer-events:none;background:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 150'%3E%3Cg fill='none' stroke='%237a808c' stroke-opacity='.4' stroke-dasharray='4 5'%3E%3Cpath d='M110 0Q70 60 8 150'/%3E%3Cpath d='M110 0Q84 70 52 150'/%3E%3Cpath d='M110 0Q100 80 92 150'/%3E%3Cpath d='M110 0Q120 80 128 150'/%3E%3Cpath d='M110 0Q136 70 168 150'/%3E%3Cpath d='M110 0Q150 60 212 150'/%3E%3C/g%3E%3C/svg%3E\") center top/100% 100% no-repeat;-webkit-mask:linear-gradient(180deg,#000 40%,transparent);mask:linear-gradient(180deg,#000 40%,transparent)}.ds-plan{position:relative;padding:52px 44px 48px}.ds-plan+.ds-plan{background:var(--seam-v) left top/1px 12px repeat-y}.ds-pro.ds-plan{background:var(--seam-v) left top/1px 12px repeat-y,linear-gradient(180deg,rgba(110,91,240,.1),rgba(110,91,240,0) 60%)}.ds-plan h3{margin:0;color:var(--ivory);font-size:.95rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase}.ds-price{margin:22px 0 0;color:var(--ivory);font-variant-numeric:tabular-nums}.ds-price span{font-size:3.4rem;font-weight:300;letter-spacing:.01em}.ds-price small{margin-left:4px;font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}"
+      "refersTo": "plan-pro",
+      "description": "The recommended plan on Pro Cream with the yellow button and green checks.",
+      "html": "<article class=\"ds-plan\"><h3>SkillMantle Pro</h3><p class=\"ds-price\"><b>₹149</b> / month</p><ul><li>Unlimited AI-Generated Custom Learning Roadmaps</li></ul></article>",
+      "css": ".ds-plan{max-width:420px;padding:52px 44px 48px;background:#FFF6DB;border:2px solid #2B2A33;border-radius:16px;box-shadow:3px 3px 0 #07080B;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#4B5265}.ds-plan h3{margin:0;font-size:1.12rem;font-weight:700;color:#2B2A33}.ds-price b{font-size:3.4rem;font-weight:700;letter-spacing:-.03em;color:#2B2A33}.ds-plan ul{padding:0;list-style:none}.ds-plan li{position:relative;padding-left:24px}.ds-plan li::before{content:'';position:absolute;left:2px;top:5px;width:5px;height:10px;border:solid #1F8F5A;border-width:0 2px 2px 0;transform:rotate(45deg)}"
     },
     {
-      "name": "Journey Drawcord",
-      "kind": "custom",
-      "refersTo": "",
-      "description": "Signature progress cord: dashed channel, braided gold cord pulled to the toggle, stops gold once passed.",
-      "html": "<div class=\"ds-cord\" style=\"--pull:.55\"><span class=\"ds-ch\"></span><span class=\"ds-line\"></span><span class=\"ds-stop is-passed\" style=\"--at:0\"></span><span class=\"ds-stop is-passed\" style=\"--at:.25\"></span><span class=\"ds-stop is-passed\" style=\"--at:.5\"></span><span class=\"ds-stop\" style=\"--at:.75\"></span><span class=\"ds-stop\" style=\"--at:1\"></span><span class=\"ds-toggle\"></span></div>",
-      "css": ".ds-cord{position:relative;width:18px;height:220px;margin:20px 30px}.ds-ch{position:absolute;left:50%;top:-14px;bottom:-14px;border-left:1px dashed var(--seam)}.ds-line{position:absolute;left:50%;top:-14px;width:3px;margin-left:-1px;height:calc(var(--pull)*(100% + 14px) + 14px);background:var(--cord-v);border-radius:1px}.ds-stop{position:absolute;left:50%;top:calc(var(--at)*100%);width:7px;height:7px;margin:-3.5px 0 0 -3px;border-radius:50%;background:var(--silk);border:1px solid var(--slate);transition:background-color .4s ease,border-color .4s ease}.ds-stop.is-passed{background:var(--gold);border-color:var(--gold)}.ds-toggle{position:absolute;left:50%;top:calc(var(--pull)*100%);width:10px;height:18px;margin:-9px 0 0 -4.5px;border-radius:4px;background:var(--barrel-bands),var(--barrel);box-shadow:0 2px 6px rgba(0,0,0,.6)}"
+      "name": "Navbar",
+      "kind": "navigation",
+      "refersTo": "nav-link",
+      "description": "Cream bar with a 2px Ink rule; links in Slate Text with a 2px Ink underline drawing in on hover.",
+      "html": "<nav class=\"ds-nav\"><b>SkillMantle</b><a href=\"#\">How it works</a><a href=\"#\">Pricing</a></nav>",
+      "css": ".ds-nav{display:flex;gap:6px;align-items:center;height:68px;padding:0 24px;background:#F6F3EC;border-bottom:2px solid #2B2A33;font-family:Inter,ui-sans-serif,system-ui,sans-serif}.ds-nav b{margin-right:auto;color:#2B2A33}.ds-nav a{padding:10px 14px;font-size:.92rem;font-weight:500;color:#4B5265;text-decoration:none}.ds-nav a:hover{color:#2B2A33;text-decoration:underline 2px;text-underline-offset:6px}"
     },
     {
-      "name": "FAQ Row",
-      "kind": "custom",
-      "refersTo": "",
-      "description": "Seam-divided disclosure with a gold plus that turns to a cross when open.",
-      "html": "<div class=\"ds-faq\"><details><summary>Which languages can I learn?</summary><p>Python, Java, C++ and JavaScript.</p></details><details><summary>Is there a free plan?</summary><p>Yes, Free Starter is ₹0.</p></details></div>",
-      "css": ".ds-faq{background:var(--seam-h) left top/12px 1px repeat-x;font-family: var(--font-sans);}.ds-faq details{background:var(--seam-h) left bottom/12px 1px repeat-x}.ds-faq summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:26px 0;font-size:1.04rem;font-weight:500;color:var(--ivory);cursor:pointer;list-style:none;transition:color .25s ease}.ds-faq summary::-webkit-details-marker{display:none}.ds-faq summary:hover{color:#fff}.ds-faq summary:focus-visible{outline:1px solid var(--gold);outline-offset:4px;border-radius:2px}.ds-faq summary::after{content:'';width:12px;height:12px;flex-shrink:0;background:var(--gold);-webkit-mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1v12M1 7h12' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E\") center/contain no-repeat;mask:url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M7 1v12M1 7h12' stroke='black' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E\") center/contain no-repeat;transition:transform .45s var(--ease-out)}.ds-faq details[open] summary::after{transform:rotate(45deg)}.ds-faq p{margin:0;padding:0 40px 28px 0;color:var(--text);line-height:1.65}"
+      "name": "Roadmap Line",
+      "kind": "signature",
+      "refersTo": "roadmap-line",
+      "description": "The first-screen line: Ink, 3px, drawn in from a red start node through a yellow checkpoint into the mouse cue, then dashing downward.",
+      "html": "<svg class=\"ds-road\" viewBox=\"0 0 320 160\"><path d=\"M300 12 C300 120 160 120 60 120\" /><circle cx=\"300\" cy=\"16\" r=\"9\" fill=\"#B3261E\"/><circle cx=\"214\" cy=\"104\" r=\"9\" fill=\"#FFC83D\"/></svg>",
+      "css": ".ds-road{width:320px;height:160px}.ds-road path{fill:none;stroke:#2B2A33;stroke-width:3;stroke-linecap:round}.ds-road circle{stroke:#2B2A33;stroke-width:3}"
+    },
+    {
+      "name": "Scroll Cue",
+      "kind": "signature",
+      "refersTo": "scroll-cue",
+      "description": "A Paper mouse with an Ink outline and small offset, its wheel dot rolling down on a loop, over an uppercase label.",
+      "html": "<div class=\"ds-cue\"><span class=\"ds-mouse\"></span>Scroll to begin</div>",
+      "css": ".ds-cue{display:inline-flex;flex-direction:column;align-items:center;gap:12px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:.74rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#2B2A33}.ds-mouse{position:relative;width:26px;height:40px;background:#fff;border:2px solid #2B2A33;border-radius:13px;box-shadow:2px 2px 0 #07080B}.ds-mouse::after{content:'';position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#2B2A33;animation:ds-roll 1.6s cubic-bezier(.16,1,.3,1) infinite}@keyframes ds-roll{0%{transform:none;opacity:1}70%{transform:translateY(14px);opacity:0}100%{opacity:0}}"
     }
   ],
   "narrative": {
-    "northStar": "The Drawcord Cape",
-    "overview": "The page is one continuous piece of matte black silk. Graphite channels are stitched into it as every divider and frame, and a single gold drawcord runs its full length: it hangs from the primary button, drapes down to the scroll cue, tracks the journey down the left edge, strings the audience cards, threads the curriculum, is pulled taut across the pricing cloth and gathered at its seam, and drops into the closing call to action. A course is a flat cloth; the cord is what gathers it into the shape of the learner. Every surface is part of the same garment, so nothing floats as a card on a white page.\n\nThe mood is tailored, quiet and dark. Display type is light Inter, uppercase, set wide like a label sewn into a collar; body text is plain Inter on silk. Density is low: generous section padding (144px), wide gutters (64-72px), one idea per band. Motion is a slow pull and settle on an expo-out curve; nothing bounces. Depth comes from cloth and light (a faint woven sheen, a soft pool under the laptop, gold rim light on its edges), not from stacked shadows.\n\nTwo hues do work outside the cloth. Purple is the action and nothing else. SkillMantle yellow lives only in the logo mark.",
+    "northStar": "The Inked Roadmap",
+    "overview": "The page is a cream study desk drawn in the same hand as the SkillMantle logo: everything that matters is outlined in ink and sits on a small, hard offset shadow, like the logo's yellow tile sitting on its black block. Across that desk runs one roadmap line. On the first screen it drops from under the navbar at a red start node, sweeps past the headline through a yellow checkpoint, enters the scroll cue and carries on as a travelling dashed line into a closed yellow laptop peeking up over the bottom edge. Scrolling opens that laptop and plays the learner's journey on it; the line becomes the measuring ruler down the side of the journey.\n\nThe mood is friendly, confident and studious, matching skillmantle.com. Headlines are bold Inter, tightly tracked, with the key phrase in violet. Body text is plain slate Inter on cream. Density is calm: 144px between bands, one idea per band, white cards that read as paper on the desk. Motion is short and purposeful on an expo-out curve: the line draws itself in, nodes pop in, the laptop floats and rises. Nothing bounces.\n\nThe page offers alternate themes on its theme page; this document describes the default. The other themes keep the same content and structure and swap tokens under `[data-theme]` in `src/style.css` (Lilac shares this structure; Black Silk, Linen, Indigo and Espresso use the drawcord structure).",
     "keyCharacteristics": [
-      "Matte black silk ground with a faint diagonal woven sheen, never flat CSS black alone on large bands.",
-      "Dashed graphite seams as every divider and inset frame stitch.",
-      "One gold drawcord: a two-strand braid tile, ending in banded barrel stoppers.",
-      "Light, wide-tracked uppercase Inter for display; regular Inter for reading.",
-      "Purple reserved for the primary action; yellow reserved for the logo.",
-      "Slow expo-out pull-and-settle motion; a full static fallback under reduced motion."
+      "Warm cream ground (#F6F3EC) with soft peach light on the stage, never stark white or grey.",
+      "Ink outlines (2px) with a hard 3px offset shadow on every card, button and panel: the logo's own construction.",
+      "Bold, tightly tracked Inter; violet for the one emphasised phrase.",
+      "One ink roadmap line with a red start node and a yellow checkpoint, leading the eye down to the laptop.",
+      "A matte citrus-yellow laptop with soft, pillowy edges and an even black screen border.",
+      "Brand colours with fixed jobs: purple to act, red in the navbar, yellow for Pro, green for checks."
     ],
     "rules": [
       {
-        "name": "The One Cord Rule",
-        "body": "Gold is the cord and what the cord touches: lines, stops, toggles, marks, focus, and the rim light that catches the laptop. It is never a solid fill for panels or buttons (the outline button's 6% hover wash is the ceiling), and only one headline line per page is set in gold.",
-        "section": "colors"
+        "name": "The One Phrase Rule",
+        "text": "Violet emphasises one phrase per headline at most, and only the hero uses it by default. It is never a fill."
       },
       {
-        "name": "The Purple Means Go Rule",
-        "body": "Purple appears only on the primary action (and the Pro plan's wash, which is that action's home). If it is not something to click to start, it is not purple.",
-        "section": "colors"
+        "name": "The Colour Has A Job Rule",
+        "text": "Purple is the primary action, red is the navbar action and the roadmap's start, yellow is Pro and the checkpoint, green is a check. A brand colour never appears as decoration without its job."
       },
       {
-        "name": "The Logo Owns Yellow Rule",
-        "body": "Mantle Yellow never leaves the logo mark.",
-        "section": "colors"
-      },
-      {
-        "name": "The Sewn Label Rule",
-        "body": "Every heading is uppercase, light or medium weight, and tracked at least 0.14em. Display never goes bold; emphasis comes from gold, not weight.",
-        "section": "typography"
+        "name": "The Bold Says First Rule",
+        "text": "Headings are bold and sentence case with negative tracking; uppercase is kept for tiny labels only."
       },
       {
         "name": "The Reading Stays Plain Rule",
-        "body": "Paragraph text is never uppercase or tracked; tailoring belongs to headings and labels.",
-        "section": "typography"
+        "text": "Paragraphs are never bold, tracked or uppercase."
       },
       {
-        "name": "The Objects Cast, Cloth Doesn't Rule",
-        "body": "A panel, card, chip or section never carries a shadow. Only hardware (barrels, toggles, the primary button that carries one), the laptop and a mounted screenshot cast one, and always soft and downward; never a hard offset.",
-        "section": "elevation"
+        "name": "The Inked Object Rule",
+        "text": "If it has an ink outline, it sits on the hard offset; if it has none, it casts nothing. Never a soft or coloured glow on an inked object."
       }
     ],
     "dos": [
-      "**Do** frame with a 1px graphite edge plus a dashed seam inset 5-8px; that pairing is the stitch.",
-      "**Do** divide bands and rows with the dashed seam (1px, 6px on / 6px off at 42% opacity), never a solid rule.",
-      "**Do** let the gold cord physically connect things (cards, tracks, plans, the call to action) and end it in a barrel stopper.",
-      "**Do** animate with the expo-out curve (cubic-bezier(0.16, 1, 0.3, 1)) at 0.45-0.9s for pulls and reveals, 0.25s for color.",
-      "**Do** keep the reduced-motion path: the journey becomes a stacked list of captions with mounted screenshots, and every pull or cue animation stops.",
-      "**Do** keep Inter for every role and track uppercase headings at 0.14em or wider."
+      "**Do** outline inked objects in 2px Ink and set them on the 3px hard offset (`3px 3px 0 #07080B`).",
+      "**Do** keep the ground Cream (#F6F3EC) and let cards read as Paper on it.",
+      "**Do** set headings bold with negative tracking, and put at most one phrase per headline in Roadmap Violet.",
+      "**Do** give each brand colour its job: purple to act, red for the navbar Start and the roadmap start, yellow for Pro and the checkpoint, green for checks.",
+      "**Do** lead the first screen down: the roadmap line, the travelling dashes and the peeking laptop all point below the fold.",
+      "**Do** animate on the expo-out curve (cubic-bezier(0.16, 1, 0.3, 1)) and keep the reduced-motion path, where the journey becomes a stacked list and every loop stops."
     ],
     "donts": [
-      "**Don't** fill panels or buttons with gold, or set more than one headline line in gold.",
-      "**Don't** use purple for anything that is not the primary action.",
-      "**Don't** use Mantle Yellow outside the logo mark.",
-      "**Don't** put shadows on cards, panels, chips or sections; only hardware, the primary button, the laptop and a mounted screenshot cast them, softly and downward.",
-      "**Don't** round frames beyond 2px; softness belongs to the barrels alone.",
-      "**Don't** bounce, overshoot or spring any motion.",
-      "**Don't** set display type bold; weight 300 with wide tracking is the voice."
+      "**Don't** show Log In or the Start button on the first screen; the hero carries only the headline and description.",
+      "**Don't** use soft, blurred or coloured shadows on inked objects, or put the offset on something without an outline.",
+      "**Don't** set headings in uppercase or light weights; uppercase is for tiny labels only.",
+      "**Don't** fill panels or text with violet, or use red, yellow or green without their job.",
+      "**Don't** give the laptop a notch, glossy reflections or bright edge highlights; it stays matte and soft-edged.",
+      "**Don't** bounce, overshoot or spring any motion."
     ]
   }
 }

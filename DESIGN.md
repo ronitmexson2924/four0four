@@ -1,86 +1,85 @@
 ---
 name: SkillMantle
-description: One piece of matte black silk, stitched with graphite channels, with one gold cord drawn through it.
+description: A cream study desk, inked like the logo, with one roadmap line drawn through it and a yellow laptop waiting at the foot of the page.
 colors:
-  silk: "#0B0B0D"
-  silk-raised: "#0E0E11"
-  silk-deep: "#08080A"
-  graphite: "#2B2E33"
-  seam: "rgba(122, 128, 140, 0.38)"
-  seam-soft: "rgba(122, 128, 140, 0.22)"
-  slate: "#4A515B"
-  gold: "#D4AF37"
-  gold-light: "#E9CF7A"
-  gold-deep: "#9C7C1E"
-  barrel-edge: "#7D6318"
-  barrel-band: "rgba(60, 46, 10, 0.55)"
-  ivory: "#EDE8DC"
-  text: "#C4C2BB"
-  muted: "#90949C"
+  cream: "#F6F3EC"
+  cream-tint: "#F1EDE4"
+  cream-deep: "#ECE7DC"
+  paper: "#FFFFFF"
+  pro-cream: "#FFF6DB"
+  butter: "#FCEB82"
+  ink: "#2B2A33"
+  ink-shadow: "#07080B"
+  ink-rule: "rgba(43, 42, 51, 0.14)"
+  ink-seam: "rgba(43, 42, 51, 0.22)"
+  text: "#4B5265"
+  muted: "#5E6478"
+  slate: "#8A8790"
+  violet: "#5A42DC"
+  violet-light: "#8F7FF2"
   purple: "#6E5BF0"
-  purple-hover: "#7F6EF5"
-  purple-deep: "#5A42DC"
+  purple-hover: "#5E4AE6"
   purple-pressed: "#4B35C4"
   on-action: "#FFFFFF"
+  brand-red: "#B3261E"
+  brand-red-hover: "#9A2019"
+  brand-yellow: "#FFC83D"
+  brand-yellow-hover: "#F5B91F"
+  check-green: "#1F8F5A"
+  night: "#13141A"
+  night-text: "#E6E4EE"
+  night-muted: "#A9ADBC"
   logo-yellow: "#FDF403"
+  logo-violet: "#8A54FA"
+  laptop-citrus: "#F7C22A"
 typography:
   display:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "clamp(1.7rem, 4.1vw, 3.9rem)"
-    fontWeight: 300
-    lineHeight: 1.2
-    letterSpacing: "0.18em"
-  headline:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "clamp(1.55rem, 2.7vw, 2.35rem)"
-    fontWeight: 300
-    lineHeight: 1.16
-    letterSpacing: "0.16em"
-  headline-sm:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "clamp(1.3rem, 1.8vw, 1.75rem)"
-    fontWeight: 300
-    lineHeight: 1.16
-    letterSpacing: "0.14em"
+    fontSize: "clamp(2.2rem, 5.2vw, 4.6rem)"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.035em"
   headline-lg:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "clamp(1.8rem, 3.8vw, 3.3rem)"
-    fontWeight: 300
-    lineHeight: 1.16
-    letterSpacing: "0.16em"
-  brand:
+    fontSize: "clamp(2.1rem, 4.4vw, 3.8rem)"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.035em"
+  headline:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "1.08rem"
-    fontWeight: 600
-    letterSpacing: "-0.01em"
-  brand-sm:
+    fontSize: "clamp(1.9rem, 3.4vw, 3rem)"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.025em"
+  headline-sm:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "0.96rem"
-    fontWeight: 600
+    fontSize: "clamp(1.6rem, 2.4vw, 2.3rem)"
+    fontWeight: 700
+    lineHeight: 1.1
+    letterSpacing: "-0.025em"
+  title:
+    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
+    fontSize: "1.12rem"
+    fontWeight: 700
+    lineHeight: 1.4
     letterSpacing: "-0.01em"
   title-row:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
     fontSize: "1.04rem"
     fontWeight: 500
-  title:
+  brand:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "0.95rem"
-    fontWeight: 500
-    lineHeight: 1.4
-    letterSpacing: "0.14em"
+    fontSize: "1.08rem"
+    fontWeight: 600
+    letterSpacing: "-0.01em"
   lead-hero:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "clamp(0.98rem, 1.2vw, 1.1rem)"
-    fontWeight: 400
+    fontSize: "clamp(1.02rem, 1.35vw, 1.22rem)"
+    fontWeight: 500
     lineHeight: 1.7
   lead:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
     fontSize: "1.06rem"
-    fontWeight: 400
-    lineHeight: 1.65
-  body-caption:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "1.02rem"
     fontWeight: 400
     lineHeight: 1.65
   body:
@@ -88,75 +87,52 @@ typography:
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.65
-  body-caption-sm:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "0.96rem"
-    fontWeight: 400
-    lineHeight: 1.65
   body-sm:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
     fontSize: "0.92rem"
     fontWeight: 400
-  body-xs:
+  nav:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "0.85rem"
-    fontWeight: 400
-    lineHeight: 1.65
-  label-lg:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "0.72rem"
+    fontSize: "0.92rem"
     fontWeight: 500
-    letterSpacing: "0.16em"
-  label:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "0.7rem"
-    fontWeight: 500
-    lineHeight: 1.4
-    letterSpacing: "0.18em"
-  label-sm:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "0.68rem"
-    fontWeight: 500
-    letterSpacing: "0.22em"
-  label-cue:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "0.66rem"
-    fontWeight: 500
-    letterSpacing: "0.32em"
-  label-count:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "0.62rem"
-    fontWeight: 500
-    letterSpacing: "0.2em"
-    fontFeature: "tnum"
-  label-xs:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "0.6rem"
-    fontWeight: 500
-    letterSpacing: "0.22em"
   button:
+    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
+    fontSize: "0.92rem"
+    fontWeight: 600
+  chip:
+    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
+    fontSize: "0.86rem"
+    fontWeight: 600
+  label-head:
+    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 600
+    letterSpacing: "0.08em"
+  label-cue:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
     fontSize: "0.74rem"
     fontWeight: 600
-    letterSpacing: "0.16em"
-  button-lg:
+    letterSpacing: "0.1em"
+  label-count:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "0.8rem"
+    fontSize: "0.78rem"
     fontWeight: 600
-    letterSpacing: "0.16em"
+    letterSpacing: "0.04em"
+    fontFeature: "tnum"
   numeral:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
     fontSize: "3.4rem"
-    fontWeight: 300
-    letterSpacing: "0.01em"
+    fontWeight: 700
+    letterSpacing: "-0.03em"
     fontFeature: "tnum"
 rounded:
-  cord-end: "1px"
-  stitch: "2px"
-  barrel: "3px"
-  barrel-lg: "4px"
-  thumb: "6px"
-  stop: "50%"
+  image: "8px"
+  button: "12px"
+  mouse: "13px"
+  card: "16px"
+  panel: "24px"
+  pill: "999px"
+  node: "50%"
 spacing:
   xs: "10px"
   sm: "14px"
@@ -172,22 +148,35 @@ components:
     backgroundColor: "{colors.purple}"
     textColor: "{colors.on-action}"
     typography: "{typography.button}"
-    rounded: "{rounded.stitch}"
-    padding: "11px 52px 11px 20px"
+    rounded: "{rounded.button}"
+    padding: "11px 22px"
     height: "42px"
   button-primary-hover:
-    backgroundColor: "{colors.purple-deep}"
+    backgroundColor: "{colors.purple-hover}"
   button-primary-active:
     backgroundColor: "{colors.purple-pressed}"
   button-primary-large:
-    typography: "{typography.button-lg}"
-    padding: "16px 52px 16px 30px"
+    padding: "16px 30px"
     height: "54px"
-  button-outline:
-    backgroundColor: "transparent"
-    textColor: "{colors.ivory}"
+  button-nav:
+    backgroundColor: "{colors.brand-red}"
+    textColor: "{colors.on-action}"
     typography: "{typography.button}"
-    rounded: "{rounded.stitch}"
+    rounded: "{rounded.button}"
+  button-nav-hover:
+    backgroundColor: "{colors.brand-red-hover}"
+  button-pro:
+    backgroundColor: "{colors.brand-yellow}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.button}"
+  button-pro-hover:
+    backgroundColor: "{colors.brand-yellow-hover}"
+  button-outline:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    typography: "{typography.button}"
+    rounded: "{rounded.button}"
     padding: "11px 20px"
     height: "42px"
   button-ghost:
@@ -196,184 +185,204 @@ components:
     typography: "{typography.button}"
     padding: "11px 20px"
   button-ghost-hover:
-    textColor: "{colors.ivory}"
+    textColor: "{colors.ink}"
   chip-language:
-    backgroundColor: "transparent"
-    textColor: "{colors.ivory}"
-    typography: "{typography.label}"
-    rounded: "{rounded.stitch}"
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    typography: "{typography.chip}"
+    rounded: "{rounded.pill}"
     padding: "11px 16px"
-  card-stitched:
-    backgroundColor: "{colors.silk-raised}"
+  card:
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.text}"
-    padding: "34px 36px 40px"
-  plan-panel:
-    backgroundColor: "{colors.silk-raised}"
+    rounded: "{rounded.card}"
+    padding: "32px 30px 34px"
+  plan-free:
+    backgroundColor: "{colors.paper}"
     textColor: "{colors.text}"
+    rounded: "{rounded.card}"
     padding: "52px 44px 48px"
+  plan-pro:
+    backgroundColor: "{colors.pro-cream}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.card}"
+    padding: "52px 44px 48px"
+  cta-panel:
+    backgroundColor: "{colors.butter}"
+    textColor: "{colors.text}"
+    rounded: "{rounded.panel}"
+    padding: "72px 40px"
   nav-link:
-    textColor: "{colors.muted}"
-    typography: "{typography.label}"
+    textColor: "{colors.text}"
+    typography: "{typography.nav}"
     padding: "10px 14px"
-  nav-link-hover:
-    textColor: "{colors.ivory}"
+  footer:
+    backgroundColor: "{colors.night}"
+    textColor: "{colors.night-muted}"
+    padding: "80px 0 36px"
 ---
 
 # Design System: SkillMantle
 
 ## Overview
 
-**Creative North Star: "The Drawcord Cape"**
+**Creative North Star: "The Inked Roadmap"**
 
-The page is one continuous piece of matte black silk. Graphite channels are stitched into it as every divider and frame, and a single gold drawcord runs its full length: it hangs from the primary button, drapes down to the scroll cue, tracks the journey down the left edge, strings the audience cards, threads the curriculum, is pulled taut across the pricing cloth and gathered at its seam, and drops into the closing call to action. A course is a flat cloth; the cord is what gathers it into the shape of the learner. Every surface is part of the same garment, so nothing floats as a card on a white page.
+The page is a cream study desk drawn in the same hand as the SkillMantle logo: everything that matters is outlined in ink and sits on a small, hard offset shadow, like the logo's yellow tile sitting on its black block. Across that desk runs one roadmap line. On the first screen it drops from under the navbar at a red start node, sweeps past the headline through a yellow checkpoint, enters the scroll cue and carries on as a travelling dashed line into a closed yellow laptop peeking up over the bottom edge. Scrolling opens that laptop and plays the learner's journey on it; the line becomes the measuring ruler down the side of the journey.
 
-The mood is tailored, quiet and dark. Display type is light Inter, uppercase, set wide like a label sewn into a collar; body text is plain Inter on silk. Density is low: generous section padding (144px), wide gutters (64-72px), one idea per band. Motion is a slow pull and settle on an expo-out curve; nothing bounces. Depth comes from cloth and light (a faint woven sheen, a soft pool under the laptop, gold rim light on its edges), not from stacked shadows.
+The mood is friendly, confident and studious, matching skillmantle.com. Headlines are bold Inter, tightly tracked, with the key phrase in violet. Body text is plain slate Inter on cream. Density is calm: 144px between bands, one idea per band, white cards that read as paper on the desk. Motion is short and purposeful on an expo-out curve: the line draws itself in, nodes pop in, the laptop floats and rises. Nothing bounces.
 
-Two hues do work outside the cloth. Purple is the action and nothing else. SkillMantle yellow lives only in the logo mark.
+The page offers alternate themes on its theme page; this document describes the default. The other themes keep the same content and structure and swap tokens under `[data-theme]` in `src/style.css` (Lilac shares this structure; Black Silk, Linen, Indigo and Espresso use the drawcord structure).
 
 **Key Characteristics:**
-- Matte black silk ground with a faint diagonal woven sheen, never flat CSS black alone on large bands.
-- Dashed graphite seams as every divider and inset frame stitch.
-- One gold drawcord: a two-strand braid tile, ending in banded barrel stoppers.
-- Light, wide-tracked uppercase Inter for display; regular Inter for reading.
-- Purple reserved for the primary action; yellow reserved for the logo.
-- Slow expo-out pull-and-settle motion; a full static fallback under reduced motion.
+- Warm cream ground (#F6F3EC) with soft peach light on the stage, never stark white or grey.
+- Ink outlines (2px) with a hard 3px offset shadow on every card, button and panel: the logo's own construction.
+- Bold, tightly tracked Inter; violet for the one emphasised phrase.
+- One ink roadmap line with a red start node and a yellow checkpoint, leading the eye down to the laptop.
+- A matte citrus-yellow laptop with soft, pillowy edges and an even black screen border.
+- Brand colours with fixed jobs: purple to act, red in the navbar, yellow for Pro, green for checks.
 
 ## Colors
 
-A near-black cloth palette with one metal (gold), one action hue (purple), and warm ivory type.
+A warm paper palette inked in near-black, with the brand's violet, red and yellow each given one clear job.
 
 ### Primary
-- **Drawcord Gold** (`gold`): the cord, its stops and toggles, check and plus marks, focus outlines, text selection, caret, the nav underline, and the one emphasised hero headline line. It is the thread and the hardware of the garment.
-- **Cord Shadow Gold** (`gold-deep`): the base strand of the braided cord tile and the hero rope's base stroke; never used as a fill on its own.
-- **Barrel Edge** (`barrel-edge`): the 1px darker lip on each side of a barrel stopper, so the flat gold reads as turned metal.
-- **Barrel Band** (`barrel-band`): the stitched band drawn 2px in from each end of a barrel; the binding that holds cord to stopper.
-- **Polished Gold** (`gold-light`): the rim of the added roadmap stop and footer link hover; the highlight state of gold.
+- **Roadmap Violet** (`violet`): the emphasised headline phrase ("Tailored for You."), focus outlines and the selected state on the theme page. It is the voice of the brand in type.
+- **Action Purple** (`purple`): the primary button fill. **Purple Hover** (`purple-hover`) and **Purple Pressed** (`purple-pressed`) are its hover and held states. **Action White** (`on-action`): labels on purple and red.
 
 ### Secondary
-- **Action Purple** (`purple`): primary button fill and the faint wash at the top of the Pro plan. Brand-bound.
-- **Deep Purple** (`purple-deep`): primary hover. **Pressed Purple** (`purple-pressed`): primary while held down. **Lifted Purple** (`purple-hover`): the primary button's 1px border.
-- **Action White** (`on-action`): the label on purple, and the peak of an FAQ question's hover. Ivory is the page's lightest tone everywhere else.
+- **Signal Red** (`brand-red`): the navbar's Start button and the roadmap line's start node. Hover deepens to `brand-red-hover`.
+- **Checkpoint Yellow** (`brand-yellow`): the Pro plan's button, the roadmap's checkpoint node and the footer's column headings. Hover deepens to `brand-yellow-hover`.
+- **Check Green** (`check-green`): the check marks in plan features and under the closing call to action.
 
 ### Tertiary
-- **Mantle Yellow** (`logo-yellow`): the "S." mark in the logo file only. No CSS surface uses it.
+- **Butter** (`butter`): the closing call-to-action panel only.
+- **Pro Cream** (`pro-cream`): the Pro plan card, warmer than paper so the recommended plan reads first.
+- **Logo Yellow** and **Logo Violet** (`logo-yellow`, `logo-violet`): the "S." mark and its dot, in the logo file only.
+- **Citrus** (`laptop-citrus`): the laptop's painted aluminium, lit in 3D (its value lives in the laptop scene, not CSS).
 
 ### Neutral
-- **Silk Black** (`silk`): page ground, journey stage, closing band.
-- **Raised Silk** (`silk-raised`): tinted sections, audience cards, pricing cloth.
-- **Deep Silk** (`silk-deep`): footer and the mount behind product screenshots.
-- **Channel Graphite** (`graphite`): 1px frame edges, chip borders, scrollbar thumb.
-- **Seam** / **Soft Seam** (`seam`, `seam-soft`): dashed stitch lines and inset stitches inside frames.
-- **Gather Slate** (`slate`): unpassed journey stop rings and scrollbar hover.
-- **Ivory** (`ivory`): headings, strong labels, prices, link hover.
-- **Linen** (`text`): body copy.
-- **Ash** (`muted`): secondary labels, nav links at rest, footer copy, scroll cue.
-
-The 3D laptop is lit, not painted: a space-black body and deck in the Silk-to-Graphite range, a warm key light, and two gold rim lights a shade warmer than Drawcord Gold grazing its edges from behind (the light values live in the laptop scene, not in CSS).
+- **Cream** (`cream`): page ground, journey stage, navbar.
+- **Cream Tint** (`cream-tint`): alternate bands (curriculum, FAQ).
+- **Cream Deep** (`cream-deep`): mounts behind screenshots in the reduced-motion journey.
+- **Paper** (`paper`): cards, the free plan, outline buttons, language chips, the scroll cue.
+- **Ink** (`ink`): headings, every outline, the roadmap line, section rules, the navbar rule.
+- **Ink Shadow** (`ink-shadow`): the hard offset shadow under inked objects.
+- **Ink Rule** / **Ink Seam** (`ink-rule`, `ink-seam`): hairline row dividers (FAQ) and the journey ruler's channel.
+- **Slate Text** (`text`): body copy and the hero lead. **Slate Muted** (`muted`): secondary copy. **Slate** (`slate`): unpassed ruler ticks.
+- **Night** (`night`): the footer ground, with **Night Text** (`night-text`) for links and the wordmark and **Night Muted** (`night-muted`) for its copy.
 
 ### Named Rules
-**The One Cord Rule.** Gold is the cord and what the cord touches: lines, stops, toggles, marks, focus, and the rim light that catches the laptop. It is never a solid fill for panels or buttons (the outline button's 6% hover wash is the ceiling), and only one headline line per page is set in gold.
+**The One Phrase Rule.** Violet emphasises one phrase per headline at most, and only the hero uses it by default. It is never a fill.
 
-**The Purple Means Go Rule.** Purple appears only on the primary action (and the Pro plan's wash, which is that action's home). If it is not something to click to start, it is not purple.
-
-**The Logo Owns Yellow Rule.** Mantle Yellow never leaves the logo mark.
+**The Colour Has A Job Rule.** Purple is the primary action, red is the navbar action and the roadmap's start, yellow is Pro and the checkpoint, green is a check. A brand colour never appears as decoration without its job.
 
 ## Typography
 
 **Display Font:** Inter (with ui-sans-serif, system-ui, -apple-system, sans-serif)
 **Body Font:** Inter
-**Label Font:** Inter, uppercase and tracked
 
-**Character:** One family carries the whole voice, split by weight and tracking: weight 300 with wide uppercase tracking reads as a tailored garment label; weight 400 at 1.65 line-height reads as plain, friendly instruction.
+**Character:** One family, split by weight: bold and tightly tracked for anything you should read first, regular and roomy for instruction. It is the voice of skillmantle.com, direct and encouraging.
 
 ### Hierarchy
-- **Display** (`display`, 300, fluid, 1.2, 0.18em, uppercase): the hero headline only. A negative right margin equal to the tracking keeps centred lines optically centred.
-- **Headline** (`headline`, 300, fluid, 1.16, 0.16em, uppercase): section titles. Journey captions use the smaller fluid step (`headline-sm`, 0.14em); the closing call to action the larger one (`headline-lg`).
-- **Title** (`title`, 500, 0.95rem, 1.4, 0.14em, uppercase): card, plan and footer column titles. **Row title** (`title-row`, 500, mixed case): FAQ questions and curriculum track steps, set in Ivory.
-- **Brand** (`brand`, 600, slight negative tracking; `brand-sm` on phones): the wordmark beside the logo, the only tightly tracked text on the page.
-- **Lead** (`lead-hero`, fluid, 1.7, balanced): the hero subtitle under the display line. `lead` steps section intros up from body and holds them to 62ch.
-- **Body** (`body`, 400, 1rem, 1.65): reading text, `text-wrap: pretty`; FAQ answers hold to 64ch. Journey caption copy runs a hair larger (`body-caption`), dropping to `body-caption-sm` when stacked under the laptop. Footer links use `body-sm`; the footer base line `body-xs`.
-- **Label** (500, uppercase): the scale runs `label-lg` (price units, checklist), `label` (nav links, chips), `label-sm` (footer column heads), `label-cue` (scroll cue), `label-count` (journey step count, tabular), `label-xs` (the "added" tag on the roadmap stop). The smaller the label, the wider the tracking, from 0.16em up to 0.32em.
-- **Button** (`button`, 600, 0.16em, uppercase; `button-lg` in the large size).
-- **Numeral** (`numeral`, 300, 0.01em, tabular figures): plan prices.
+- **Display** (`display`, 700, fluid to 4.6rem, 1.1, -0.035em): the hero headline only, the second line in violet.
+- **Headline** (`headline`, 700, fluid to 3rem, 1.1, -0.025em): section titles. Journey captions use `headline-sm`; the closing call to action uses `headline-lg`.
+- **Title** (`title`, 700, 1.12rem, -0.01em): card and plan titles. **Row title** (`title-row`, 500): FAQ questions and curriculum steps, in Ink.
+- **Brand** (`brand`, 600, -0.01em): the wordmark beside the logo.
+- **Lead** (`lead-hero`, 500, fluid, 1.7): the hero description. `lead` sets section intros, held to 62ch.
+- **Body** (`body`, 400, 1rem, 1.65): reading text, `text-wrap: pretty`; FAQ answers hold to 64ch. Footer links use `body-sm`.
+- **Nav** (`nav`, 500, 0.92rem): navbar section links. **Button** (`button`, 600, 0.92rem, sentence case). **Chip** (`chip`, 600, 0.86rem).
+- **Labels** (600, uppercase): `label-head` (footer column heads, 0.08em), `label-cue` (scroll cue, 0.1em), `label-count` (journey step count, tabular).
+- **Numeral** (`numeral`, 700, 3.4rem, -0.03em, tabular): plan prices.
 
 ### Named Rules
-**The Sewn Label Rule.** Every heading is uppercase, light or medium weight, and tracked at least 0.14em. Display never goes bold; emphasis comes from gold, not weight.
+**The Bold Says First Rule.** Headings are bold and sentence case with negative tracking; uppercase is kept for tiny labels only.
 
-**The Reading Stays Plain Rule.** Paragraph text is never uppercase or tracked; tailoring belongs to headings and labels.
+**The Reading Stays Plain Rule.** Paragraphs are never bold, tracked or uppercase.
 
 ## Layout
 
-A single centred column of full-bleed bands. Content sits in a 1160px container with 32px side padding (22px at 768px and below). Sections pad 144px top and bottom (96px on phones) and each opens with a 1px stitched seam across its full width. Section heads hold to 720px and sit 64px above their content.
+A single centred column of full-bleed bands. Content sits in a 1160px container with 32px side padding (22px at 768px and below). Bands pad 144px top and bottom (96px on phones); each opens with a 2px ink rule drawn inside the content width, not edge to edge.
 
-The first band is a pinned 100vh stage inside a tall scroll track: the 3D laptop and silk canvas fill it, the hero copy is centred over it, journey captions sit in a 380px column on the right, and the progress cord runs down the left edge at 54vh. The hero cord drops from the navbar button's toggle beside the copy and sweeps in beneath it to the scroll cue. On phones and any portrait screen (max-width 768px or aspect ratio at most 1/1) the caption moves under the laptop, the journey cord turns horizontal across the foot of the stage, the hero cord runs down the right margin (7px in) before turning in beneath the copy, and the laptop is framed head-on rather than from the side.
+The first band is a pinned 100vh stage inside a tall scroll track. On the first screen it holds only the brand in the navbar (Log In and the Start button fade in once the journey begins), the centred headline and description, the scroll cue, the roadmap line, and the closed laptop peeking over the bottom edge. As the visitor scrolls, the copy fades, the laptop rises and opens, captions sit in a 380px column on the right and the journey ruler runs down the left edge at 54vh.
 
-Below the stage, grids are asymmetric and few: audience cards in three columns with a 64px gap, hung at staggered drops (0, 56px, 112px) from one horizontal cord; curriculum at 5fr / 6fr; FAQ at 4fr / 7fr; pricing as one two-plan cloth at 1040px max, split unevenly 5fr / 7fr so Pro gets the larger share. The split position is a single value (`--split`, 41.666%) that both the seam between the plans and the gathering barrel above it read from, so they never drift apart. At 900px every grid collapses to one column: the audience cord turns vertical down the left, each card tied to it by a short horizontal thread, and pricing stacks at 560px with the seam turned horizontal and the barrel moved to the right end of the cord. Breakpoints: 1080px (nav links hide), 900px, 768px, portrait, 370px (ghost login hides). The stacked-layout query is duplicated in the scripts that route the cords and frame the laptop; change all three together.
+On phones and any portrait screen (max-width 768px or aspect ratio at most 1/1) captions move under the laptop, the ruler turns horizontal across the foot of the stage, the roadmap line runs down the right margin 16px in before turning in beneath the copy, the hero copy narrows to leave it room, and the laptop is framed head-on.
+
+Below the stage: audience cards in three equal columns with a 24px gap; curriculum at 5fr / 6fr; FAQ at 4fr / 7fr; pricing as two cards at 5fr / 7fr with a 24px gap, 1040px max. At 900px every grid collapses to one column and pricing stacks at 560px. Breakpoints: 1080px (nav links hide), 900px, 768px, portrait, 370px (Log In hides). The stacked-layout query is duplicated in the scripts that route the roadmap line and frame the laptop; change all three together.
 
 ## Elevation & Depth
 
-The cloth is flat. Frames are told apart by tone (silk, raised silk, deep silk) and by stitched edges, not by shadow. Depth is reserved for physical objects sitting on or hanging from the cloth: the laptop (a soft key-light shadow on the stage, gold rim light from behind), the barrel stoppers, and the mounted product screenshot. Light on the stage comes from a slow woven sheen, a warm pool where the laptop rests, and a vignette. Below the stage the sheen survives as a single diagonal highlight per band at about 1.5% (0.016 on silk, 0.014 on raised silk): felt, not seen.
+Depth comes from ink, not blur. Inked objects (cards, buttons, chips, panels, the screenshot mount, the scroll cue) sit on a hard offset shadow in Ink Shadow, the same construction as the logo tile; the page ground itself stays flat. The 3D laptop is the one soft object: a matte painted body under soft studio light, resting on round feet with a blurred contact shadow, on a stage lit by a faint peach pool and a soft vignette.
 
 ### Shadow Vocabulary
-- **Barrel drop** (`box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5)`): the small stopper on a button's cord.
-- **Toggle drop** (`box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6)`): the journey cord's toggle.
-- **Mount drop** (`box-shadow: 0 50px 90px -40px rgba(0, 0, 0, 0.95)`): a screenshot mounted on deep silk; long, soft, mostly below.
-- **Tab drop** (`box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.9)`): the primary button only, which carries the cord toggle and sits on the cloth like a sewn-on tab.
+- **Ink offset** (`box-shadow: 3px 3px 0 #07080B`): every card, button, chip, plan, panel and the screenshot mount at rest.
+- **Ink lift** (`box-shadow: 4px 4px 0 #07080B` with `translate(-1px, -1px)`): a button on hover.
+- **Ink press** (`box-shadow: 1px 1px 0 #07080B` with `translate(2px, 2px)`): a button held down.
+- **Ink small** (`box-shadow: 2px 2px 0 #07080B`): the scroll cue's mouse and small chips.
 
 ### Named Rules
-**The Objects Cast, Cloth Doesn't Rule.** A panel, card, chip or section never carries a shadow. Only hardware (barrels, toggles, the primary button that carries one), the laptop and a mounted screenshot cast one, and always soft and downward; never a hard offset.
+**The Inked Object Rule.** If it has an ink outline, it sits on the hard offset; if it has none, it casts nothing. Never a soft or coloured glow on an inked object.
 
 ## Shapes
 
-Hairline rectangles. Frames are a 1px graphite edge with a dashed seam sewn just inside it (inset 8px on cards and panels, 5-7px on chips, buttons and mounts). Corners are nearly square: 2px on buttons, chips and focus outlines, 0 on cards and panels. The only rounded forms are the hardware: cord ends softened to 1px, barrel stoppers at 3-4px radius with a dark stitched band near each end, and the journey stops as 7px circles. The 6px scrollbar thumb is browser chrome, not a frame. Lines are either a dashed seam (1px, 6px on / 6px off) or the 3px braided gold cord; there are no solid hairline rules.
+Inked, rounded rectangles. Outlines are 2px Ink. Corners step up with size: 8px on images inside mounts, 12px on buttons, 16px on cards and plans, 24px on the closing panel, full pills on language chips. Lines are 2px Ink rules between bands and a 3px Ink roadmap line with round caps; the only circles are the roadmap's 9px-radius nodes and the ruler's toggle.
+
+The laptop follows the reference recording: a slim slab with soft, pillowy edges (a generous bevel) and 0.2-unit plan corners, a thin lid, round feet, and a display set in an even black border with rounded corners, no notch, and a slightly deeper chin.
 
 ## Components
 
 ### Buttons
-- **Shape:** near-square (2px), 42px minimum height; large size 54px.
-- **Primary:** Action Purple fill, Action White uppercase label, 1px Lifted Purple border, extra right padding (52px) that holds the cord toggle: a 26px braided gold cord ending in a banded barrel. On hover the fill deepens to Deep Purple and the barrel slides 4px outward on the expo-out curve, as if pulled; held down, it goes to Pressed Purple.
-- **Outline:** transparent, ivory label, 1px gold edge at 45% with a dashed gold stitch inset 5px; hover brings the edge to full gold and a 6% gold wash.
-- **Ghost:** label only in Linen, rising to Ivory on hover. Used for Log In.
-- **Focus:** 1px solid gold outline, offset 4px.
+- **Shape:** 12px corners, 2px Ink outline, 42px minimum height (54px large), sentence-case 0.92rem 600 labels.
+- **Primary:** Action Purple with Action White label on the ink offset. Hover: Purple Hover, lifted 1px with the 4px offset. Held: Purple Pressed, pressed 2px in with a 1px offset.
+- **Navbar Start:** the same shape in Signal Red; it appears only after the first screen.
+- **Pro:** the same shape in Checkpoint Yellow with an Ink label.
+- **Outline:** Paper with Ink label, ink outline and offset; it lifts on hover.
+- **Ghost:** label only (Log In), Slate Text rising to Ink.
+- **Focus:** a solid violet outline offset from the shape.
 
 ### Chips
-- **Style:** language chips are transparent with a graphite edge, a dashed soft seam inset 5px, 2px corners, ivory uppercase label (0.7rem, 0.18em).
-- **State:** static; no selected state exists.
+- **Style:** language chips are Paper pills with a 2px Ink outline and an Ink 0.86rem 600 label.
+- **State:** static; no selected state.
 
 ### Cards / Containers
-- **Corner Style:** square.
-- **Background:** Raised Silk; the screenshot mount uses Deep Silk with 14px padding.
-- **Shadow Strategy:** none (see Elevation), except the screenshot mount.
-- **Border:** 1px graphite with a dashed soft seam inset 8px.
-- **Internal Padding:** 34-40px; plans 52px 44px 48px. Every audience card hangs from the cord by a dashed thread and a barrel.
+- **Corner Style:** 16px.
+- **Background:** Paper; the Pro plan Pro Cream; the closing panel Butter at 24px corners. The lesson screenshot sits in a Paper mount with 10px padding and 8px image corners.
+- **Shadow Strategy:** the ink offset (see Elevation).
+- **Border:** 2px Ink.
+- **Internal Padding:** cards 32px 30px 34px; plans 52px 44px 48px; the closing panel 72px 40px.
 
 ### Navigation
-- Fixed 68px bar, transparent over the stage; once scrolled it takes 95% silk and a stitched seam along its foot. Links are 0.7rem uppercase Ash at 0.2em tracking; on hover they turn Ivory and a 1px gold underline draws in from the left. Below 1080px the links hide; below 768px the primary button shortens to "Start free" and its cord to 16px.
+- A fixed 68px bar on Cream with a 2px Ink rule along its foot. The brand sits left; section links (0.92rem 500, Slate Text) centre, with a 2px Ink underline drawing in on hover. Log In and the red Start button are hidden on the first screen and fade up once the journey begins. Below 1080px the links hide; below 768px the Start button reads "Start free".
 
 ### Lists and FAQ
-- Feature and checklist items lead with a gold check drawn as a masked SVG stroke. FAQ rows are divided by stitched seams; a gold plus rotates 45 degrees when open.
+- Feature and checklist items lead with a Check Green tick drawn as a masked SVG stroke. FAQ rows are divided by Ink Rule hairlines; an Ink plus rotates 45 degrees when open.
 
-### Pricing Cloth
-- One stitched Raised Silk panel holding both plans, split 5fr / 7fr by a vertical dashed seam. The cord runs taut across the top inside the 44px plan padding; a 12 x 18px barrel sits on the seam where the cord is gathered, and a fan of six dashed pleats (the soft seam color at 40%) spreads down from it into the cloth, fading out by 60% of its height. Pro carries a 10% purple wash from the top. Stacked, the pleats hide and the barrel moves to the cord's right end.
+### Footer
+- Night ground with Night Text links and wordmark, Night Muted copy, Checkpoint Yellow uppercase column heads, and a faint light rule above the base line. A "Change theme" link in the Product column opens the theme page.
 
-### The Drawcord (signature)
-The braided gold cord (a 3px repeating two-strand tile, horizontal and vertical variants) with banded barrel stoppers. On the journey stage it runs down a dashed channel with one stop per beat: stops are hollow slate rings until passed (then solid gold), the current one ringed in gold, and the toggle rides the scroll position. When the roadmap adapts, an extra gold stop scales in between the last two, labelled "added". Elsewhere the same cord strings content together; it never appears as decoration detached from something it holds.
+### The Roadmap Line (signature)
+On the first screen a 3px Ink line draws itself in over 1.8s: from a red start node under the navbar's right end, down beside the copy, through a yellow checkpoint node at about 58% of its length, into the scroll cue's mouse. Below the cue it continues as a dashed line whose dashes keep travelling downward, ending behind the peeking laptop. The mouse is a 26 x 40px Paper pill with an Ink outline and small offset, its wheel dot rolling down on a loop. The whole group fades with the hero copy. Under reduced motion it appears fully drawn and still.
+
+### The Journey Ruler
+During the journey the line becomes a measuring ruler down the left edge: a hairline channel, 12px Ink ticks for passed beats and Slate ticks ahead, an Ink toggle ringed in Cream at the current beat with a tabular "02 / 09" count, and a short violet tick that scales in when the roadmap adds a task. On phones it turns horizontal across the foot of the stage.
+
+### The Laptop
+The closed laptop waits low on the first screen with its lid and logo facing the visitor, cut by the bottom edge and floating gently; it rises and opens as the journey begins. Its body is matte Citrus with Ink keys; screens play inside the even black border, and cut-out cards from the screenshots lift off the display at key beats.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** frame with a 1px graphite edge plus a dashed seam inset 5-8px; that pairing is the stitch.
-- **Do** divide bands and rows with the dashed seam (1px, 6px on / 6px off at 42% opacity), never a solid rule.
-- **Do** let the gold cord physically connect things (cards, tracks, plans, the call to action) and end it in a barrel stopper.
-- **Do** animate with the expo-out curve (cubic-bezier(0.16, 1, 0.3, 1)) at 0.45-0.9s for pulls and reveals, 0.25s for color.
-- **Do** keep the reduced-motion path: the journey becomes a stacked list of captions with mounted screenshots, and every pull or cue animation stops.
-- **Do** keep Inter for every role and track uppercase headings at 0.14em or wider.
+- **Do** outline inked objects in 2px Ink and set them on the 3px hard offset (`3px 3px 0 #07080B`).
+- **Do** keep the ground Cream (#F6F3EC) and let cards read as Paper on it.
+- **Do** set headings bold with negative tracking, and put at most one phrase per headline in Roadmap Violet.
+- **Do** give each brand colour its job: purple to act, red for the navbar Start and the roadmap start, yellow for Pro and the checkpoint, green for checks.
+- **Do** lead the first screen down: the roadmap line, the travelling dashes and the peeking laptop all point below the fold.
+- **Do** animate on the expo-out curve (cubic-bezier(0.16, 1, 0.3, 1)) and keep the reduced-motion path, where the journey becomes a stacked list and every loop stops.
 
 ### Don't:
-- **Don't** fill panels or buttons with gold, or set more than one headline line in gold.
-- **Don't** use purple for anything that is not the primary action.
-- **Don't** use Mantle Yellow outside the logo mark.
-- **Don't** put shadows on cards, panels, chips or sections; only hardware, the primary button, the laptop and a mounted screenshot cast them, softly and downward.
-- **Don't** round frames beyond 2px; softness belongs to the barrels alone.
+- **Don't** show Log In or the Start button on the first screen; the hero carries only the headline and description.
+- **Don't** use soft, blurred or coloured shadows on inked objects, or put the offset on something without an outline.
+- **Don't** set headings in uppercase or light weights; uppercase is for tiny labels only.
+- **Don't** fill panels or text with violet, or use red, yellow or green without their job.
+- **Don't** give the laptop a notch, glossy reflections or bright edge highlights; it stays matte and soft-edged.
 - **Don't** bounce, overshoot or spring any motion.
-- **Don't** set display type bold; weight 300 with wide tracking is the voice.

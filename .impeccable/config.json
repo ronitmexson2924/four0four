@@ -41,6 +41,16 @@
         "value": "inter",
         "createdAt": "2026-12-07T13:16:01.422Z",
         "reason": "Claude: Inter is SkillMantle's existing brand font, read from skillmantle.com's computed styles; this page is built for that site"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "index.html",
+          "themes.html"
+        ],
+        "createdAt": "2026-12-08T22:24:39.841Z",
+        "reason": "user asked to match skillmantle.com: #F6F3EC is that site's own page background"
       }
     ]
   }

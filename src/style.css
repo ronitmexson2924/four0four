@@ -79,7 +79,7 @@
   --seam: rgba(92, 82, 62, 0.42);
   --seam-soft: rgba(92, 82, 62, 0.26);
   --slate: #9A9384;
-  --accent: #8F6C14;
+  --accent: #7A5C0F;
   --accent-light: #B08A2C;
   --accent-deep: #6B500C;
   --accent-edge: #55400A;
@@ -259,7 +259,7 @@
    with pastel keys, pastel cards outlined in ink, a navy pill button. */
 [data-theme="lilac"] {
   --laptop-color: #B9A8E8;
-  --laptop-keys: repeating-linear-gradient(90deg, #F2A65E 0 6px, #93D4A2 6px 12px, #F3D36E 12px 18px);
+  --laptop-keys: linear-gradient(90deg, #F2A65E 0 33%, #93D4A2 33% 66%, #F3D36E 66%);
   --silk: #E7E4DF;
   --silk-raised: #EEEBE7;
   --silk-deep: #DFDBD5;
@@ -1915,6 +1915,11 @@ summary:focus-visible {
   --footer-bg: #13141A;
 }
 
+/* audience cards are plain paper, as on the site */
+[data-theme="studio"] .who-item:nth-child(n) {
+  background: var(--surface);
+}
+
 /* the navbar sits on cream with a 2px ink rule, as on the site */
 [data-theme="studio"] .navbar {
   background: var(--nav-bg);
@@ -1964,6 +1969,12 @@ summary:focus-visible {
 [data-theme="studio"] .plan-features li::before,
 [data-theme="studio"] .checks li::before {
   background: var(--check);
+}
+
+/* on the yellow closing panel the copy takes the ink, not grey */
+[data-theme="studio"] .cta-card > p,
+[data-theme="studio"] .cta-card .checks li {
+  color: var(--heading);
 }
 
 /* the dark footer with yellow column headings */
