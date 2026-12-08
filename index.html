@@ -6,11 +6,23 @@
   <title>SkillMantle: Dynamic Roadmaps, Tailored for You</title>
   <meta name="description" content="SkillMantle is an adaptive coding roadmap. Pick Python, Java, C++ or JavaScript, take a short assessment, and follow a week-by-week plan from programming basics to OOP and data structures & algorithms.">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <meta name="theme-color" content="#0B0B0D">
+  <script>
+    // Apply a saved theme before first paint (ids and families match src/theme.js)
+    (function () {
+      var families = { studio: 'studio', lilac: 'studio', silk: 'drawcord', linen: 'drawcord', indigo: 'drawcord', espresso: 'drawcord' };
+      var t = 'silk';
+      try { t = localStorage.getItem('sm-theme') || t; } catch (e) {}
+      if (!families[t]) t = 'silk';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.dataset.family = families[t];
+    })();
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="/screens/beat-01-signup.jpg">
+  <link rel="preload" as="image" href="/screens/beat-01-signup.jpg" crossorigin="anonymous">
 
   <link rel="stylesheet" href="/src/style.css">
 </head>
@@ -30,6 +42,7 @@
       </nav>
 
       <div class="nav-actions">
+        <a href="/themes.html" class="btn btn-ghost btn-theme" id="themeToggle"><span class="theme-swatch" aria-hidden="true"></span><span class="theme-toggle-label">Theme</span></a>
         <a href="https://skillmantle.com/login" class="btn btn-ghost">Log In</a>
         <a href="https://skillmantle.com/login?mode=signup" class="btn btn-primary"><span class="label-long">Start Learning Free</span><span class="label-short">Start free</span><span class="pull" aria-hidden="true"></span></a>
       </div>
@@ -304,6 +317,7 @@
       <p>Built for lifelong learners.</p>
     </div>
   </footer>
+
 
   <script type="module" src="/src/main.js"></script>
 </body>

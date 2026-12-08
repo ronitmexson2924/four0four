@@ -111,6 +111,14 @@ async function startScrollJourney() {
   const { Laptop3D } = await import('./components/Laptop3D.js');
   const laptopScene = new Laptop3D(document.getElementById('laptopCanvas'));
 
+  // Themes repaint the stage cloth and swap the laptop between space black and silver
+  const finishFromTheme = () => getComputedStyle(document.documentElement).getPropertyValue('--laptop-finish').trim();
+  laptopScene.setFinish(finishFromTheme());
+  window.addEventListener('themechange', () => {
+    ambientBg.readTheme();
+    laptopScene.setFinish(finishFromTheme());
+  });
+
   // Free screen area for the laptop: below the navbar, beside or above the caption
   const measureSafeAreas = () => {
     const s = stage.getBoundingClientRect();

@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { createDashboardTexture } from './DashboardTexture.js';
 import { createLidMarkTexture, createSheenTexture, createContactShadowTexture, createCardShadowTexture } from './StudioTextures.js';
 
@@ -34,6 +35,50 @@ function roundedRectGeometry(w, h, r) {
   }
   return geo;
 }
+
+/**
+ * A flat slab with rounded corners in plan and a small bevel on every edge,
+ * lying on the XZ plane from y = 0 to y = thickness (the MacBook body shape).
+ */
+function slabGeometry(w, d, thickness, radius, bevel) {
+  const shape = new THREE.Shape();
+  const iw = w - bevel * 2;
+  const id = d - bevel * 2;
+  const r = radius - bevel;
+  const x = -iw / 2;
+  const y = -id / 2;
+  shape.moveTo(x + r, y);
+  shape.lineTo(x + iw - r, y);
+  shape.absarc(x + iw - r, y + r, r, -Math.PI / 2, 0);
+  shape.lineTo(x + iw, y + id - r);
+  shape.absarc(x + iw - r, y + id - r, r, 0, Math.PI / 2);
+  shape.lineTo(x + r, y + id);
+  shape.absarc(x + r, y + id - r, r, Math.PI / 2, Math.PI);
+  shape.lineTo(x, y + r);
+  shape.absarc(x + r, y + r, r, Math.PI, Math.PI * 1.5);
+  const geo = new THREE.ExtrudeGeometry(shape, {
+    depth: thickness - bevel * 2,
+    bevelEnabled: true,
+    bevelThickness: bevel,
+    bevelSize: bevel,
+    bevelSegments: 4,
+    curveSegments: 20
+  });
+  geo.rotateX(-Math.PI / 2);
+  geo.translate(0, bevel, 0);
+  return geo;
+}
+
+/** The two aluminium finishes, keyed by the theme's --laptop-finish. */
+const FINISHES = {
+  black: { body: 0x1e1f22, hinge: 0x111113, pad: 0x232427, roughness: 0.46 },
+  silver: { body: 0xc8cace, hinge: 0x2a2b2e, pad: 0xd0d2d5, roughness: 0.34 },
+  // painted lilac with pastel keys, as in the reference video
+  lilac: { body: 0xb9a8e8, hinge: 0x8e7fc4, pad: 0xc4b6ee, roughness: 0.5, metalness: 0.35, pastelKeys: true }
+};
+
+/** Pastel keycap colours for the lilac finish (orange, butter, mint, peach). */
+const PASTEL_KEYS = [0xe8822f, 0xeec13a, 0x4fb56c, 0xef9a5c, 0x6cc289, 0xe9a93a];
 
 const smooth = (t) => t * t * (3 - 2 * t);
 const clamp01 = (t) => Math.min(1, Math.max(0, t));
@@ -91,30 +136,35 @@ export class Laptop3D {
     pmrem.dispose();
 
     this.unibodyMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x2c2e33,
-      metalness: 0.88,
-      roughness: 0.4,
-      clearcoat: 0.18,
-      clearcoatRoughness: 0.45,
-      envMapIntensity: 1.05
+      color: FINISHES.black.body,
+      metalness: 0.86,
+      roughness: FINISHES.black.roughness,
+      clearcoat: 0.12,
+      clearcoatRoughness: 0.5,
+      envMapIntensity: 1.0
     });
-    this.deckMaterial = new THREE.MeshStandardMaterial({ color: 0x1b1c20, metalness: 0.5, roughness: 0.7 });
-    this.keyMaterial = new THREE.MeshStandardMaterial({ color: 0x121316, metalness: 0.1, roughness: 0.62 });
+    this.hingeMaterial = new THREE.MeshStandardMaterial({ color: FINISHES.black.hinge, metalness: 0.6, roughness: 0.5 });
+    this.keyMaterial = new THREE.MeshStandardMaterial({ color: 0x0a0a0b, metalness: 0.05, roughness: 0.55 });
+    this.pastelKeyMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 0.6 });
     this.trackpadMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x36383e,
-      metalness: 0.55,
-      roughness: 0.26,
-      clearcoat: 0.6,
-      clearcoatRoughness: 0.2
+      color: FINISHES.black.pad,
+      metalness: 0.7,
+      roughness: 0.22,
+      clearcoat: 0.5,
+      clearcoatRoughness: 0.25
     });
     this.darkBezelMaterial = new THREE.MeshPhysicalMaterial({
-      color: 0x060608,
-      metalness: 0.2,
-      roughness: 0.12,
+      color: 0x030304,
+      metalness: 0.1,
+      roughness: 0.1,
       clearcoat: 1,
-      clearcoatRoughness: 0.06
+      clearcoatRoughness: 0.05
     });
-    this.portMaterial = new THREE.MeshStandardMaterial({ color: 0x0b0b0d, metalness: 0.3, roughness: 0.8 });
+    this.portMaterial = new THREE.MeshStandardMaterial({ color: 0x08080a, metalness: 0.3, roughness: 0.8 });
+    this.notchMaterial = new THREE.MeshBasicMaterial({ color: 0x000000, toneMapped: false });
+    // The macOS menu bar strip above the app, either side of the notch (follows screen power)
+    this.menuBarMaterial = new THREE.MeshBasicMaterial({ color: 0x000000, toneMapped: false });
+    this.menuBarColor = new THREE.Color(0xe7e4dd); // a light menu bar over the app's cream ground
 
     // 4. Screen: unlit so the app screenshots read bright; starts "off" (dark) and powers on
     //    as the lid opens. A drawn placeholder shows until each screenshot has loaded.
@@ -153,15 +203,17 @@ export class Laptop3D {
 
     this.initLights();
     this.buildStructurallyIntactLaptop();
+    this.setFinish('black');
 
     window.addEventListener('resize', this.onWindowResize.bind(this));
   }
 
   initLights() {
     // The environment map does most of the lighting; these add shape and the floor shadow
-    this.scene.add(new THREE.HemisphereLight(0xffffff, 0x1a1a1e, 0.3));
+    this.hemiLight = new THREE.HemisphereLight(0xffffff, 0x1a1a1e, 0.3);
+    this.scene.add(this.hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff6ea, 1.6);
+    const keyLight = new THREE.DirectionalLight(0xfff8f0, 1.6);
     keyLight.position.set(-2, 14, 4); // high and slightly left: a short, soft shadow close to the laptop
     keyLight.castShadow = true;
     keyLight.shadow.mapSize.set(2048, 2048);
@@ -173,97 +225,142 @@ export class Laptop3D {
     keyLight.shadow.bias = -0.0002;
     this.scene.add(keyLight);
 
-    // Gold rims grazing the edges from behind on both sides: on the black silk
-    // stage they draw the space black outline in drawcord gold
-    const rimLight = new THREE.DirectionalLight(0xd9a634, 5.5);
-    rimLight.position.set(7, 2.2, -4);
-    this.scene.add(rimLight);
-    const rimLeft = new THREE.DirectionalLight(0xd4a232, 4.2);
+    // Neutral rims grazing the edges from behind: they draw the outline in
+    // clean white light, never a colour cast on the aluminium
+    const rimRight = new THREE.DirectionalLight(0xe8ecf2, 2.0);
+    rimRight.position.set(7, 2.2, -4);
+    this.scene.add(rimRight);
+    const rimLeft = new THREE.DirectionalLight(0xe8ecf2, 1.5);
     rimLeft.position.set(-7, 2.2, -4);
     this.scene.add(rimLeft);
   }
 
+  /** Swaps the aluminium between space black and silver. */
+  setFinish(name) {
+    const f = FINISHES[name] || FINISHES.black;
+    this.finish = name in FINISHES ? name : 'black';
+    this.unibodyMaterial.color.setHex(f.body);
+    this.unibodyMaterial.roughness = f.roughness;
+    this.unibodyMaterial.metalness = f.metalness ?? 0.86;
+    if (this.keys) this.keys.material = f.pastelKeys ? this.pastelKeyMaterial : this.keyMaterial;
+    this.hingeMaterial.color.setHex(f.hinge);
+    this.trackpadMaterial.color.setHex(f.pad);
+    this.hemiLight.groundColor.setHex(this.finish === 'black' ? 0x1a1a1e : 0x6a6a70);
+  }
+
   /**
-   * Builds the laptop: rounded aluminium base with an instanced keyboard,
-   * glass trackpad, rear hinge, and a lid that pivots open from the hinge with
-   * the display, a glass sheen and the pop-out UI cards on it.
+   * Builds a MacBook Pro: a flat unibody slab with rounded corners, a full Mac
+   * keyboard in black keys, a large glass trackpad, speaker grilles either side,
+   * and a thin lid whose display runs nearly edge to edge with a notch at the top.
    */
   buildStructurallyIntactLaptop() {
     const width = 3.8;
-    const depth = 2.6;
-    const deckTop = 0.13; // top of the base; the lid closes onto it
+    const depth = 2.55;
+    const deckTop = 0.11; // top of the base; the lid closes onto it
+    const corner = 0.16;  // plan-view corner radius, shared by base and lid
 
-    // Base: one rounded unibody slab
-    const baseMesh = new THREE.Mesh(new RoundedBoxGeometry(width, deckTop, depth, 5, 0.05), this.unibodyMaterial);
-    baseMesh.position.y = deckTop / 2;
+    // Base: one aluminium slab
+    const baseMesh = new THREE.Mesh(slabGeometry(width, depth, deckTop, corner, 0.016), this.unibodyMaterial);
     baseMesh.castShadow = true;
     baseMesh.receiveShadow = true;
     this.laptopGroup.add(baseMesh);
 
-    // Keyboard well, recessed and darker than the deck
-    const well = new THREE.Mesh(new THREE.BoxGeometry(width - 0.5, 0.004, 1.34), this.deckMaterial);
-    well.position.set(0, deckTop + 0.001, -0.42);
-    this.laptopGroup.add(well);
-
-    // Keys: one instanced mesh of softly rounded caps
-    const keyRows = 6;
-    const keyCols = 15;
-    const keyW = 0.215;
-    const keyD = 0.2;
-    const startX = -((keyCols * keyW) / 2) + keyW / 2;
-    const startZ = -0.98;
-    const keyGeo = new RoundedBoxGeometry(keyW - 0.035, 0.024, keyD - 0.04, 2, 0.008);
-    const slots = [];
-    for (let r = 0; r < keyRows; r++) {
-      for (let c = 0; c < keyCols; c++) {
-        if (r === keyRows - 1 && c >= 4 && c <= 10) continue; // spacebar slot
-        slots.push([startX + c * keyW, startZ + r * keyD]);
+    // Keyboard: a full Mac layout, merged into one mesh. Widths are in key units.
+    const u = 0.215;
+    const gap = 0.034;
+    const rowPitch = 0.2;
+    const fnPitch = 0.155;
+    const rows = [
+      { pitch: fnPitch, keys: [1.6, ...Array(12).fill(1.033), 1.0] },             // esc, F1-F12, Touch ID
+      { pitch: rowPitch, keys: [...Array(13).fill(1), 2] },                       // ` 1-0 - = delete
+      { pitch: rowPitch, keys: [1.5, ...Array(12).fill(1), 1.5] },                // tab Q-] \
+      { pitch: rowPitch, keys: [1.8, ...Array(11).fill(1), 2.2] },                // caps A-' return
+      { pitch: rowPitch, keys: [2.35, ...Array(10).fill(1), 2.65] },              // shift Z-/ shift
+      { pitch: rowPitch, keys: [1, 1, 1, 1.25, 5.5, 1.25, 1], arrows: true }      // fn ctrl opt cmd space cmd opt, arrows
+    ];
+    const keyboardW = 15 * u;
+    const kbRear = -depth / 2 + 0.17;
+    const keyH = 0.018;
+    const keyGeos = [];
+    const keyColor = new THREE.Color();
+    const addKey = (x, z, w, d) => {
+      const g = new RoundedBoxGeometry(w, keyH, d, 2, Math.min(0.012, w / 3, d / 3));
+      g.translate(x, deckTop + keyH / 2 - 0.004, z);
+      // each key carries a pastel colour, used only by the lilac finish
+      keyColor.setHex(PASTEL_KEYS[(keyGeos.length * 7 + Math.floor(keyGeos.length / 5)) % PASTEL_KEYS.length]);
+      const count = g.attributes.position.count;
+      const colors = new Float32Array(count * 3);
+      for (let i = 0; i < count; i++) keyColor.toArray(colors, i * 3);
+      g.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+      keyGeos.push(g);
+    };
+    let z = kbRear;
+    rows.forEach((row) => {
+      const zc = z + row.pitch / 2;
+      let x = -keyboardW / 2;
+      row.keys.forEach((k) => {
+        addKey(x + (k * u) / 2, zc, k * u - gap, row.pitch - gap);
+        x += k * u;
+      });
+      if (row.arrows) {
+        // inverted T: left, up over down, right
+        const d = row.pitch - gap;
+        addKey(x + u / 2, zc + d * 0.25, u - gap, d / 2);
+        addKey(x + u * 1.5, zc - d * 0.25, u - gap, d / 2 - gap / 2);
+        addKey(x + u * 1.5, zc + d * 0.25, u - gap, d / 2 - gap / 2);
+        addKey(x + u * 2.5, zc + d * 0.25, u - gap, d / 2);
       }
-    }
-    const keys = new THREE.InstancedMesh(keyGeo, this.keyMaterial, slots.length);
-    const m = new THREE.Matrix4();
-    slots.forEach(([x, z], i) => keys.setMatrixAt(i, m.makeTranslation(x, deckTop + 0.008, z)));
-    this.laptopGroup.add(keys);
-    const spacebar = new THREE.Mesh(new RoundedBoxGeometry(keyW * 7 - 0.035, 0.024, keyD - 0.04, 2, 0.008), this.keyMaterial);
-    spacebar.position.set(startX + 7 * keyW, deckTop + 0.008, startZ + (keyRows - 1) * keyD);
-    this.laptopGroup.add(spacebar);
+      z += row.pitch;
+    });
+    this.keys = new THREE.Mesh(mergeGeometries(keyGeos), this.keyMaterial);
+    keyGeos.forEach((g) => g.dispose());
+    this.laptopGroup.add(this.keys);
 
-    // Glass trackpad
-    const pad = new THREE.Mesh(new RoundedBoxGeometry(1.5, 0.006, 0.82, 2, 0.003), this.trackpadMaterial);
-    pad.position.set(0, deckTop + 0.001, 0.74);
+    // Glass trackpad, flush with the deck
+    const pad = new THREE.Mesh(new RoundedBoxGeometry(1.63, 0.004, 0.92, 2, 0.002), this.trackpadMaterial);
+    pad.position.set(0, deckTop - 0.0012, depth / 2 - 0.14 - 0.46);
     this.laptopGroup.add(pad);
 
-    // Right-side I/O (seen when the camera swings round)
-    const sideX = width / 2 + 0.002;
-    [
-      { h: 0.04, len: 0.16, z: -0.7 },
-      { h: 0.026, len: 0.09, z: -0.45 },
-      { h: 0.026, len: 0.09, z: -0.3 },
-      { h: 0.02, len: 0.26, z: 0.0 },
-      { h: 0.026, len: 0.06, z: 0.35 }
-    ].forEach(({ h, len, z }) => {
-      const port = new THREE.Mesh(new RoundedBoxGeometry(0.012, h, len, 2, 0.005), this.portMaterial);
-      port.position.set(sideX, deckTop / 2, z);
-      this.laptopGroup.add(port);
-    });
-
-    // Speaker grilles: instanced perforations either side of the keyboard
-    const dotGeo = new THREE.CylinderGeometry(0.009, 0.009, 0.003, 8);
-    const dots = new THREE.InstancedMesh(dotGeo, this.portMaterial, 2 * 16 * 3);
-    let d = 0;
-    [-width / 2 + 0.13, width / 2 - 0.13].forEach((spkX) => {
-      for (let i = 0; i < 16; i++) {
-        for (let j = 0; j < 3; j++) {
-          dots.setMatrixAt(d++, m.makeTranslation(spkX + (j - 1) * 0.032, deckTop + 0.0005, -1.0 + i * 0.075));
+    // Speaker grilles: tall fields of fine perforations either side of the keyboard
+    const m = new THREE.Matrix4();
+    const dotGeo = new THREE.CylinderGeometry(0.0065, 0.0065, 0.002, 8);
+    const cols = 5;
+    const rowsN = 30;
+    const dots = new THREE.InstancedMesh(dotGeo, this.portMaterial, 2 * cols * rowsN);
+    let n = 0;
+    const grilleX = (keyboardW / 2 + (width / 2 - 0.05)) / 2;
+    [-grilleX, grilleX].forEach((gx) => {
+      for (let i = 0; i < rowsN; i++) {
+        for (let j = 0; j < cols; j++) {
+          dots.setMatrixAt(n++, m.makeTranslation(gx + (j - (cols - 1) / 2) * 0.026, deckTop + 0.0002, kbRear + 0.02 + i * 0.038));
         }
       }
     });
     this.laptopGroup.add(dots);
 
-    // Rear hinge
-    const hingeMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, width - 0.7, 32), this.unibodyMaterial);
+    // Ports on both sides: MagSafe and two Thunderbolt on the left; HDMI, Thunderbolt and SD on the right
+    [
+      { side: -1, h: 0.022, len: 0.17, z: -0.78 },
+      { side: -1, h: 0.03, len: 0.095, z: -0.5 },
+      { side: -1, h: 0.03, len: 0.095, z: -0.33 },
+      { side: 1, h: 0.034, len: 0.15, z: -0.7 },
+      { side: 1, h: 0.03, len: 0.095, z: -0.45 },
+      { side: 1, h: 0.012, len: 0.24, z: -0.15 }
+    ].forEach(({ side, h, len, z: pz }) => {
+      const port = new THREE.Mesh(new RoundedBoxGeometry(0.01, h, len, 2, Math.min(0.005, h / 2.5)), this.portMaterial);
+      port.position.set(side * (width / 2 + 0.001), deckTop * 0.45, pz);
+      this.laptopGroup.add(port);
+    });
+
+    // The thumb scoop on the front edge, where the lid is lifted from
+    const scoop = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.026), this.portMaterial);
+    scoop.position.set(0, deckTop - 0.02, depth / 2 + 0.0008);
+    this.laptopGroup.add(scoop);
+
+    // Hinge spine across the back
+    const hingeMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, width - 0.9, 32), this.hingeMaterial);
     hingeMesh.rotation.z = Math.PI / 2;
-    hingeMesh.position.set(0, deckTop, -depth / 2 + 0.03);
+    hingeMesh.position.set(0, deckTop - 0.005, -depth / 2 + 0.035);
     this.laptopGroup.add(hingeMesh);
 
     // Lid assembly, pivoting at the rear hinge
@@ -271,11 +368,11 @@ export class Laptop3D {
     this.laptopGroup.add(this.lidGroup);
 
     const lidH = depth;
-    const lidT = 0.05;
+    const lidT = 0.042;
 
     // Outer shell. Closed: the lid lies flat, extending forward (+Z) from the hinge.
-    const lidMesh = new THREE.Mesh(new RoundedBoxGeometry(width, lidT, lidH, 5, 0.022), this.unibodyMaterial);
-    lidMesh.position.set(0, lidT / 2, lidH / 2);
+    const lidMesh = new THREE.Mesh(slabGeometry(width, lidH, lidT, corner, 0.012), this.unibodyMaterial);
+    lidMesh.position.set(0, 0, lidH / 2);
     lidMesh.castShadow = true;
     this.lidGroup.add(lidMesh);
 
@@ -291,24 +388,28 @@ export class Laptop3D {
       })
     );
     mark.rotation.x = -Math.PI / 2;
-    mark.position.set(0, lidT + 0.0035, lidH / 2);
+    mark.position.set(0, lidT + 0.0015, lidH / 2);
     this.lidGroup.add(mark);
 
-    // Glossy black glass across the inside of the lid
-    // Inset from the shell's rounded edge with matching rounded corners, so no black shows past the aluminium
-    const glassW = width - 0.07;
-    const glassH = lidH - 0.07;
-    const bezelMesh = new THREE.Mesh(roundedRectGeometry(glassW, glassH, 0.045), this.darkBezelMaterial);
+    // Black glass across the inside of the lid, inside a hairline aluminium rim
+    const rim = 0.028;
+    const glassW = width - rim * 2;
+    const glassH = lidH - rim * 2;
+    const bezelMesh = new THREE.Mesh(roundedRectGeometry(glassW, glassH, corner - rim), this.darkBezelMaterial);
     bezelMesh.rotation.x = Math.PI / 2;
     bezelMesh.position.set(0, -0.0004, lidH / 2);
     this.lidGroup.add(bezelMesh);
 
-    // Display. With only the X rotation, the texture's top edge points at the lid's
-    // front lip (+Z), which becomes "up" once the lid swings open. 16:10 like the
-    // screenshots; the spare height goes into the top bezel (with the webcam).
-    const screenW = width - 0.26;
+    // Display: nearly edge to edge. Thin black borders at the sides and top, a
+    // menu bar strip with the notch above the app, and a slightly deeper chin.
+    // With only the X rotation, the texture's top edge points at the lid's
+    // front lip (+Z), which becomes "up" once the lid swings open.
+    const side = 0.048;
+    const menuBar = 0.07;
+    const screenW = glassW - side * 2;
     const screenH = screenW / SCREEN_ASPECT;
-    const screenCenterZ = lidH / 2 - 0.06;
+    const screenTop = lidH - rim - side - menuBar;
+    const screenCenterZ = screenTop - screenH / 2;
     this.screenGeometry = { screenW, screenH, screenCenterZ };
     const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(screenW, screenH), this.screenMaterial);
     screenMesh.rotation.x = Math.PI / 2;
@@ -321,6 +422,23 @@ export class Laptop3D {
     fadeMesh.renderOrder = 1;
     this.lidGroup.add(fadeMesh);
 
+    const bar = new THREE.Mesh(new THREE.PlaneGeometry(screenW, menuBar), this.menuBarMaterial);
+    bar.rotation.x = Math.PI / 2;
+    bar.position.set(0, -0.0008, screenTop + menuBar / 2);
+    this.lidGroup.add(bar);
+
+    // The notch, hanging from the top border into the menu bar, with the camera in it
+    const notchW = 0.4;
+    const notchH = side + menuBar - 0.012;
+    const notch = new THREE.Mesh(roundedRectGeometry(notchW, notchH, 0.028), this.notchMaterial);
+    notch.rotation.x = Math.PI / 2;
+    notch.position.set(0, -0.0010, lidH - rim - notchH / 2 + 0.01);
+    this.lidGroup.add(notch);
+    const camDot = new THREE.Mesh(new THREE.CircleGeometry(0.014, 20), new THREE.MeshBasicMaterial({ color: 0x111318, toneMapped: false }));
+    camDot.rotation.x = Math.PI / 2;
+    camDot.position.set(0, -0.0012, lidH - rim - notchH / 2 + 0.012);
+    this.lidGroup.add(camDot);
+
     // A faint diagonal sheen on the glass, so the display reads as glass, not a sticker
     this.sheenMaterial = new THREE.MeshBasicMaterial({
       map: createSheenTexture(),
@@ -330,17 +448,11 @@ export class Laptop3D {
       depthWrite: false,
       toneMapped: false
     });
-    const sheen = new THREE.Mesh(roundedRectGeometry(glassW, glassH, 0.045), this.sheenMaterial);
+    const sheen = new THREE.Mesh(roundedRectGeometry(glassW, glassH, corner - rim), this.sheenMaterial);
     sheen.rotation.x = Math.PI / 2;
     sheen.position.set(0, -0.0014, lidH / 2);
     sheen.renderOrder = 2;
     this.lidGroup.add(sheen);
-
-    // Webcam in the top bezel
-    const camDot = new THREE.Mesh(new THREE.CircleGeometry(0.022, 20), this.portMaterial);
-    camDot.rotation.x = Math.PI / 2;
-    camDot.position.set(0, -0.0009, screenCenterZ + screenH / 2 + 0.1);
-    this.lidGroup.add(camDot);
 
     this.lidGroup.rotation.x = 0; // closed at scroll = 0
 
@@ -355,7 +467,8 @@ export class Laptop3D {
     contact.position.y = 0.002;
     this.scene.add(contact);
 
-    const shadowMesh = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ opacity: 0.16 }));
+    this.floorShadow = new THREE.ShadowMaterial({ opacity: 0.16 });
+    const shadowMesh = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), this.floorShadow);
     shadowMesh.rotation.x = -Math.PI / 2;
     shadowMesh.position.y = -0.001;
     shadowMesh.receiveShadow = true;
@@ -590,6 +703,7 @@ export class Laptop3D {
     const brightness = THREE.MathUtils.lerp(this.screenMaterial.color.r, 0.008 + on * 0.992, 0.14);
     this.screenMaterial.color.setScalar(brightness);
     this.fadeMaterial.color.setScalar(brightness);
+    this.menuBarMaterial.color.copy(this.menuBarColor).multiplyScalar(brightness);
     this.sheenMaterial.opacity = 0.05 + on * 0.06;
 
     // Screen changes crossfade: the next screen fades in on the top layer, then

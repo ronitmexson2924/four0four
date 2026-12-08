@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose a theme · SkillMantle</title>
+  <meta name="description" content="Choose how the SkillMantle landing page looks.">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <meta name="theme-color" content="#0B0B0D">
+  <script>
+    // Apply a saved theme before first paint (ids and families match src/theme.js)
+    (function () {
+      var families = { studio: 'studio', lilac: 'studio', silk: 'drawcord', linen: 'drawcord', indigo: 'drawcord', espresso: 'drawcord' };
+      var t = 'silk';
+      try { t = localStorage.getItem('sm-theme') || t; } catch (e) {}
+      if (!families[t]) t = 'silk';
+      document.documentElement.dataset.theme = t;
+      document.documentElement.dataset.family = families[t];
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="themes-body">
+  <header class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="/" class="brand-logo">
+        <img src="/logo.svg" alt="" width="34" height="34">
+        <span>SkillMantle</span>
+      </a>
+      <div class="nav-actions">
+        <a href="/" class="btn btn-ghost">Back to the site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="theme-page">
+    <div class="container">
+      <header class="theme-page-head">
+        <h1>Choose a theme</h1>
+        <p>Pick how the SkillMantle landing page looks. Your choice applies straight away, here and on the site, and is saved on this device.</p>
+      </header>
+
+      <form class="theme-form" id="themeForm">
+        <fieldset class="theme-group">
+          <legend><span class="theme-group-title">Studio looks</span></legend>
+          <p class="theme-group-note">The way the site looked before the redesign, and the look from the reference video.</p>
+          <div class="theme-grid">
+          <label class="theme-card">
+            <input type="radio" name="theme" value="studio">
+            <span class="theme-scene" data-impeccable-ignore="cramped-padding" data-theme="studio" data-family="studio" aria-hidden="true">
+              <span class="ts-nav"><img src="/logo.svg" alt="" width="18" height="18"><span class="ts-brand">SkillMantle</span><span class="ts-cta">Start free</span></span>
+              <span class="ts-title">Dynamic roadmaps,<br><span class="ts-highlight">tailored for you.</span></span>
+              <span class="ts-cord"></span>
+              <span class="ts-laptop"><span class="ts-screen"><img src="/screens/beat-05-dashboard.jpg" alt="" width="1600" height="1000" decoding="async"></span><span class="ts-base"></span></span>
+              <span class="ts-cards"><span></span><span></span><span></span></span>
+            </span>
+            <span class="theme-card-text">
+              <span class="theme-card-name">Studio</span>
+              <span class="theme-card-note">The previous SkillMantle look: warm grey, ink outlines and purple buttons.</span>
+            </span>
+            <span class="theme-card-state" aria-hidden="true">Selected</span>
+          </label>
+          <label class="theme-card">
+            <input type="radio" name="theme" value="lilac">
+            <span class="theme-scene" data-impeccable-ignore="cramped-padding" data-theme="lilac" data-family="studio" aria-hidden="true">
+              <span class="ts-nav"><img src="/logo.svg" alt="" width="18" height="18"><span class="ts-brand">SkillMantle</span><span class="ts-cta">Start free</span></span>
+              <span class="ts-title">Dynamic roadmaps,<br><span class="ts-highlight">tailored for you.</span></span>
+              <span class="ts-cord"></span>
+              <span class="ts-laptop"><span class="ts-screen"><img src="/screens/beat-05-dashboard.jpg" alt="" width="1600" height="1000" decoding="async"></span><span class="ts-base"></span></span>
+              <span class="ts-cards"><span></span><span></span><span></span></span>
+            </span>
+            <span class="theme-card-text">
+              <span class="theme-card-name">Lilac</span>
+              <span class="theme-card-note">The look from the video: a lilac laptop with pastel keys, pastel cards and a navy button.</span>
+            </span>
+            <span class="theme-card-state" aria-hidden="true">Selected</span>
+          </label>
+          </div>
+        </fieldset>
+
+        <fieldset class="theme-group">
+          <legend><span class="theme-group-title">Drawcord cloths</span></legend>
+          <p class="theme-group-note">The redesign: one cloth with a cord running through the page, in four colours.</p>
+          <div class="theme-grid">
+          <label class="theme-card">
+            <input type="radio" name="theme" value="silk">
+            <span class="theme-scene" data-impeccable-ignore="cramped-padding" data-theme="silk" data-family="drawcord" aria-hidden="true">
+              <span class="ts-nav"><img src="/logo.svg" alt="" width="18" height="18"><span class="ts-brand">SkillMantle</span><span class="ts-cta">Start free</span></span>
+              <span class="ts-title">Dynamic roadmaps,<br><span class="ts-highlight">tailored for you.</span></span>
+              <span class="ts-cord"></span>
+              <span class="ts-laptop"><span class="ts-screen"><img src="/screens/beat-05-dashboard.jpg" alt="" width="1600" height="1000" decoding="async"></span><span class="ts-base"></span></span>
+              <span class="ts-cards"><span></span><span></span><span></span></span>
+            </span>
+            <span class="theme-card-text">
+              <span class="theme-card-name">Black Silk</span>
+              <span class="theme-card-note">Matte black with a gold cord running through the page. The current design.</span>
+            </span>
+            <span class="theme-card-state" aria-hidden="true">Selected</span>
+          </label>
+          <label class="theme-card">
+            <input type="radio" name="theme" value="linen">
+            <span class="theme-scene" data-impeccable-ignore="cramped-padding" data-theme="linen" data-family="drawcord" aria-hidden="true">
+              <span class="ts-nav"><img src="/logo.svg" alt="" width="18" height="18"><span class="ts-brand">SkillMantle</span><span class="ts-cta">Start free</span></span>
+              <span class="ts-title">Dynamic roadmaps,<br><span class="ts-highlight">tailored for you.</span></span>
+              <span class="ts-cord"></span>
+              <span class="ts-laptop"><span class="ts-screen"><img src="/screens/beat-05-dashboard.jpg" alt="" width="1600" height="1000" decoding="async"></span><span class="ts-base"></span></span>
+              <span class="ts-cards"><span></span><span></span><span></span></span>
+            </span>
+            <span class="theme-card-text">
+              <span class="theme-card-name">Linen</span>
+              <span class="theme-card-note">Warm, light cloth with a bronze cord and a silver laptop.</span>
+            </span>
+            <span class="theme-card-state" aria-hidden="true">Selected</span>
+          </label>
+          <label class="theme-card">
+            <input type="radio" name="theme" value="indigo">
+            <span class="theme-scene" data-impeccable-ignore="cramped-padding" data-theme="indigo" data-family="drawcord" aria-hidden="true">
+              <span class="ts-nav"><img src="/logo.svg" alt="" width="18" height="18"><span class="ts-brand">SkillMantle</span><span class="ts-cta">Start free</span></span>
+              <span class="ts-title">Dynamic roadmaps,<br><span class="ts-highlight">tailored for you.</span></span>
+              <span class="ts-cord"></span>
+              <span class="ts-laptop"><span class="ts-screen"><img src="/screens/beat-05-dashboard.jpg" alt="" width="1600" height="1000" decoding="async"></span><span class="ts-base"></span></span>
+              <span class="ts-cards"><span></span><span></span><span></span></span>
+            </span>
+            <span class="theme-card-text">
+              <span class="theme-card-name">Indigo</span>
+              <span class="theme-card-note">Night blue with a steel cord and a silver laptop.</span>
+            </span>
+            <span class="theme-card-state" aria-hidden="true">Selected</span>
+          </label>
+          <label class="theme-card">
+            <input type="radio" name="theme" value="espresso">
+            <span class="theme-scene" data-impeccable-ignore="cramped-padding" data-theme="espresso" data-family="drawcord" aria-hidden="true">
+              <span class="ts-nav"><img src="/logo.svg" alt="" width="18" height="18"><span class="ts-brand">SkillMantle</span><span class="ts-cta">Start free</span></span>
+              <span class="ts-title">Dynamic roadmaps,<br><span class="ts-highlight">tailored for you.</span></span>
+              <span class="ts-cord"></span>
+              <span class="ts-laptop"><span class="ts-screen"><img src="/screens/beat-05-dashboard.jpg" alt="" width="1600" height="1000" decoding="async"></span><span class="ts-base"></span></span>
+              <span class="ts-cards"><span></span><span></span><span></span></span>
+            </span>
+            <span class="theme-card-text">
+              <span class="theme-card-name">Espresso</span>
+              <span class="theme-card-note">Dark roast brown with a copper cord.</span>
+            </span>
+            <span class="theme-card-state" aria-hidden="true">Selected</span>
+          </label>
+          </div>
+        </fieldset>
+      </form>
+    </div>
+
+    <div class="theme-bar" data-impeccable-ignore="cramped-padding">
+      <div class="container theme-bar-inner">
+        <p class="theme-bar-current" aria-live="polite">Current theme: <strong id="themeCurrent">Black Silk</strong></p>
+        <a href="/" class="btn btn-primary">See it on the site<span class="pull" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/src/themes-page.js"></script>
+</body>
+</html>

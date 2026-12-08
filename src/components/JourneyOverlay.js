@@ -52,7 +52,8 @@ export class JourneyOverlay {
     });
 
     // Cord: shown while the journey plays; the toggle rides from stop to stop
-    this.cord.classList.toggle('visible', beat >= 0);
+    // (it lets go before the stage scrolls away, so nothing is left hanging over the next section)
+    this.cord.classList.toggle('visible', beat >= 0 && progress < 0.96);
     const along = Math.min(1, Math.max(0, (progress - BEATS_START - BEAT_LENGTH / 2) / (BEATS_END - BEATS_START - BEAT_LENGTH)));
     this.cord.style.setProperty('--pull', along.toFixed(4));
     this.stops.forEach((stop, i) => {

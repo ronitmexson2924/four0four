@@ -1,5 +1,5 @@
 /**
- * Paints the stage behind the 3D laptop as matte black silk: a slow woven
+ * Paints the stage behind the 3D laptop as the theme's cloth: a slow woven
  * sheen, a soft pool of light where the laptop rests, and stitched channels
  * that fan out from one anchor above the stage. As the journey plays the
  * channels gather toward the centre, like cloth drawn up by a cord.
@@ -11,6 +11,9 @@ export class AmbientBackground {
     this.time = 0;
     this.gather = 0; // 0 = flat plane, 1 = fully gathered
     this.gatherTarget = 0;
+    this.exit = 0; // 0 = full stage, 1 = plain cloth (the journey has ended)
+
+    this.readTheme();
 
     // Seam angles (radians from straight down), spread like a half circle of cloth
     this.seams = [-1.25, -0.98, -0.72, -0.47, -0.23, 0, 0.23, 0.47, 0.72, 0.98, 1.25];
@@ -28,9 +31,27 @@ export class AmbientBackground {
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
-  /** Journey progress (0..1) sets how far the channels have gathered. */
+  /** Reads the stage colours from the current theme's CSS tokens. */
+  readTheme() {
+    const css = getComputedStyle(document.documentElement);
+    const v = (name) => css.getPropertyValue(name).trim();
+    this.theme = {
+      ground: v('--stage-ground') || '#0b0b0d',
+      sheen: v('--stage-sheen'), sheenA: parseFloat(v('--stage-sheen-a')) || 0,
+      pool: v('--stage-pool'), poolA: parseFloat(v('--stage-pool-a')) || 0,
+      seam: v('--stage-seam'), seamA: parseFloat(v('--stage-seam-a')) || 0,
+      vignette: v('--stage-vignette'), vignetteA: parseFloat(v('--stage-vignette-a')) || 0
+    };
+  }
+
+  /**
+   * Journey progress (0..1) sets how far the channels have gathered. In the
+   * last stretch the stage settles to plain cloth, so when it scrolls away it
+   * meets the sections below in exactly the same colour, with no edge.
+   */
   setProgress(progress) {
     this.gatherTarget = Math.min(1, Math.max(0, (progress - 0.02) / 0.2));
+    this.exit = Math.min(1, Math.max(0, (progress - 0.955) / 0.04));
   }
 
   update() {
@@ -38,9 +59,13 @@ export class AmbientBackground {
     this.time += 1 / 60;
     this.gather += (this.gatherTarget - this.gather) * 0.06;
 
-    // Silk ground
-    ctx.fillStyle = '#0b0b0d';
+    const t = this.theme;
+    const keep = 1 - this.exit;
+
+    // Ground
+    ctx.fillStyle = t.ground;
     ctx.fillRect(0, 0, w, h);
+    if (keep <= 0) return;
 
     // Woven sheen: two broad, slow diagonal highlights
     ctx.save();
@@ -48,15 +73,15 @@ export class AmbientBackground {
     ctx.rotate(-0.5);
     ctx.translate(-w / 2, -h / 2);
     [
-      { x: 0.22, w: 0.34, a: 0.045, s: 0.7 },
-      { x: 0.7, w: 0.22, a: 0.03, s: 0.45 }
+      { x: 0.22, w: 0.34, a: t.sheenA * keep, s: 0.7 },
+      { x: 0.7, w: 0.22, a: t.sheenA * 0.66 * keep, s: 0.45 }
     ].forEach((b) => {
       const x = (b.x + Math.sin(this.time * 0.06 * b.s) * 0.03) * w * 1.4 - w * 0.2;
       const bw = b.w * w;
       const g = ctx.createLinearGradient(x, 0, x + bw, 0);
-      g.addColorStop(0, 'rgba(210,214,224,0)');
-      g.addColorStop(0.5, `rgba(210,214,224,${b.a})`);
-      g.addColorStop(1, 'rgba(210,214,224,0)');
+      g.addColorStop(0, `rgba(${t.sheen},0)`);
+      g.addColorStop(0.5, `rgba(${t.sheen},${b.a})`);
+      g.addColorStop(1, `rgba(${t.sheen},0)`);
       ctx.fillStyle = g;
       ctx.fillRect(x, -h, bw, h * 3);
     });
@@ -64,8 +89,8 @@ export class AmbientBackground {
 
     // Light pool where the laptop rests
     const pool = ctx.createRadialGradient(w * 0.5, h * 0.62, 0, w * 0.5, h * 0.62, Math.max(w, h) * 0.55);
-    pool.addColorStop(0, 'rgba(120,112,96,0.16)');
-    pool.addColorStop(1, 'rgba(120,112,96,0)');
+    pool.addColorStop(0, `rgba(${t.pool},${t.poolA * keep})`);
+    pool.addColorStop(1, `rgba(${t.pool},0)`);
     ctx.fillStyle = pool;
     ctx.fillRect(0, 0, w, h);
 
@@ -84,10 +109,11 @@ export class AmbientBackground {
       const y2 = ay + Math.cos(angle) * len;
       const g = ctx.createLinearGradient(ax, ay, x2, y2);
       const edge = i === 0 || i === this.seams.length - 1;
-      g.addColorStop(0, 'rgba(110,116,128,0)');
-      g.addColorStop(0.18, `rgba(110,116,128,${edge ? 0.16 : 0.26})`);
-      g.addColorStop(0.75, 'rgba(110,116,128,0.06)');
-      g.addColorStop(1, 'rgba(110,116,128,0)');
+      const alpha = t.seamA * keep;
+      g.addColorStop(0, `rgba(${t.seam},0)`);
+      g.addColorStop(0.18, `rgba(${t.seam},${edge ? alpha * 0.62 : alpha})`);
+      g.addColorStop(0.75, `rgba(${t.seam},${alpha * 0.23})`);
+      g.addColorStop(1, `rgba(${t.seam},0)`);
       ctx.strokeStyle = g;
       ctx.beginPath();
       ctx.moveTo(ax, ay);
@@ -98,8 +124,8 @@ export class AmbientBackground {
 
     // Vignette keeps the edges quiet
     const v = ctx.createRadialGradient(w / 2, h * 0.55, Math.min(w, h) * 0.3, w / 2, h * 0.55, Math.max(w, h) * 0.85);
-    v.addColorStop(0, 'rgba(5,5,6,0)');
-    v.addColorStop(1, 'rgba(5,5,6,0.7)');
+    v.addColorStop(0, `rgba(${t.vignette},0)`);
+    v.addColorStop(1, `rgba(${t.vignette},${t.vignetteA * keep})`);
     ctx.fillStyle = v;
     ctx.fillRect(0, 0, w, h);
   }
