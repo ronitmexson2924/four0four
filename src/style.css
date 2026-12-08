@@ -197,54 +197,56 @@
   --fan: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 150'%3E%3Cg fill='none' stroke='%23a08270' stroke-opacity='.42' stroke-dasharray='4 5'%3E%3Cpath d='M110 0Q70 60 8 150'/%3E%3Cpath d='M110 0Q84 70 52 150'/%3E%3Cpath d='M110 0Q100 80 92 150'/%3E%3Cpath d='M110 0Q120 80 128 150'/%3E%3Cpath d='M110 0Q136 70 168 150'/%3E%3Cpath d='M110 0Q150 60 212 150'/%3E%3C/g%3E%3C/svg%3E");
 }
 
-/* Studio: the previous SkillMantle look. Warm grey studio, ink outlines with
-   offset shadows, purple buttons. (Structure: the studio family, further down.) */
+/* SkillMantle: the look of skillmantle.com. Cream ground, ink outlines with
+   offset shadows, bold Inter, violet for the key phrase, purple buttons, and
+   the citrus laptop from the reference video. (Structure: the studio family.) */
 [data-theme="studio"] {
-  --laptop-color: #C8CACE;
-  --laptop-keys: #0A0A0B;
-  --silk: #E4E1DC;
-  --silk-raised: #ECE9E4;
-  --silk-deep: #DCD8D2;
-  --surface: #FBFAF6;
-  --pastel-1: #FBFAF6;
-  --pastel-2: #FBFAF6;
-  --pastel-3: #FBFAF6;
-  --pastel-4: #FBFAF6;
+  --laptop-color: #F6D860;
+  --laptop-keys: #2B2A33;
+  --silk: #F6F3EC;
+  --silk-raised: #F1EDE4;
+  --silk-deep: #ECE7DC;
+  --surface: #FFFFFF;
+  --pastel-1: #FFFFFF;
+  --pastel-2: #FFF6DB;
+  --pastel-3: #FFFFFF;
+  --pastel-4: #FCEB82;
   --graphite: #2B2A33;
   --seam: rgba(43, 42, 51, 0.22);
   --seam-soft: rgba(43, 42, 51, 0.12);
   --slate: #8A8790;
   --accent: #5A42DC;
-  --accent-light: #7F6EF5;
+  --accent-light: #8F7FF2;
   --accent-deep: #2B2A33;
   --accent-edge: #2B2A33;
   --accent-band: transparent;
   --heading: #2B2A33;
   --heading-strong: #07080B;
-  --text: #3B3A44;
-  --muted: #55545E;
+  --text: #4B5265;
+  --muted: #5E6478;
+  --check: #1F8F5A;
   --sheen: 255, 255, 255;
   --sheen-a: 0.3;
-  --nav-bg: rgba(228, 225, 220, 0.95);
+  --nav-bg: rgba(246, 243, 236, 0.96);
   --shade: 7, 8, 11;
   --backdrop: rgba(43, 42, 51, 0.4);
   --scheme: light;
-  --laptop-finish: silver;
+  --laptop-finish: citrus;
   --action: #6E5BF0;
   --action-hover: #5E4AE6;
   --action-pressed: #4B35C4;
   --action-border: #2B2A33;
   --action-radius: 12px;
   --on-action: #FFFFFF;
-  --stage-ground: #E4E1DC;
+  --stage-ground: #F6F3EC;
   --stage-sheen: 255, 255, 255;
   --stage-sheen-a: 0.35;
-  --stage-pool: 255, 255, 255;
-  --stage-pool-a: 0.5;
+  --stage-pool: 255, 226, 204;
+  --stage-pool-a: 0.55;
   --stage-seam: 43, 42, 51;
   --stage-seam-a: 0;
-  --stage-vignette: 196, 191, 184;
-  --stage-vignette-a: 0.4;
+  --stage-vignette: 222, 214, 200;
+  --stage-vignette-a: 0.35;
   --cord: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='3'%3E%3Crect y='.5' width='6' height='2' fill='%232b2a33'/%3E%3C/svg%3E") repeat-x left center;
   --cord-v: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='6'%3E%3Crect x='.5' width='2' height='6' fill='%232b2a33'/%3E%3C/svg%3E") repeat-y center top;
   --seam-h: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='1'%3E%3Crect width='12' height='1' fill='%232b2a33' fill-opacity='.14'/%3E%3C/svg%3E");
@@ -252,7 +254,8 @@
   --fan: none;
 }
 
-/* Lilac: the look from the reference video. Warm grey studio, a lilac laptop
+
+/* Lilac: the look from the first reference video. Warm grey studio, a lilac laptop
    with pastel keys, pastel cards outlined in ink, a navy pill button. */
 [data-theme="lilac"] {
   --laptop-color: #B9A8E8;
@@ -631,6 +634,16 @@ summary:focus-visible {
   display: flex;
   align-items: center;
   gap: 10px;
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out), visibility 0s;
+}
+
+/* On the first screen the navbar carries only the brand; Log In and the Start
+   button arrive as the journey begins (toggled in main.js) */
+.navbar.at-hero .nav-actions {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s 0.3s;
 }
 
 .label-short {
@@ -762,7 +775,7 @@ summary:focus-visible {
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 9;
+  z-index: 4; /* behind the laptop, so the line runs into it */
   pointer-events: none;
   overflow: visible;
 }
@@ -776,6 +789,13 @@ summary:focus-visible {
 
 .rope-base { stroke: var(--accent-deep); }
 .rope-twist { stroke: var(--accent); stroke-dasharray: 2.5 2.5; }
+
+/* the roadmap version of the line belongs to the SkillMantle themes */
+.road-line,
+.road-tail,
+.road-node {
+  display: none;
+}
 
 /* Captions: one at a time, beside the laptop on wide screens */
 .journey-captions {
@@ -1564,7 +1584,8 @@ summary:focus-visible {
 }
 
 [data-family="studio"] .pull,
-[data-family="studio"] .hero-cord,
+[data-family="studio"] .rope-base,
+[data-family="studio"] .rope-twist,
 [data-family="studio"] .plans-gather,
 [data-family="studio"] .cta-fan,
 [data-family="studio"] .cta-card::before {
@@ -1576,18 +1597,100 @@ summary:focus-visible {
   outline: 0;
 }
 
-/* Hero: the scroll cue is a short ink line ending in a knob */
+/* Hero: an ink roadmap line, as on skillmantle.com, drawn in on arrival. It
+   drops from the navbar, sweeps under the copy, and carries on off the
+   bottom edge into the laptop waiting below. */
+[data-family="studio"] .road-line,
+[data-family="studio"] .road-tail {
+  display: inline;
+  fill: none;
+  stroke: var(--heading);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: road-draw 1.8s var(--ease-out) 0.2s forwards;
+}
+
+[data-family="studio"] .road-tail {
+  stroke-dasharray: 0.04 0.035;
+  stroke-dashoffset: 0;
+  opacity: 0;
+  animation: road-flow 1.4s linear infinite, road-appear 0.6s ease 1.8s forwards;
+}
+
+[data-family="studio"] .road-node {
+  display: inline;
+  stroke: var(--heading);
+  stroke-width: 3;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: node-pop 0.6s var(--ease-out) forwards;
+}
+
+[data-family="studio"] .road-start {
+  fill: var(--brand-red, #B3261E);
+  animation-delay: 0.15s;
+}
+
+[data-family="studio"] .road-mid {
+  fill: var(--brand-yellow, #FFC83D);
+  animation-delay: 1.2s;
+}
+
+@keyframes road-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+/* the dashes below the cue keep travelling downward */
+@keyframes road-flow {
+  to { stroke-dashoffset: -0.075; }
+}
+
+@keyframes road-appear {
+  to { opacity: 1; }
+}
+
+@keyframes node-pop {
+  from { opacity: 0; transform: scale(0.4); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* The scroll cue: a mouse, its wheel dot rolling down, over the label */
 [data-family="studio"] .scroll-cue {
-  letter-spacing: 0.08em;
+  gap: 12px;
   font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--heading);
+}
+
+[data-family="studio"] .scroll-cue-cord {
+  width: 26px;
+  height: 40px;
+  background: var(--surface);
+  border: 2px solid var(--heading);
+  border-radius: 13px;
+  box-shadow: 2px 2px 0 rgb(var(--shade));
 }
 
 [data-family="studio"] .scroll-cue-cord::after {
-  width: 10px;
-  height: 10px;
-  margin-left: -5px;
-  border-radius: 50%;
+  left: 50%;
+  top: 7px;
+  bottom: auto;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
   background: var(--heading);
+  animation: wheel-roll 1.6s var(--ease-out) infinite;
+}
+
+@keyframes wheel-roll {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(14px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 0; }
 }
 
 /* Journey: the cord becomes a measuring ruler down the left edge */
@@ -1797,6 +1900,99 @@ summary:focus-visible {
 [data-family="studio"] ::selection {
   background: var(--accent-light);
   color: var(--heading-strong);
+}
+
+/* --------------------------------------------------------------------------
+   SkillMantle theme only: the details of skillmantle.com itself
+   -------------------------------------------------------------------------- */
+[data-theme="studio"] {
+  --offset: 3px 3px 0 rgb(var(--shade));
+  --offset-lg: 3px 3px 0 rgb(var(--shade));
+  --brand-red: #B3261E;
+  --brand-red-hover: #9A2019;
+  --brand-yellow: #FFC83D;
+  --brand-yellow-hover: #F5B91F;
+  --footer-bg: #13141A;
+}
+
+/* the navbar sits on cream with a 2px ink rule, as on the site */
+[data-theme="studio"] .navbar {
+  background: var(--nav-bg);
+}
+
+[data-theme="studio"] .navbar::after {
+  height: 2px;
+  background: var(--graphite);
+  opacity: 1;
+}
+
+[data-theme="studio"] .navbar .btn-primary {
+  background: var(--brand-red);
+}
+
+[data-theme="studio"] .navbar .btn-primary:hover {
+  background: var(--brand-red-hover);
+}
+
+[data-theme="studio"] .hero-subtitle {
+  font-size: clamp(1.02rem, 1.35vw, 1.22rem);
+  font-weight: 500;
+}
+
+/* sections are divided by a 2px ink rule inside the content width */
+[data-theme="studio"] .section::before {
+  left: max(22px, calc((100% - 1160px) / 2 + 32px));
+  right: max(22px, calc((100% - 1160px) / 2 + 32px));
+  height: 2px;
+  background: var(--graphite);
+}
+
+[data-theme="studio"] .section-cta::before {
+  display: none;
+}
+
+/* Pro: a cream card with the yellow button */
+[data-theme="studio"] .plan-pro .btn-primary {
+  background: var(--brand-yellow);
+  color: var(--heading);
+}
+
+[data-theme="studio"] .plan-pro .btn-primary:hover {
+  background: var(--brand-yellow-hover);
+}
+
+[data-theme="studio"] .plan-features li::before,
+[data-theme="studio"] .checks li::before {
+  background: var(--check);
+}
+
+/* the dark footer with yellow column headings */
+[data-theme="studio"] .footer {
+  background: var(--footer-bg);
+}
+
+[data-theme="studio"] .footer .brand-logo,
+[data-theme="studio"] .footer ul a {
+  color: #E6E4EE;
+}
+
+[data-theme="studio"] .footer p {
+  color: #A9ADBC;
+}
+
+[data-theme="studio"] .footer h3 {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand-yellow);
+}
+
+[data-theme="studio"] .footer ul a:hover {
+  color: #FFFFFF;
+}
+
+[data-theme="studio"] .footer-base {
+  background: linear-gradient(rgba(230, 228, 238, 0.14), rgba(230, 228, 238, 0.14)) left top / 100% 1px no-repeat;
 }
 
 @media (max-width: 900px) {
@@ -2248,7 +2444,7 @@ summary:focus-visible {
 @media (max-width: 768px), (max-aspect-ratio: 1/1) {
   /* keep the copy clear of the hero cord running down the right margin */
   .hero {
-    width: calc(100vw - 56px);
+    width: calc(100vw - 76px);
   }
 
   .journey-captions {
@@ -2379,6 +2575,11 @@ summary:focus-visible {
   .faq-list summary::after,
   .cord-stop-added { transition: none; }
   .scroll-cue-cord::after { animation: none; }
+  [data-family="studio"] .road-line { animation: none; stroke-dashoffset: 0; }
+  [data-family="studio"] .road-tail { animation: none; opacity: 1; }
+  [data-family="studio"] .road-node { animation: none; opacity: 1; }
+  .nav-actions,
+  .navbar.at-hero .nav-actions { transition: none; }
 }
 
 /* Small phones: the mark alone carries the brand so the action fits beside it */

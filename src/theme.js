@@ -11,8 +11,8 @@ export const THEMES = [
     id: 'studio',
     family: 'studio',
     group: 'studio',
-    name: 'Studio',
-    note: 'The previous SkillMantle look: warm grey, ink outlines, purple buttons.'
+    name: 'SkillMantle',
+    note: 'Matches skillmantle.com: cream, ink outlines, bold type, and the yellow laptop. The default.'
   },
   {
     id: 'lilac',
@@ -26,7 +26,7 @@ export const THEMES = [
     family: 'drawcord',
     group: 'drawcord',
     name: 'Black Silk',
-    note: 'Matte black with a gold cord. The current design.'
+    note: 'Matte black with a gold cord.'
   },
   {
     id: 'linen',
@@ -51,8 +51,8 @@ export const THEMES = [
   }
 ];
 
-const STORAGE_KEY = 'sm-theme';
-const DEFAULT = 'silk';
+const STORAGE_KEY = 'sm-theme-v2'; // v2: the SkillMantle look became the default
+const DEFAULT = 'studio';
 const byId = (id) => THEMES.find((t) => t.id === id);
 
 export function currentTheme() {

@@ -115,7 +115,7 @@ export const POP_CARDS = [
  * `side: 1` = a caption is on screen, so the laptop is framed beside or above it.
  */
 export const CAMERA_KEYS = [
-  { p: 0.0, cam: [0, 0.95, 11.0], look: [0, 1.25, 0] },
+  { p: 0.0, cam: [0, 3.6, 10.2], look: [0, 0.8, 0] }, // a little above: the closed lid and its mark face you
   { p: RISE[1], cam: [0, 1.3, 10.6], look: [0, 1.15, 0] },
   { p: LID_OPEN[1], cam: [0, 1.9, 10.0], look: [0, 1.2, 0] },
   ...BEATS.flatMap((beat, i) => {

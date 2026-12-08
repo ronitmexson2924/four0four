@@ -9,6 +9,9 @@ import { CAMERA_KEYS, SCREENS, POP_CARDS, RISE, LID_OPEN, SCREEN_ON, BEAT_LENGTH
 
 const SCREEN_ASPECT = 1600 / 1000;
 const MAX_LID_ANGLE = Math.PI * 0.57; // ~103 degrees
+// How far below its framed spot the closed laptop waits on the first screen
+// (fraction of the viewport height): low enough that only the lid peeks in
+const PEEK = -0.3;
 
 /**
  * Flat rounded rectangle in the XY plane with 0..1 UVs (ShapeGeometry's own
@@ -27,7 +30,7 @@ function roundedRectGeometry(w, h, r) {
   shape.quadraticCurveTo(x, y + h, x, y + h - r);
   shape.lineTo(x, y + r);
   shape.quadraticCurveTo(x, y, x + r, y);
-  const geo = new THREE.ShapeGeometry(shape, 8);
+  const geo = new THREE.ShapeGeometry(shape, 20);
   const pos = geo.attributes.position;
   const uv = geo.attributes.uv;
   for (let i = 0; i < pos.count; i++) {
@@ -61,8 +64,8 @@ function slabGeometry(w, d, thickness, radius, bevel) {
     bevelEnabled: true,
     bevelThickness: bevel,
     bevelSize: bevel,
-    bevelSegments: 4,
-    curveSegments: 20
+    bevelSegments: 8,
+    curveSegments: 40
   });
   geo.rotateX(-Math.PI / 2);
   geo.translate(0, bevel, 0);
@@ -71,6 +74,9 @@ function slabGeometry(w, d, thickness, radius, bevel) {
 
 /** The two aluminium finishes, keyed by the theme's --laptop-finish. */
 const FINISHES = {
+  // SkillMantle yellow, matte painted aluminium like the citrus laptop in the
+  // reference video; ink keys
+  citrus: { body: 0xf7c22a, hinge: 0xd9a51c, pad: 0xf8cb45, roughness: 0.6, metalness: 0.2, env: 0.45, keys: 0x2b2a33 },
   black: { body: 0x1e1f22, hinge: 0x111113, pad: 0x232427, roughness: 0.46 },
   silver: { body: 0xc8cace, hinge: 0x2a2b2e, pad: 0xd0d2d5, roughness: 0.34 },
   // painted lilac with pastel keys, as in the reference video
@@ -139,10 +145,14 @@ export class Laptop3D {
       color: FINISHES.black.body,
       metalness: 0.86,
       roughness: FINISHES.black.roughness,
-      clearcoat: 0.12,
-      clearcoatRoughness: 0.5,
-      envMapIntensity: 1.0
+      clearcoat: 0,
+      envMapIntensity: 0.8
     });
+    // The lid shell: the same aluminium, but matte and with fewer reflections, so
+    // its rounded edge around the display doesn't catch the studio light as a
+    // bright line along the top
+    this.lidMaterial = this.unibodyMaterial.clone();
+    this.lidMaterial.envMapIntensity = 0.3;
     this.hingeMaterial = new THREE.MeshStandardMaterial({ color: FINISHES.black.hinge, metalness: 0.6, roughness: 0.5 });
     this.keyMaterial = new THREE.MeshStandardMaterial({ color: 0x0a0a0b, metalness: 0.05, roughness: 0.55 });
     this.pastelKeyMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, metalness: 0, roughness: 0.6 });
@@ -153,18 +163,17 @@ export class Laptop3D {
       clearcoat: 0.5,
       clearcoatRoughness: 0.25
     });
+    // Black glass around the display. Kept nearly matte: as a mirror it picked
+    // up the studio's ceiling light as a pale band along the top border.
     this.darkBezelMaterial = new THREE.MeshPhysicalMaterial({
       color: 0x030304,
-      metalness: 0.1,
-      roughness: 0.1,
-      clearcoat: 1,
-      clearcoatRoughness: 0.05
+      metalness: 0,
+      roughness: 0.35,
+      clearcoat: 0.25,
+      clearcoatRoughness: 0.4,
+      envMapIntensity: 0.15
     });
     this.portMaterial = new THREE.MeshStandardMaterial({ color: 0x08080a, metalness: 0.3, roughness: 0.8 });
-    this.notchMaterial = new THREE.MeshBasicMaterial({ color: 0x000000, toneMapped: false });
-    // The macOS menu bar strip above the app, either side of the notch (follows screen power)
-    this.menuBarMaterial = new THREE.MeshBasicMaterial({ color: 0x000000, toneMapped: false });
-    this.menuBarColor = new THREE.Color(0xe7e4dd); // a light menu bar over the app's cream ground
 
     // 4. Screen: unlit so the app screenshots read bright; starts "off" (dark) and powers on
     //    as the lid opens. A drawn placeholder shows until each screenshot has loaded.
@@ -227,11 +236,13 @@ export class Laptop3D {
 
     // Neutral rims grazing the edges from behind: they draw the outline in
     // clean white light, never a colour cast on the aluminium
-    const rimRight = new THREE.DirectionalLight(0xe8ecf2, 2.0);
-    rimRight.position.set(7, 2.2, -4);
+    // kept low and soft so they trace the sides only: higher up they lit the
+    // lid's top edge as a hard white line
+    const rimRight = new THREE.DirectionalLight(0xe8ecf2, 1.1);
+    rimRight.position.set(7, 0.4, -3);
     this.scene.add(rimRight);
-    const rimLeft = new THREE.DirectionalLight(0xe8ecf2, 1.5);
-    rimLeft.position.set(-7, 2.2, -4);
+    const rimLeft = new THREE.DirectionalLight(0xe8ecf2, 0.8);
+    rimLeft.position.set(-7, 0.4, -3);
     this.scene.add(rimLeft);
   }
 
@@ -242,25 +253,33 @@ export class Laptop3D {
     this.unibodyMaterial.color.setHex(f.body);
     this.unibodyMaterial.roughness = f.roughness;
     this.unibodyMaterial.metalness = f.metalness ?? 0.86;
+    // painted finishes take fewer studio reflections, so their colour stays rich
+    this.unibodyMaterial.envMapIntensity = f.env ?? 0.8;
+    this.lidMaterial.envMapIntensity = Math.min(0.3, f.env ?? 0.3);
+    this.lidMaterial.color.setHex(f.body);
+    this.lidMaterial.roughness = Math.min(1, f.roughness + 0.2);
+    this.lidMaterial.metalness = this.unibodyMaterial.metalness;
     if (this.keys) this.keys.material = f.pastelKeys ? this.pastelKeyMaterial : this.keyMaterial;
+    this.keyMaterial.color.setHex(f.keys ?? 0x0a0a0b);
     this.hingeMaterial.color.setHex(f.hinge);
     this.trackpadMaterial.color.setHex(f.pad);
-    this.hemiLight.groundColor.setHex(this.finish === 'black' ? 0x1a1a1e : 0x6a6a70);
+    this.hemiLight.groundColor.setHex(this.finish === 'black' ? 0x1a1a1e : 0x8a8780);
   }
 
   /**
-   * Builds a MacBook Pro: a flat unibody slab with rounded corners, a full Mac
-   * keyboard in black keys, a large glass trackpad, speaker grilles either side,
-   * and a thin lid whose display runs nearly edge to edge with a notch at the top.
+   * Builds the laptop after the one in the reference video: a slim slab with
+   * soft, pillowy edges and generous corners in matte painted aluminium, round
+   * feet, a full Mac keyboard, a large trackpad and speaker grilles, and a thin
+   * lid whose display sits inside an even black border with rounded corners.
    */
   buildStructurallyIntactLaptop() {
     const width = 3.8;
     const depth = 2.55;
     const deckTop = 0.11; // top of the base; the lid closes onto it
-    const corner = 0.16;  // plan-view corner radius, shared by base and lid
+    const corner = 0.2;   // plan-view corner radius, shared by base and lid (soft, like the reference)
 
     // Base: one aluminium slab
-    const baseMesh = new THREE.Mesh(slabGeometry(width, depth, deckTop, corner, 0.016), this.unibodyMaterial);
+    const baseMesh = new THREE.Mesh(slabGeometry(width, depth, deckTop, corner, 0.045), this.unibodyMaterial);
     baseMesh.castShadow = true;
     baseMesh.receiveShadow = true;
     this.laptopGroup.add(baseMesh);
@@ -357,6 +376,15 @@ export class Laptop3D {
     scoop.position.set(0, deckTop - 0.02, depth / 2 + 0.0008);
     this.laptopGroup.add(scoop);
 
+    // Four round feet under the base, the laptop resting on them
+    const footH = 0.018;
+    const footGeo = new THREE.CylinderGeometry(0.15, 0.15, footH, 40);
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([fx, fz]) => {
+      const foot = new THREE.Mesh(footGeo, this.hingeMaterial);
+      foot.position.set(fx * (width / 2 - 0.42), -footH / 2, fz * (depth / 2 - 0.34));
+      this.laptopGroup.add(foot);
+    });
+
     // Hinge spine across the back
     const hingeMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, width - 0.9, 32), this.hingeMaterial);
     hingeMesh.rotation.z = Math.PI / 2;
@@ -371,7 +399,7 @@ export class Laptop3D {
     const lidT = 0.042;
 
     // Outer shell. Closed: the lid lies flat, extending forward (+Z) from the hinge.
-    const lidMesh = new THREE.Mesh(slabGeometry(width, lidH, lidT, corner, 0.012), this.unibodyMaterial);
+    const lidMesh = new THREE.Mesh(slabGeometry(width, lidH, lidT, corner, 0.02), this.lidMaterial);
     lidMesh.position.set(0, 0, lidH / 2);
     lidMesh.castShadow = true;
     this.lidGroup.add(lidMesh);
@@ -392,7 +420,7 @@ export class Laptop3D {
     this.lidGroup.add(mark);
 
     // Black glass across the inside of the lid, inside a hairline aluminium rim
-    const rim = 0.028;
+    const rim = 0.022;
     const glassW = width - rim * 2;
     const glassH = lidH - rim * 2;
     const bezelMesh = new THREE.Mesh(roundedRectGeometry(glassW, glassH, corner - rim), this.darkBezelMaterial);
@@ -400,18 +428,18 @@ export class Laptop3D {
     bezelMesh.position.set(0, -0.0004, lidH / 2);
     this.lidGroup.add(bezelMesh);
 
-    // Display: nearly edge to edge. Thin black borders at the sides and top, a
-    // menu bar strip with the notch above the app, and a slightly deeper chin.
+    // Display: an even black border all round with rounded corners and no
+    // notch, a touch deeper at the chin, like the laptop in the reference video.
     // With only the X rotation, the texture's top edge points at the lid's
     // front lip (+Z), which becomes "up" once the lid swings open.
-    const side = 0.048;
-    const menuBar = 0.07;
-    const screenW = glassW - side * 2;
+    const border = 0.1;
+    const screenW = glassW - border * 2;
     const screenH = screenW / SCREEN_ASPECT;
-    const screenTop = lidH - rim - side - menuBar;
+    const screenTop = lidH - rim - border;
     const screenCenterZ = screenTop - screenH / 2;
     this.screenGeometry = { screenW, screenH, screenCenterZ };
-    const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(screenW, screenH), this.screenMaterial);
+    // rounded corners, concentric with the glass
+    const screenMesh = new THREE.Mesh(roundedRectGeometry(screenW, screenH, 0.06), this.screenMaterial);
     screenMesh.rotation.x = Math.PI / 2;
     screenMesh.position.set(0, -0.0008, screenCenterZ);
     this.lidGroup.add(screenMesh);
@@ -422,21 +450,10 @@ export class Laptop3D {
     fadeMesh.renderOrder = 1;
     this.lidGroup.add(fadeMesh);
 
-    const bar = new THREE.Mesh(new THREE.PlaneGeometry(screenW, menuBar), this.menuBarMaterial);
-    bar.rotation.x = Math.PI / 2;
-    bar.position.set(0, -0.0008, screenTop + menuBar / 2);
-    this.lidGroup.add(bar);
-
-    // The notch, hanging from the top border into the menu bar, with the camera in it
-    const notchW = 0.4;
-    const notchH = side + menuBar - 0.012;
-    const notch = new THREE.Mesh(roundedRectGeometry(notchW, notchH, 0.028), this.notchMaterial);
-    notch.rotation.x = Math.PI / 2;
-    notch.position.set(0, -0.0010, lidH - rim - notchH / 2 + 0.01);
-    this.lidGroup.add(notch);
-    const camDot = new THREE.Mesh(new THREE.CircleGeometry(0.014, 20), new THREE.MeshBasicMaterial({ color: 0x111318, toneMapped: false }));
+    // The camera, a small dot centred in the top border
+    const camDot = new THREE.Mesh(new THREE.CircleGeometry(0.014, 20), new THREE.MeshBasicMaterial({ color: 0x15171c, toneMapped: false }));
     camDot.rotation.x = Math.PI / 2;
-    camDot.position.set(0, -0.0012, lidH - rim - notchH / 2 + 0.012);
+    camDot.position.set(0, -0.0012, lidH - rim - border / 2);
     this.lidGroup.add(camDot);
 
     // A faint diagonal sheen on the glass, so the display reads as glass, not a sticker
@@ -464,13 +481,13 @@ export class Laptop3D {
       new THREE.MeshBasicMaterial({ map: createContactShadowTexture(), transparent: true, depthWrite: false, toneMapped: false })
     );
     contact.rotation.x = -Math.PI / 2;
-    contact.position.y = 0.002;
+    contact.position.y = -0.016;
     this.scene.add(contact);
 
     this.floorShadow = new THREE.ShadowMaterial({ opacity: 0.16 });
     const shadowMesh = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), this.floorShadow);
     shadowMesh.rotation.x = -Math.PI / 2;
-    shadowMesh.position.y = -0.001;
+    shadowMesh.position.y = -0.0185;
     shadowMesh.receiveShadow = true;
     this.scene.add(shadowMesh);
   }
@@ -703,7 +720,6 @@ export class Laptop3D {
     const brightness = THREE.MathUtils.lerp(this.screenMaterial.color.r, 0.008 + on * 0.992, 0.14);
     this.screenMaterial.color.setScalar(brightness);
     this.fadeMaterial.color.setScalar(brightness);
-    this.menuBarMaterial.color.copy(this.menuBarColor).multiplyScalar(brightness);
     this.sheenMaterial.opacity = 0.05 + on * 0.06;
 
     // Screen changes crossfade: the next screen fades in on the top layer, then
@@ -746,9 +762,11 @@ export class Laptop3D {
     const vw = this.container.clientWidth;
     const vh = this.container.clientHeight;
 
-    // Arrival: the laptop starts below the fold and rises into its framed spot
+    // Arrival: on the first screen the closed laptop waits low, its lid peeking
+    // up over the bottom edge and floating gently, then rises into its spot
     const rise = smooth(clamp01((progress - RISE[0]) / (RISE[1] - RISE[0])));
-    this.riseOffset = THREE.MathUtils.lerp(this.riseOffset, (1 - rise) * -0.62 * vh, 0.1);
+    const float = Math.sin(performance.now() / 650) * 0.008 * vh;
+    this.riseOffset = THREE.MathUtils.lerp(this.riseOffset, (1 - rise) * (PEEK * vh + float), 0.1);
     this.camera.setViewOffset(vw, vh, this.viewOffset[0], this.viewOffset[1] + this.riseOffset, vw, vh);
   }
 

@@ -6,14 +6,14 @@
   <title>SkillMantle: Dynamic Roadmaps, Tailored for You</title>
   <meta name="description" content="SkillMantle is an adaptive coding roadmap. Pick Python, Java, C++ or JavaScript, take a short assessment, and follow a week-by-week plan from programming basics to OOP and data structures & algorithms.">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
-  <meta name="theme-color" content="#0B0B0D">
+  <meta name="theme-color" content="#F6F3EC">
   <script>
     // Apply a saved theme before first paint (ids and families match src/theme.js)
     (function () {
       var families = { studio: 'studio', lilac: 'studio', silk: 'drawcord', linen: 'drawcord', indigo: 'drawcord', espresso: 'drawcord' };
-      var t = 'silk';
-      try { t = localStorage.getItem('sm-theme') || t; } catch (e) {}
-      if (!families[t]) t = 'silk';
+      var t = 'studio';
+      try { t = localStorage.getItem('sm-theme-v2') || t; } catch (e) {}
+      if (!families[t]) t = 'studio';
       document.documentElement.dataset.theme = t;
       document.documentElement.dataset.family = families[t];
     })();
@@ -62,10 +62,16 @@
           <div class="scroll-cue" aria-hidden="true"><span class="scroll-cue-cord"></span><span class="cue-label">Scroll to begin</span></div>
         </div>
 
-        <!-- The cord from the navbar's Start toggle down to the scroll cue (path set in main.js) -->
+        <!-- The line from the navbar down past the scroll cue to the laptop below (path set in main.js) -->
         <svg class="hero-cord" id="heroCord" aria-hidden="true">
           <path class="rope-base" d=""></path>
           <path class="rope-twist" d=""></path>
+          <path class="rope-base rope-tail" d=""></path>
+          <path class="rope-twist rope-tail" d=""></path>
+          <path class="road-line" pathLength="1" d=""></path>
+          <path class="road-tail" pathLength="1" d=""></path>
+          <circle class="road-node road-start" r="9"></circle>
+          <circle class="road-node road-mid" r="9"></circle>
         </svg>
 
         <div class="laptop-layer">

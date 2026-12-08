@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AmbientBackground } from './components/AmbientBackground.js';
 import { JourneyOverlay } from './components/JourneyOverlay.js';
-import { BEATS, BEATS_START, screenSrc } from './journey.js';
+import { BEATS, BEATS_START, HERO_FADE, screenSrc } from './journey.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -63,8 +63,16 @@ async function startScrollJourney() {
   placeAnchor();
   window.addEventListener('resize', placeAnchor);
 
-  // Navbar: transparent over the hero, frosted once the page has moved on
-  lenis.on('scroll', ({ scroll }) => navbar.classList.toggle('scrolled', scroll > 40));
+  // Navbar: transparent over the hero, frosted once the page has moved on. On
+  // the first screen it carries only the brand: Log In and the Start button
+  // arrive once the hero has faded and the journey begins.
+  const heroEnd = () => (track.offsetHeight - window.innerHeight) * HERO_FADE[1];
+  const syncNavbar = (scroll) => {
+    navbar.classList.toggle('scrolled', scroll > 40);
+    navbar.classList.toggle('at-hero', scroll < heroEnd());
+  };
+  syncNavbar(window.scrollY);
+  lenis.on('scroll', ({ scroll }) => syncNavbar(scroll));
 
   // In-page links scroll smoothly through Lenis
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
@@ -78,30 +86,48 @@ async function startScrollJourney() {
 
   const stackedLayout = window.matchMedia('(max-width: 768px), (max-aspect-ratio: 1/1)'); // same as style.css
 
-  // The hero cord: hangs from the navbar Start button's toggle and drapes down
-  // to the scroll cue
+  // The hero line: drops from the navbar's right end, sweeps in beneath the
+  // copy to the scroll cue, then carries on off the bottom of the screen into
+  // the laptop waiting below. Drawcord themes draw it as the gold cord; the
+  // SkillMantle themes draw it as an ink roadmap line with its start and
+  // checkpoint nodes, as on skillmantle.com.
   const heroCord = document.getElementById('heroCord');
+  const roadStart = heroCord.querySelector('.road-start');
+  const roadMid = heroCord.querySelector('.road-mid');
   const layoutHeroCord = () => {
     const s = stage.getBoundingClientRect();
-    const knob = navbar.querySelector('.btn-primary .pull').getBoundingClientRect();
+    const actions = navbar.querySelector('.nav-actions').getBoundingClientRect();
     const cue = document.querySelector('.scroll-cue-cord').getBoundingClientRect();
-    const sx = knob.right - s.left;
-    const sy = knob.top + knob.height / 2 - s.top + 6;
+    const label = document.querySelector('.cue-label').getBoundingClientRect();
+    const sx = actions.right - s.left - 24;
+    const sy = navbar.getBoundingClientRect().bottom - s.top;
     const ex = cue.left + cue.width / 2 - s.left;
     const ey = cue.top - s.top;
     const dy = ey - sy;
     let d;
     if (stackedLayout.matches) {
-      // phones and portrait: the headline spans the width, so the cord runs
+      // phones and portrait: the headline spans the width, so the line runs
       // down the right margin and turns in beneath the copy
-      const x = s.width - 7;
-      d = `M${sx} ${sy} C${x} ${sy} ${x} ${sy + 24} ${x} ${sy + 48} L${x} ${ey - 70} C${x} ${ey - 10} ${ex + 70} ${ey} ${ex} ${ey}`;
+      const x = s.width - 16; // clear of the edge, so the nodes show whole
+      d = `M${x} ${sy} L${x} ${ey - 70} C${x} ${ey - 10} ${ex + 70} ${ey} ${ex} ${ey}`;
     } else {
       // drops straight down beside the copy, then sweeps in beneath it to the cue
       d = `M${sx} ${sy} C${sx} ${sy + dy * 0.95} ${ex + (sx - ex) * 0.5} ${ey} ${ex} ${ey}`;
     }
+    // ...and on below the cue, down into the laptop waiting at the foot of the
+    // screen (it ends behind the lid, which sits about this far below the cue)
+    const tailTop = label.bottom - s.top + 16;
+    const tail = `M${ex} ${tailTop} L${ex} ${Math.min(s.height + 4, tailTop + s.height * 0.16)}`;
     heroCord.setAttribute('viewBox', `0 0 ${s.width} ${s.height}`);
-    heroCord.querySelectorAll('.rope-base, .rope-twist').forEach((path) => path.setAttribute('d', d));
+    heroCord.querySelectorAll('.rope-base, .rope-twist, .road-line').forEach((path) => path.setAttribute('d', d));
+    heroCord.querySelectorAll('.rope-tail, .road-tail').forEach((path) => path.setAttribute('d', tail));
+    const line = heroCord.querySelector('.road-line');
+    const mid = line.getPointAtLength(line.getTotalLength() * 0.58);
+    roadStart.setAttribute('cx', sx);
+    roadStart.setAttribute('cy', sy + 14);
+    if (stackedLayout.matches) roadStart.setAttribute('cx', s.width - 16);
+    roadMid.setAttribute('cx', mid.x);
+    roadMid.setAttribute('cy', mid.y);
   };
   layoutHeroCord();
   window.addEventListener('resize', layoutHeroCord);

@@ -6,14 +6,14 @@
   <title>Choose a theme · SkillMantle</title>
   <meta name="description" content="Choose how the SkillMantle landing page looks.">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
-  <meta name="theme-color" content="#0B0B0D">
+  <meta name="theme-color" content="#F6F3EC">
   <script>
     // Apply a saved theme before first paint (ids and families match src/theme.js)
     (function () {
       var families = { studio: 'studio', lilac: 'studio', silk: 'drawcord', linen: 'drawcord', indigo: 'drawcord', espresso: 'drawcord' };
-      var t = 'silk';
-      try { t = localStorage.getItem('sm-theme') || t; } catch (e) {}
-      if (!families[t]) t = 'silk';
+      var t = 'studio';
+      try { t = localStorage.getItem('sm-theme-v2') || t; } catch (e) {}
+      if (!families[t]) t = 'studio';
       document.documentElement.dataset.theme = t;
       document.documentElement.dataset.family = families[t];
     })();
@@ -47,8 +47,8 @@
 
       <form class="theme-form" id="themeForm">
         <fieldset class="theme-group">
-          <legend><span class="theme-group-title">Studio looks</span></legend>
-          <p class="theme-group-note">The way the site looked before the redesign, and the look from the reference video.</p>
+          <legend><span class="theme-group-title">SkillMantle looks</span></legend>
+          <p class="theme-group-note">The look of skillmantle.com, and the lilac look from the first video.</p>
           <div class="theme-grid">
           <label class="theme-card">
             <input type="radio" name="theme" value="studio">
@@ -60,8 +60,8 @@
               <span class="ts-cards"><span></span><span></span><span></span></span>
             </span>
             <span class="theme-card-text">
-              <span class="theme-card-name">Studio</span>
-              <span class="theme-card-note">The previous SkillMantle look: warm grey, ink outlines and purple buttons.</span>
+              <span class="theme-card-name">SkillMantle</span>
+              <span class="theme-card-note">Matches skillmantle.com: cream, ink outlines and bold type, with the yellow laptop from the video. The default.</span>
             </span>
             <span class="theme-card-state" aria-hidden="true">Selected</span>
           </label>
@@ -98,7 +98,7 @@
             </span>
             <span class="theme-card-text">
               <span class="theme-card-name">Black Silk</span>
-              <span class="theme-card-note">Matte black with a gold cord running through the page. The current design.</span>
+              <span class="theme-card-note">Matte black with a gold cord running through the page.</span>
             </span>
             <span class="theme-card-state" aria-hidden="true">Selected</span>
           </label>
@@ -154,7 +154,7 @@
 
     <div class="theme-bar" data-impeccable-ignore="cramped-padding">
       <div class="container theme-bar-inner">
-        <p class="theme-bar-current" aria-live="polite">Current theme: <strong id="themeCurrent">Black Silk</strong></p>
+        <p class="theme-bar-current" aria-live="polite">Current theme: <strong id="themeCurrent">SkillMantle</strong></p>
         <a href="/" class="btn btn-primary">See it on the site<span class="pull" aria-hidden="true"></span></a>
       </div>
     </div>
