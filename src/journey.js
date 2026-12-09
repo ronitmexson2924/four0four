@@ -166,3 +166,19 @@ export const CAMERA_KEYS = [
   { p: 0.975, cam: [0, 2.1, 10.4], look: [0, 1.5, 0] },
   { p: 1.0, cam: [0, 2.1, 10.4], look: [0, 1.5, 0] }
 ];
+
+/**
+ * The fastest the journey may play at progress p, in progress per second.
+ * Every screen gets at least SCREEN_MIN_TIME on screen however short its
+ * stretch of scroll is, so its clicks and pop-up always play; the intro
+ * (hero fading, laptop rising, lid opening) and the closing shot move faster.
+ */
+export const SCREEN_MIN_TIME = 0.9;
+const INTRO_SPEED = 0.1;
+const OUTRO_SPEED = 0.15;
+export function journeySpeedAt(p) {
+  if (p < BEATS_START) return INTRO_SPEED;
+  if (p >= BEATS_END) return OUTRO_SPEED;
+  const sc = SCREENS.find((s) => p >= Math.max(s.from, BEATS_START) && p < s.to) || SCREENS[SCREENS.length - 1];
+  return (sc.to - Math.max(sc.from, BEATS_START)) / SCREEN_MIN_TIME;
+}

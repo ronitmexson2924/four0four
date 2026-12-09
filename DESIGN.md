@@ -30,7 +30,7 @@ colors:
   night-muted: "#A9ADBC"
   logo-yellow: "#FDF403"
   logo-violet: "#8A54FA"
-  laptop-citrus: "#F7C22A"
+  laptop-space-black: "#232428"
   tint-violet: "#E9E6FF"
   tint-peach: "#FFE8D6"
   tint-butter: "#FEFCE8"
@@ -237,7 +237,7 @@ The page offers alternate themes on its theme page; this document describes the 
 - Bold, tightly tracked Inter; violet for the one emphasised phrase.
 - One ink roadmap line threaded with four tinted code-file tags, leading the eye down to the laptop.
 - One action, one name, one colour: every "Start Learning Free" is the red button, and the page leads to it rather than opening with it.
-- A matte citrus-yellow laptop with soft, pillowy edges and an even black screen border.
+- A space black MacBook Pro: crisp slab, black keyboard well, thin even bezel and the notch.
 - Brand colours with fixed jobs: purple to act, red to start learning free, yellow for Pro, green for checks.
 
 ## Colors
@@ -255,8 +255,8 @@ A warm paper palette inked in near-black, with the brand's violet, red and yello
 
 ### Tertiary
 - **Pro Cream** (`pro-cream`): the Pro plan card, warmer than paper so the recommended plan reads first.
-- **Logo Yellow** and **Logo Violet** (`logo-yellow`, `logo-violet`): the "S." mark and its dot, in the logo file only.
-- **Citrus** (`laptop-citrus`): the laptop's painted aluminium, lit in 3D (its value lives in the laptop scene, not CSS).
+- **Logo Yellow** and **Logo Violet** (`logo-yellow`, `logo-violet`): the "S." mark and its dot, in the logo file and on the laptop's SkillMantle keys only.
+- **Space Black** (`laptop-space-black`): the laptop's satin anodised aluminium, lit in 3D (its value lives in the laptop scene, not CSS; the theme picks the finish through `--laptop-finish`, and a citrus-yellow finish remains available).
 - **Section tints** (`tint-violet`, `tint-peach`, `tint-butter`, `tint-mint`, `tint-lilac`, `tint-green`, `tint-orange`, `tint-yellow`): the pastel fills of the How it adapts tiles, the audience cards and the founder cards, taken from skillmantle.com. Copy on a tinted tile is set in Ink, never grey.
 - **Icon colours** (`brand-red`, `violet`, `icon-green`, `icon-amber`, `icon-orange`, `icon-teal`): line icons on the adapt tiles, solid icon tiles on the How it works steps, and the three stat figures (violet, green, orange).
 
@@ -327,7 +327,7 @@ Depth comes from ink, not blur. Inked objects (cards, tiles, buttons, pills, fil
 
 Inked, rounded rectangles. Outlines are 2px Ink. Corners step up with size: 12px on buttons, icon tiles and founder photos, 16px on cards and plans, full pills on small buttons, links and badges. Lines are 2px Ink rules between bands and a 3px Ink roadmap line with round caps; the circles are the closing roadmap's 36px numbered nodes and the "Next" arrows. The hero's file tags use 8px corners, like editor tabs.
 
-The laptop follows the reference recording: a slim slab with soft, pillowy edges (a generous bevel) and 0.2-unit plan corners, a thin lid, round feet, and a display set in an even black border on all four sides with rounded corners concentric with the glass, and a MacBook notch at the top centre (rounded lower corners, small concave fillets into the bezel, the camera inside it).
+The laptop follows the MacBook Pro: a flat slab with flat sides and crisp, lightly eased edges, 0.15-unit plan corners, MacBook Pro proportions (a base about twice the lid's thickness), black keys in a recessed black keyboard well (except the home row's eleven keys, which spell SKILLMANTLE as little logo tiles: Logo Yellow caps with an ink border and a bold ink letter, the S with the violet dot, printed in the logo's exact colours), a large trackpad close to the deck's tone, speaker grilles beside the keys, small round feet, and a display set in an even black border on all four sides with rounded corners concentric with the glass, and a MacBook notch at the top centre (rounded lower corners, small concave fillets into the bezel, the camera inside it).
 
 ## Components
 
@@ -372,7 +372,7 @@ On the first screen a 3px Ink line draws itself in over 1.8s, down the right mar
 Below the last stop the line turns in beneath the description and drops vertically into the top of the scroll cue's mouse, a 26 x 40px Paper pill with an Ink outline and small offset whose wheel dot rolls down on a loop. Below the cue it continues as a dashed line whose dashes keep travelling downward, ending behind the peeking laptop. The whole group fades with the hero copy. Under reduced motion it appears fully drawn and still.
 
 ### The Laptop
-The closed laptop waits low on the first screen with its lid and logo facing the visitor, cut by the bottom edge and floating gently; it rises and opens as the journey begins. Its body is matte Citrus with Ink keys and the SkillMantle mark (border, S and dot) printed matte black on the lid; screens play inside the even black border in the order a new learner meets them (sign-up, setup, assessment, the roadmap being synthesized, dashboard, roadmap, lesson, editor, AI tutor, adapted roadmap). A white Mac pointer walks to the option or button on each page and clicks it, a violet ring spreading from the tip, before the next page fades in. Cut-out cards (the synthesizing panel, the dashboard goal, the roadmap header, the passed tests, the tutor's answer, the added practice) lift off the display and settle back into their exact place before their page changes; a page never changes under a lifted card. While a page shows on wide screens the camera frames the display itself, so the screens read large.
+The closed laptop waits low on the first screen with its lid and logo facing the visitor, cut by the bottom edge and floating gently; it rises and opens as the journey begins. Its body is satin Space Black aluminium with black keys, and the SkillMantle mark (border, S and dot) sits on the lid in polished black, catching the light the way the Apple logo does on a MacBook; screens play inside the even black border in the order a new learner meets them (sign-up, setup, assessment, the roadmap being synthesized, dashboard, roadmap, lesson, editor, AI tutor, adapted roadmap). A white Mac pointer walks to the option or button on each page and clicks it, a violet ring spreading from the tip, before the next page fades in. Cut-out cards (the synthesizing panel, the dashboard goal, the roadmap header, the passed tests, the tutor's answer, the added practice) lift off the display and settle back into their exact place before their page changes; a page never changes under a lifted card. While a page shows on wide screens the camera frames the display itself, so the screens read large. Scrolling is smoothed by Lenis (a damped follow, the same for wheel, trackpad and touch) and everything moves in one frame loop with frame-rate independent easing. Inside the journey a gesture can only carry the page as fast as the journey can play: every page gets at least 0.9s, so even a hard flick shows each page's clicks and pop-up, and pages always change one after another (journeySpeedAt in src/journey.js). Links and the scrollbar are not held back; the journey catches up quickly instead.
 
 ## Do's and Don'ts
 
@@ -390,6 +390,6 @@ The closed laptop waits low on the first screen with its lid and logo facing the
 - **Don't** use soft, blurred or coloured shadows on inked objects, or put the offset on something without an outline.
 - **Don't** set headings in uppercase or light weights; uppercase is for tiny labels only.
 - **Don't** fill panels or text with violet, or use red, yellow or green without their job.
-- **Don't** give the laptop glossy reflections, bright edge highlights or an uneven bezel; it stays matte, soft-edged and evenly framed.
+- **Don't** give the laptop glossy body reflections, bright edge highlights or an uneven bezel; it stays satin, crisp-edged and evenly framed, like a MacBook Pro.
 - **Don't** add a progress bar, step counter or scrubber to the journey; it should read as a website, not a video.
 - **Don't** bounce, overshoot or spring any motion.

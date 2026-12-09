@@ -404,19 +404,19 @@
           "#EBE2FD"
         ]
       },
-      "laptop-citrus": {
+      "laptop-space-black": {
         "role": "tertiary",
-        "displayName": "Citrus",
-        "canonical": "#F7C22A",
+        "displayName": "Space Black",
+        "canonical": "#232428",
         "tonalRamp": [
-          "#271D02",
-          "#614905",
-          "#9B7508",
-          "#D5A10B",
-          "#F4C02A",
-          "#F7D164",
-          "#FAE29E",
-          "#FDF6E2"
+          "#0B0B0D",
+          "#151619",
+          "#1E1F22",
+          "#232428",
+          "#3A3B40",
+          "#5C5D63",
+          "#8E8F95",
+          "#E4E4E7"
         ]
       },
       "tint-violet": {
@@ -876,7 +876,7 @@
       "Bold, tightly tracked Inter; violet for the one emphasised phrase.",
       "One ink roadmap line threaded with four tinted code-file tags, leading the eye down to the laptop.",
       "One action, one name, one colour: every \"Start Learning Free\" is the red button, and the page leads to it rather than opening with it.",
-      "A matte citrus-yellow laptop with soft, pillowy edges and an even black screen border.",
+      "A space black MacBook Pro: crisp slab, black keyboard well, thin even bezel and the notch.",
       "Brand colours with fixed jobs: purple to act, red to start learning free, yellow for Pro, green for checks."
     ],
     "rules": [
@@ -915,7 +915,7 @@
       "**Don't** use soft, blurred or coloured shadows on inked objects, or put the offset on something without an outline.",
       "**Don't** set headings in uppercase or light weights; uppercase is for tiny labels only.",
       "**Don't** fill panels or text with violet, or use red, yellow or green without their job.",
-      "**Don't** give the laptop glossy reflections, bright edge highlights or an uneven bezel; it stays matte, soft-edged and evenly framed.",
+      "**Don't** give the laptop glossy body reflections, bright edge highlights or an uneven bezel; it stays satin, crisp-edged and evenly framed, like a MacBook Pro.",
       "**Don't** add a progress bar, step counter or scrubber to the journey; it should read as a website, not a video.",
       "**Don't** bounce, overshoot or spring any motion."
     ]

@@ -127,3 +127,39 @@ export function createClickRingTexture() {
     ctx.stroke();
   });
 }
+
+/**
+ * The top of one SkillMantle keycap, drawn like the logo tile: Logo Yellow
+ * with an ink border and a bold ink letter; the S also carries the logo's
+ * violet dot. Proportioned to the keycap (a touch wider than deep).
+ */
+const legendCache = new Map();
+export function createKeyLegendTexture(letter, { dot = false } = {}) {
+  const key = `${letter}${dot ? '.' : ''}`;
+  if (legendCache.has(key)) return legendCache.get(key);
+  const tex = canvasTexture(176, 160, (ctx, w, h) => {
+    ctx.clearRect(0, 0, w, h);
+    const line = w * 0.05;
+    ctx.fillStyle = '#FDF403';
+    ctx.strokeStyle = '#000000';
+    ctx.lineWidth = line;
+    ctx.beginPath();
+    ctx.roundRect(line / 2, line / 2, w - line, h - line, w * 0.12);
+    ctx.fill();
+    ctx.stroke();
+    ctx.fillStyle = '#000000';
+    ctx.font = `800 ${h * 0.56}px Inter, ui-sans-serif, system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(letter, w * (dot ? 0.42 : 0.5), h * 0.54);
+    if (dot) {
+      ctx.fillStyle = '#8A54FA';
+      ctx.beginPath();
+      ctx.arc(w * 0.77, h * 0.72, h * 0.075, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  });
+  tex.anisotropy = 8;
+  legendCache.set(key, tex);
+  return tex;
+}

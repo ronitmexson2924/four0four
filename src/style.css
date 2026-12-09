@@ -260,7 +260,7 @@
   --shade: 7, 8, 11;
   --backdrop: rgba(43, 42, 51, 0.4);
   --scheme: light;
-  --laptop-finish: citrus;
+  --laptop-finish: black; /* MacBook Pro space black */
   --action: #6E5BF0;
   --action-hover: #5E4AE6;
   --action-pressed: #4B35C4;

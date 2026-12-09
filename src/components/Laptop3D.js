@@ -3,7 +3,7 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { createDashboardTexture } from './DashboardTexture.js';
-import { createLidMarkTexture, createSheenTexture, createContactShadowTexture, createCardShadowTexture, createCursorTexture, createClickRingTexture } from './StudioTextures.js';
+import { createLidMarkTexture, createSheenTexture, createContactShadowTexture, createCardShadowTexture, createCursorTexture, createClickRingTexture, createKeyLegendTexture } from './StudioTextures.js';
 
 import { CAMERA_KEYS, SCREENS, POP_CARDS, POP_UP, POP_DOWN, CLICK_END, RISE, LID_OPEN, SCREEN_ON } from '../journey.js';
 
@@ -99,8 +99,10 @@ const FINISHES = {
   // SkillMantle yellow, matte painted aluminium like the citrus laptop in the
   // reference video; ink keys
   citrus: { body: 0xf7c22a, hinge: 0xd9a51c, pad: 0xf8cb45, roughness: 0.6, metalness: 0.2, env: 0.45, keys: 0x2b2a33 },
-  black: { body: 0x1e1f22, hinge: 0x111113, pad: 0x232427, roughness: 0.46 },
-  silver: { body: 0xc8cace, hinge: 0x2a2b2e, pad: 0xd0d2d5, roughness: 0.34 },
+  // MacBook Pro space black: dark anodised aluminium with a soft satin sheen,
+  // black keys in a black keyboard well
+  black: { body: 0x232428, hinge: 0x121215, pad: 0x131417, padRoughness: 0.55, roughness: 0.44, metalness: 0.55, env: 0.4, keys: 0x050506, keyRoughness: 0.72, polishedMark: true },
+  silver: { body: 0xc8cace, hinge: 0x2a2b2e, pad: 0xd0d2d5, roughness: 0.34, polishedMark: true },
   // painted lilac with pastel keys, as in the reference video
   lilac: { body: 0xb9a8e8, hinge: 0x8e7fc4, pad: 0xc4b6ee, roughness: 0.5, metalness: 0.35, pastelKeys: true }
 };
@@ -109,6 +111,8 @@ const FINISHES = {
 const PASTEL_KEYS = [0xe8822f, 0xeec13a, 0x4fb56c, 0xef9a5c, 0x6cc289, 0xe9a93a];
 
 const smooth = (t) => t * t * (3 - 2 * t);
+// A per-frame easing factor tuned at 60fps, made frame-rate independent
+const ease = (f, dt) => 1 - Math.pow(1 - f, dt * 60);
 const clamp01 = (t) => Math.min(1, Math.max(0, t));
 
 export class Laptop3D {
@@ -126,6 +130,7 @@ export class Laptop3D {
     );
     this.camera.position.set(...CAMERA_KEYS[0].cam);
     this.currentLook = new THREE.Vector3(...CAMERA_KEYS[0].look);
+    this.lookTarget = new THREE.Vector3();
     this.camera.lookAt(this.currentLook);
 
     // Framing helpers: a scratch camera to measure the laptop's on-screen size,
@@ -285,8 +290,21 @@ export class Laptop3D {
     this.lidMaterial.metalness = this.unibodyMaterial.metalness;
     if (this.keys) this.keys.material = f.pastelKeys ? this.pastelKeyMaterial : this.keyMaterial;
     this.keyMaterial.color.setHex(f.keys ?? 0x0a0a0b);
+    this.keyMaterial.roughness = f.keyRoughness ?? 0.55;
+    this.trackpadMaterial.roughness = f.padRoughness ?? 0.22;
+    this.trackpadMaterial.clearcoat = f.padRoughness ? 0.05 : 0.5;
+    this.trackpadMaterial.metalness = f.padRoughness ? 0.45 : 0.7;
     this.hingeMaterial.color.setHex(f.hinge);
     this.trackpadMaterial.color.setHex(f.pad);
+    // On aluminium the mark is polished, like the Apple logo on a MacBook (it
+    // catches the light differently from the satin lid); on painted finishes
+    // it is printed matte
+    if (this.markMaterial) {
+      // (a black dielectric: glossy reflections over black, not a metal tint)
+      this.markMaterial.metalness = 0;
+      this.markMaterial.roughness = f.polishedMark ? 0.12 : 0.7;
+      this.markMaterial.envMapIntensity = f.polishedMark ? 1.4 : 0.15;
+    }
     this.hemiLight.groundColor.setHex(this.finish === 'black' ? 0x1a1a1e : 0x8a8780);
   }
 
@@ -299,11 +317,11 @@ export class Laptop3D {
   buildStructurallyIntactLaptop() {
     const width = 3.8;
     const depth = 2.55;
-    const deckTop = 0.11; // top of the base; the lid closes onto it
-    const corner = 0.2;   // plan-view corner radius, shared by base and lid (soft, like the reference)
+    const deckTop = 0.118; // top of the base; the lid closes onto it (MacBook Pro proportions)
+    const corner = 0.15;   // plan-view corner radius, shared by base and lid
 
-    // Base: one aluminium slab
-    const baseMesh = new THREE.Mesh(slabGeometry(width, depth, deckTop, corner, 0.045), this.unibodyMaterial);
+    // Base: one aluminium slab with flat sides and crisp, lightly eased edges
+    const baseMesh = new THREE.Mesh(slabGeometry(width, depth, deckTop, corner, 0.014), this.unibodyMaterial);
     baseMesh.castShadow = true;
     baseMesh.receiveShadow = true;
     this.laptopGroup.add(baseMesh);
@@ -325,8 +343,16 @@ export class Laptop3D {
     const kbRear = -depth / 2 + 0.17;
     const keyH = 0.018;
     const keyGeos = [];
+    // The middle letter row's eleven keys spell the brand, in the logo's colours
+    const BRAND = 'SKILLMANTLE';
+    const brandRow = 3;
+    const brandKeys = [];
     const keyColor = new THREE.Color();
-    const addKey = (x, z, w, d) => {
+    const addKey = (x, z, w, d, brandIndex = -1) => {
+      if (brandIndex >= 0) {
+        brandKeys.push({ x, z, w, d, letter: BRAND[brandIndex], dot: brandIndex === 0 });
+        return;
+      }
       const g = new RoundedBoxGeometry(w, keyH, d, 2, Math.min(0.012, w / 3, d / 3));
       g.translate(x, deckTop + keyH / 2 - 0.004, z);
       // each key carries a pastel colour, used only by the lilac finish
@@ -338,11 +364,12 @@ export class Laptop3D {
       keyGeos.push(g);
     };
     let z = kbRear;
-    rows.forEach((row) => {
+    rows.forEach((row, r) => {
       const zc = z + row.pitch / 2;
       let x = -keyboardW / 2;
-      row.keys.forEach((k) => {
-        addKey(x + (k * u) / 2, zc, k * u - gap, row.pitch - gap);
+      row.keys.forEach((k, i) => {
+        const brandIndex = r === brandRow && i >= 1 && i <= BRAND.length ? i - 1 : -1;
+        addKey(x + (k * u) / 2, zc, k * u - gap, row.pitch - gap, brandIndex);
         x += k * u;
       });
       if (row.arrows) {
@@ -358,6 +385,45 @@ export class Laptop3D {
     this.keys = new THREE.Mesh(mergeGeometries(keyGeos), this.keyMaterial);
     keyGeos.forEach((g) => g.dispose());
     this.laptopGroup.add(this.keys);
+
+    // SkillMantle across the home row: Logo Yellow caps, each topped like the
+    // logo tile (ink border, bold ink letter; the S with the violet dot)
+    const brandCapMaterial = new THREE.MeshStandardMaterial({
+      color: 0xfdf403,
+      emissive: 0xfdf403,
+      emissiveIntensity: 0.35,
+      metalness: 0,
+      roughness: 0.55
+    });
+    const capGeos = brandKeys.map(({ x, z: kz, w, d }) => {
+      const g = new RoundedBoxGeometry(w, keyH, d, 2, Math.min(0.012, w / 3, d / 3));
+      g.translate(x, deckTop + keyH / 2 - 0.004, kz);
+      return g;
+    });
+    this.laptopGroup.add(new THREE.Mesh(mergeGeometries(capGeos), brandCapMaterial));
+    capGeos.forEach((g) => g.dispose());
+    const capTop = deckTop + keyH - 0.004 + 0.0006;
+    brandKeys.forEach(({ x, z: kz, w, d, letter, dot }) => {
+      const legend = new THREE.Mesh(
+        new THREE.PlaneGeometry(w - 0.006, d - 0.006),
+        // printed in the logo's exact colours, untouched by the studio light
+        new THREE.MeshBasicMaterial({ map: createKeyLegendTexture(letter, { dot }), transparent: true, toneMapped: false })
+      );
+      legend.rotation.x = -Math.PI / 2;
+      legend.position.set(x, capTop, kz);
+      this.laptopGroup.add(legend);
+    });
+
+    // The black keyboard well the keys sit in, as on every current MacBook Pro
+    const kbDepth = z - kbRear;
+    const well = new THREE.Mesh(
+      roundedRectGeometry(keyboardW + 0.07, kbDepth + 0.06, 0.045),
+      new THREE.MeshStandardMaterial({ color: 0x08080a, metalness: 0.1, roughness: 0.75 })
+    );
+    well.rotation.x = -Math.PI / 2;
+    well.position.set(0, deckTop + 0.0004, kbRear + kbDepth / 2);
+    well.receiveShadow = true;
+    this.laptopGroup.add(well);
 
     // Glass trackpad, flush with the deck
     const pad = new THREE.Mesh(new RoundedBoxGeometry(1.63, 0.004, 0.92, 2, 0.002), this.trackpadMaterial);
@@ -402,10 +468,10 @@ export class Laptop3D {
 
     // Four round feet under the base, the laptop resting on them
     const footH = 0.018;
-    const footGeo = new THREE.CylinderGeometry(0.15, 0.15, footH, 40);
+    const footGeo = new THREE.CylinderGeometry(0.075, 0.075, footH, 40);
     [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([fx, fz]) => {
       const foot = new THREE.Mesh(footGeo, this.hingeMaterial);
-      foot.position.set(fx * (width / 2 - 0.42), -footH / 2, fz * (depth / 2 - 0.34));
+      foot.position.set(fx * (width / 2 - 0.3), -footH / 2, fz * (depth / 2 - 0.26));
       this.laptopGroup.add(foot);
     });
 
@@ -420,26 +486,24 @@ export class Laptop3D {
     this.laptopGroup.add(this.lidGroup);
 
     const lidH = depth;
-    const lidT = 0.042;
+    const lidT = 0.058;
 
     // Outer shell. Closed: the lid lies flat, extending forward (+Z) from the hinge.
-    const lidMesh = new THREE.Mesh(slabGeometry(width, lidH, lidT, corner, 0.02), this.lidMaterial);
+    const lidMesh = new THREE.Mesh(slabGeometry(width, lidH, lidT, corner, 0.01), this.lidMaterial);
     lidMesh.position.set(0, 0, lidH / 2);
     lidMesh.castShadow = true;
     this.lidGroup.add(lidMesh);
 
     // The SkillMantle mark printed in black ink on the back of the lid (visible
     // as the closed laptop rises); matte, so it stays black under the lights
-    const mark = new THREE.Mesh(
-      new THREE.PlaneGeometry(0.5, 0.5),
-      new THREE.MeshStandardMaterial({
-        map: createLidMarkTexture(),
-        transparent: true,
-        metalness: 0,
-        roughness: 0.7,
-        envMapIntensity: 0.15
-      })
-    );
+    this.markMaterial = new THREE.MeshStandardMaterial({
+      map: createLidMarkTexture(),
+      transparent: true,
+      metalness: 0,
+      roughness: 0.7,
+      envMapIntensity: 0.15
+    });
+    const mark = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.5), this.markMaterial);
     mark.rotation.x = -Math.PI / 2;
     mark.position.set(0, lidT + 0.0015, lidH / 2);
     this.lidGroup.add(mark);
@@ -459,7 +523,7 @@ export class Laptop3D {
     // edge to edge with a sliver trimmed from each side (see prepareScreenTexture).
     // With only the X rotation, the texture's top edge points at the lid's
     // front lip (+Z), which becomes "up" once the lid swings open.
-    const border = 0.075;
+    const border = 0.055;
     const screenW = glassW - border * 2;
     const screenH = glassH - border * 2;
     const screenTop = lidH - rim - border;
@@ -640,14 +704,14 @@ export class Laptop3D {
   }
 
   /** Places the pointer for the screen on display and plays any click due. */
-  stepCursor(progress, brightness) {
+  stepCursor(progress, brightness, dt = 1 / 60) {
     if (!this.cursor) return;
     const i = this.shownScreen;
     const sc = SCREENS[i];
     const t = this.localT(i, progress);
     const times = this.clickTimes[i];
     const on = sc.clicks.length > 0 && brightness > 0.6 && this.fadingTo === -1 && !this.cardsLifted() && t > -0.05 && t < 1.05;
-    this.cursorShown = THREE.MathUtils.lerp(this.cursorShown, on ? 1 : 0, 0.2);
+    this.cursorShown = THREE.MathUtils.lerp(this.cursorShown, on ? 1 : 0, ease(0.2, dt));
 
     // walk from point to point, arriving just before each click
     let from = this.cursorStart[i];
@@ -694,7 +758,7 @@ export class Laptop3D {
    * scroll, so it is always home before the page changes, and only while
    * its screen is the one showing.
    */
-  stepPopCards(progress, brightness) {
+  stepPopCards(progress, brightness, dt = 1 / 60) {
     if (!this.popCards) return;
     this.lidGroup.updateMatrixWorld();
     this.screenClipLocal.forEach((p, i) => this.screenClip[i].copy(p).applyMatrix4(this.lidGroup.matrixWorld));
@@ -713,7 +777,7 @@ export class Laptop3D {
       const frameShown = this.shownScreen === card.screenIndex && this.fadingTo === -1;
       const target = card.textured && frameShown ? up * (1 - down) : 0;
       // eased a little for smoothness, but quick, so a fast scroll never leaves a card out
-      card.lift = THREE.MathUtils.lerp(card.lift, target, 0.22);
+      card.lift = THREE.MathUtils.lerp(card.lift, target, ease(0.22, dt));
       if (Math.abs(card.lift - target) < 0.002) card.lift = target;
 
       const e = smooth(card.lift);
@@ -749,6 +813,17 @@ export class Laptop3D {
     tex.magFilter = THREE.LinearFilter;
     tex.generateMipmaps = true;
     tex.needsUpdate = true;
+  }
+
+  /**
+   * Starts the journey at a progress without playing what lies before it (a
+   * page opened, or restored, partway down). The screen shows once loaded.
+   */
+  jumpTo(progress) {
+    this.scrollProgress = progress;
+    this.shownScreen = this.screenIndexFor(progress);
+    this.fadingTo = -1;
+    this.screenMaterial.map = this.screenTextures[this.shownScreen] || this.placeholderTexture;
   }
 
   /**
@@ -867,21 +942,26 @@ export class Laptop3D {
    * Scroll-driven animation, one easing step per frame: lid hinge, screen
    * power-on and camera path.
    */
-  stepTowardScrollTarget(progress) {
+  stepTowardScrollTarget(progress, dt = 1 / 60) {
     // Lid swings open backwards around the rear hinge
     const lidT = smooth(clamp01((progress - LID_OPEN[0]) / (LID_OPEN[1] - LID_OPEN[0])));
-    this.lidGroup.rotation.x = THREE.MathUtils.lerp(this.lidGroup.rotation.x, -lidT * MAX_LID_ANGLE, 0.12);
+    this.lidGroup.rotation.x = THREE.MathUtils.lerp(this.lidGroup.rotation.x, -lidT * MAX_LID_ANGLE, ease(0.12, dt));
 
     // Screen powers on once the lid is open
     const on = smooth(clamp01((progress - SCREEN_ON[0]) / (SCREEN_ON[1] - SCREEN_ON[0])));
-    const brightness = THREE.MathUtils.lerp(this.screenMaterial.color.r, 0.008 + on * 0.992, 0.14);
+    const brightness = THREE.MathUtils.lerp(this.screenMaterial.color.r, 0.008 + on * 0.992, ease(0.14, dt));
     this.screenMaterial.color.setScalar(brightness);
     this.fadeMaterial.color.setScalar(brightness);
     this.sheenMaterial.opacity = 0.02 + on * 0.025;
 
     // Screen changes crossfade: the next screen fades in on the top layer, then
-    // becomes the base. A screen that hasn't loaded yet is waited for.
-    const wanted = this.screenIndexFor(progress);
+    // becomes the base. Pages change one after another, never skipping one
+    // (faster when the playhead is far ahead), and a screen that hasn't loaded
+    // yet is waited for.
+    const target = this.screenIndexFor(progress);
+    const behind = Math.abs(target - this.shownScreen);
+    const wanted = behind ? this.shownScreen + Math.sign(target - this.shownScreen) : target;
+    const fadeStep = (dt / 0.32) * Math.max(1, behind);
     // a page never changes under a lifted card: the card settles home first
     if (wanted !== this.shownScreen && this.screenTextures[wanted] && (this.fadingTo === wanted || !this.cardsLifted())) {
       if (this.fadingTo !== wanted) {
@@ -889,7 +969,7 @@ export class Laptop3D {
         this.fadeMaterial.map = this.screenTextures[wanted];
         this.fadeMaterial.opacity = 0;
       }
-      this.fadeMaterial.opacity = Math.min(1, this.fadeMaterial.opacity + 0.06);
+      this.fadeMaterial.opacity = Math.min(1, this.fadeMaterial.opacity + fadeStep);
       if (this.fadeMaterial.opacity >= 1) {
         this.shownScreen = wanted;
         this.screenMaterial.map = this.screenTextures[wanted];
@@ -897,12 +977,12 @@ export class Laptop3D {
         this.fadingTo = -1;
       }
     } else if (wanted === this.shownScreen && this.fadingTo !== -1) {
-      this.fadeMaterial.opacity = Math.max(0, this.fadeMaterial.opacity - 0.06);
+      this.fadeMaterial.opacity = Math.max(0, this.fadeMaterial.opacity - fadeStep);
       if (this.fadeMaterial.opacity === 0) this.fadingTo = -1;
     }
 
-    this.stepPopCards(progress, brightness);
-    this.stepCursor(progress, brightness);
+    this.stepPopCards(progress, brightness, dt);
+    this.stepCursor(progress, brightness, dt);
 
     // Camera follows the keyframed path. The lifted cards are left out of the
     // laptop's bounds so a card popping out doesn't make the camera pull back.
@@ -919,14 +999,15 @@ export class Laptop3D {
     this.lidGroup.add(this.cursor);
     this.lidGroup.add(this.ring);
     const { camPos, look, offset } = this.frameIntoSafeArea(shot);
-    this.camera.position.x = THREE.MathUtils.lerp(this.camera.position.x, camPos[0], 0.08);
-    this.camera.position.y = THREE.MathUtils.lerp(this.camera.position.y, camPos[1], 0.08);
-    this.camera.position.z = THREE.MathUtils.lerp(this.camera.position.z, camPos[2], 0.08);
-    this.currentLook.lerp(new THREE.Vector3(...look), 0.08);
+    const follow = ease(0.08, dt);
+    this.camera.position.x = THREE.MathUtils.lerp(this.camera.position.x, camPos[0], follow);
+    this.camera.position.y = THREE.MathUtils.lerp(this.camera.position.y, camPos[1], follow);
+    this.camera.position.z = THREE.MathUtils.lerp(this.camera.position.z, camPos[2], follow);
+    this.currentLook.lerp(this.lookTarget.set(...look), follow);
     this.camera.lookAt(this.currentLook);
 
-    this.viewOffset[0] = THREE.MathUtils.lerp(this.viewOffset[0], offset[0], 0.08);
-    this.viewOffset[1] = THREE.MathUtils.lerp(this.viewOffset[1], offset[1], 0.08);
+    this.viewOffset[0] = THREE.MathUtils.lerp(this.viewOffset[0], offset[0], follow);
+    this.viewOffset[1] = THREE.MathUtils.lerp(this.viewOffset[1], offset[1], follow);
     const vw = this.container.clientWidth;
     const vh = this.container.clientHeight;
 
@@ -934,12 +1015,12 @@ export class Laptop3D {
     // up over the bottom edge and floating gently, then rises into its spot
     const rise = smooth(clamp01((progress - RISE[0]) / (RISE[1] - RISE[0])));
     const float = Math.sin(performance.now() / 650) * 0.008 * vh;
-    this.riseOffset = THREE.MathUtils.lerp(this.riseOffset, (1 - rise) * (PEEK * vh + float), 0.1);
+    this.riseOffset = THREE.MathUtils.lerp(this.riseOffset, (1 - rise) * (PEEK * vh + float), ease(0.1, dt));
     this.camera.setViewOffset(vw, vh, this.viewOffset[0], this.viewOffset[1] + this.riseOffset, vw, vh);
   }
 
-  render() {
-    this.stepTowardScrollTarget(this.scrollProgress);
+  render(dt = 1 / 60) {
+    this.stepTowardScrollTarget(this.scrollProgress, dt);
     this.renderer.render(this.scene, this.camera);
   }
 

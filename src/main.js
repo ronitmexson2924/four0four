@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AmbientBackground } from './components/AmbientBackground.js';
 import { JourneyOverlay } from './components/JourneyOverlay.js';
-import { BEATS, BEATS_START, HERO_FADE, screenSrc } from './journey.js';
+import { BEATS, BEATS_START, HERO_FADE, screenSrc, journeySpeedAt } from './journey.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,6 +12,10 @@ const stage = document.getElementById('journeyStage');
 const navbar = document.getElementById('navbar');
 const captionList = document.getElementById('journeyCaptions');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// The playhead may run a little faster than gestures are allowed to, so it
+// always keeps up with a capped scroll (see journeySpeedAt in journey.js)
+const PLAYHEAD_HEADROOM = 1.3;
 
 // Founder cards turn over to show the founder's role, words and links; the
 // hidden face is inert so keyboard and screen readers only meet the visible one
@@ -62,15 +66,45 @@ function startStaticJourney() {
 }
 
 async function startScrollJourney() {
+  // Smooth scroll: a damped follow (frame-rate independent), the same feel
+  // for wheel, trackpad and touch
   const lenis = new Lenis({
-    duration: 1.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    lerp: 0.085,
     smoothWheel: true,
-    touchMultiplier: 2
+    syncTouch: true,
+    syncTouchLerp: 0.07,
+    touchInertiaMultiplier: 28,
+    wheelMultiplier: 0.9,
+    touchMultiplier: 1.3
   });
   lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
+
+  // Inside the laptop journey the page may only scroll as fast as the journey
+  // can play, so a fast flick still shows every page's clicks and pop-ups.
+  // Gestures reach Lenis as scrollTo(..., { programmatic: false }); links and
+  // code call it normally and are not held back.
+  const journeySpan = () => {
+    const start = track.offsetTop;
+    return [start, start + track.offsetHeight - window.innerHeight];
+  };
+  const gestureScrollTo = lenis.scrollTo.bind(lenis);
+  lenis.scrollTo = (target, options = {}) => {
+    if (options.programmatic === false && typeof target === 'number') {
+      const [a, b] = journeySpan();
+      const from = lenis.animatedScroll;
+      const lo = Math.min(from, target);
+      const hi = Math.max(from, target);
+      if (hi > a && lo < b) {
+        // Lenis moves toward its target at about 60 * lerp per second of the
+        // gap, so capping the gap caps the speed (set by what is on screen)
+        const p = Math.min(1, Math.max(0, (from - a) / (b - a)));
+        const lead = (journeySpeedAt(p) * (b - a)) / (60 * 0.085);
+        target = Math.min(from + lead, Math.max(from - lead, target));
+      }
+    }
+    return gestureScrollTo(target, options);
+  };
 
   const ambientBg = new AmbientBackground(document.getElementById('bgGlowCanvas'));
   const overlay = new JourneyOverlay();
@@ -212,28 +246,41 @@ async function startScrollJourney() {
   window.addEventListener('resize', measureSafeAreas);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureSafeAreas);
 
-  ScrollTrigger.create({
+  // The journey playhead: where the laptop, captions and hero are drawn. It
+  // follows the scroll with a short, frame-rate independent ease and never
+  // runs faster than the journey can play; if it falls well behind (a
+  // scrollbar drag, a key, a link) it speeds up to catch up.
+  const journey = { target: 0, shown: -1 };
+  const journeyTrigger = ScrollTrigger.create({
     trigger: track,
     start: 'top top',
     end: 'bottom bottom',
-    scrub: 1.0,
-    onUpdate: (self) => {
-      laptopScene.updateScrollProgress(self.progress);
-      overlay.update(self.progress);
-      ambientBg.setProgress(self.progress);
-    }
+    onUpdate: (self) => { journey.target = self.progress; }
   });
+  journey.target = journeyTrigger.progress;
+  laptopScene.jumpTo(journey.target);
 
-  const loop = () => {
+  // One loop for everything, after Lenis has moved the page this frame
+  gsap.ticker.add((time, deltaMs) => {
+    lenis.raf(time * 1000);
+    const dt = Math.min(0.05, Math.max(0.001, deltaMs / 1000));
+    if (journey.shown < 0) journey.shown = journey.target;
+    const lag = journey.target - journey.shown;
+    const eased = lag * (1 - Math.exp(-dt * 10));
+    const cap = (journeySpeedAt(journey.shown) * PLAYHEAD_HEADROOM + Math.max(0, Math.abs(lag) - 0.02) * 5) * dt;
+    journey.shown += Math.sign(eased) * Math.min(Math.abs(eased), cap);
+    if (Math.abs(journey.target - journey.shown) < 1e-5) journey.shown = journey.target;
+
+    overlay.update(journey.shown);
+    ambientBg.setProgress(journey.shown);
     ambientBg.update();
-    laptopScene.render();
-    requestAnimationFrame(loop);
-  };
-  requestAnimationFrame(loop);
+    laptopScene.updateScrollProgress(journey.shown);
+    laptopScene.render(dt);
+  });
 
   // Dev-only handle for inspecting the scene from the console (stripped from production builds)
   if (import.meta.env.DEV) {
-    window.__skillmantle = { laptopScene, overlay, ambientBg, lenis, ScrollTrigger, measureSafeAreas };
+    window.__skillmantle = { laptopScene, overlay, ambientBg, lenis, ScrollTrigger, measureSafeAreas, journey };
   }
 }
 
