@@ -35,19 +35,34 @@
       </a>
 
       <nav class="nav-links" aria-label="Sections">
-        <a href="#how-it-adapts">How it adapts</a>
-        <a href="#how-it-works">How it works</a>
-        <a href="#who">Who it's for</a>
+        <a href="#top" aria-current="true">Home</a>
+        <a href="#how-it-adapts">How it Adapts</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#who">Who It's For</a>
         <a href="#founders">Founders</a>
         <a href="#pricing">Pricing</a>
       </nav>
 
-      <div class="nav-actions">
-        <a href="https://skillmantle.com/login" class="btn btn-ghost">Log In</a>
-        <a href="https://skillmantle.com/login?mode=signup" class="btn btn-primary"><span class="label-long">Start Learning Free</span><span class="label-short">Start free</span><span class="pull" aria-hidden="true"></span></a>
-      </div>
+      <!-- Narrow screens: the links fold into a menu that drops down from the bar -->
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navMenu" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
     </div>
   </header>
+  <div class="nav-menu-backdrop" id="navBackdrop"></div>
+  <nav class="nav-menu" id="navMenu" aria-label="Menu" inert>
+    <ul class="nav-menu-links">
+      <li><a href="#top" aria-current="true">Home</a></li>
+      <li><a href="#how-it-adapts">How it Adapts</a></li>
+      <li><a href="#how-it-works">How It Works</a></li>
+      <li><a href="#who">Who It's For</a></li>
+      <li><a href="#founders">Founders</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a href="https://skillmantle.com/login?mode=signup" class="btn btn-primary nav-menu-cta"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>Start Learning Free</a>
+  </nav>
 
   <main>
     <!-- The journey: a pinned stage inside a tall scroll track. Timing lives in src/journey.js. -->
@@ -59,7 +74,13 @@
 
         <div class="hero" id="heroHeader">
           <h1 class="hero-title"><span class="title-line">Dynamic Roadmaps,</span> <span class="title-line title-highlight">Tailored for You.</span></h1>
-          <p class="hero-subtitle">Pick Python, Java, C++ or JavaScript, take a short assessment, and follow a week-by-week plan from programming basics to OOP and data structures &amp; algorithms.</p>
+          <!-- How you start, in three steps that lead to the roadmap -->
+          <ol class="hero-flow" aria-label="How you start">
+            <li><span class="hf-num">1</span>Pick a language</li>
+            <li><span class="hf-num">2</span>Take a short assessment</li>
+            <li class="hf-goal"><span class="hf-num">3</span>Get a roadmap tailored to you</li>
+          </ol>
+          <p class="hero-subtitle">Python, Java, C++ or JavaScript, week by week from programming basics to OOP and data structures &amp; algorithms.</p>
           <div class="scroll-cue" aria-hidden="true"><span class="scroll-cue-cord"></span><span class="cue-label">Scroll to begin</span></div>
         </div>
 
@@ -71,19 +92,15 @@
           <path class="rope-twist rope-tail" d=""></path>
           <path class="road-line" pathLength="1" d=""></path>
           <path class="road-tail" pathLength="1" d=""></path>
-          <circle class="road-node road-start" r="9"></circle>
-          <circle class="road-node road-step" r="8"></circle>
-          <circle class="road-node road-step" r="8"></circle>
-          <circle class="road-node road-mid" r="9"></circle>
         </svg>
 
-        <!-- The four stops on the hero line: what the journey below shows, each a
-             link to its part of the journey (placed beside the line by main.js) -->
-        <ol class="hero-steps" id="heroSteps" aria-label="What you'll see">
-          <li><a href="#journey" data-beat="1"><span class="hs-num">01</span>Set your starting point</a></li>
-          <li><a href="#journey" data-beat="3"><span class="hs-num">02</span>Get your roadmap</a></li>
-          <li><a href="#journey" data-beat="5"><span class="hs-num">03</span>Learn and practise</a></li>
-          <li><a href="#journey" data-beat="8"><span class="hs-num">04</span>Adapts as you go</a></li>
+        <!-- Code files threaded on the hero line, one for each language you can
+             learn (placed on the line by main.js; the subtitle names them) -->
+        <ol class="hero-steps" id="heroSteps" aria-hidden="true">
+          <li class="lt-py"><span><span class="lt-base">main</span>.py</span></li>
+          <li class="lt-java"><span><span class="lt-base">Main</span>.java</span></li>
+          <li class="lt-cpp"><span><span class="lt-base">main</span>.cpp</span></li>
+          <li class="lt-js"><span><span class="lt-base">app</span>.js</span></li>
         </ol>
 
         <div class="laptop-layer">
@@ -167,6 +184,7 @@
             <p>Ask questions, share what you built and talk through problems in the community forum, with upvotes and comments.</p>
           </article>
         </div>
+        <p class="next-stop"><a href="#how-it-works"><span class="next-label">Next</span>How it works, in four steps<span class="next-arrow" aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
@@ -203,6 +221,11 @@
             <p>Hard tasks add practice on the idea underneath. With Pro, the next 4-week phase is built from how the last one went.</p>
           </li>
         </ol>
+        <!-- The road from the four steps runs on into the first step itself -->
+        <div class="step-cta">
+          <a href="https://skillmantle.com/login?mode=signup" class="btn btn-primary btn-lg">Start Learning Free<span class="pull" aria-hidden="true"></span></a>
+          <p>Step 01 is free. No credit card required.</p>
+        </div>
       </div>
     </section>
 
@@ -232,6 +255,7 @@
             <p>Always know what to do next: each week lists its lessons and problems. Pro adds an AI tutor for questions about your code and your roadmap.</p>
           </article>
         </div>
+        <p class="next-stop"><a href="#founders"><span class="next-label">Next</span>Meet the people building it<span class="next-arrow" aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
@@ -298,6 +322,7 @@
             </div>
           </article>
         </div>
+        <p class="next-stop"><a href="#pricing"><span class="next-label">Next</span>What it costs<span class="next-arrow" aria-hidden="true">↓</span></a></p>
       </div>
     </section>
 
@@ -315,7 +340,7 @@
             <h3>Free Starter</h3>
             <p class="plan-price"><span class="amount">₹0</span> <span class="per">/ forever</span></p>
             <p class="plan-desc">Essential learning roadmaps and basic community access to kickstart your journey.</p>
-            <a href="https://skillmantle.com/login?mode=signup" class="btn btn-outline btn-block">Start free</a>
+            <a href="https://skillmantle.com/login?mode=signup" class="btn btn-outline btn-block">Start Learning Free</a>
             <ul class="plan-features">
               <li>Standard AI Learning Roadmaps</li>
               <li>Basic Coding Exercises</li>
@@ -374,6 +399,23 @@
             <summary>How do I pay for Pro?</summary>
             <p>You pay through Razorpay on the same page, with any UPI app, a card, net banking or a wallet. Pro unlocks as soon as the payment is confirmed.</p>
           </details>
+        </div>
+      </div>
+    </section>
+    <!-- The destination: the roadmap from the hero, handed over at step 01 -->
+    <section class="section section-cta" id="start">
+      <div class="container">
+        <div class="cta-card">
+          <h2>Your roadmap starts with <em>step 01</em></h2>
+          <p>Sign up with Google or GitHub, then set your starting point: your goal, language, deadline, level and weekly schedule.</p>
+          <ol class="start-road" aria-label="Your roadmap">
+            <li class="is-here"><span class="sr-num">01</span>Set your starting point<span class="sr-tag">You start here</span></li>
+            <li><span class="sr-num">02</span>Get your roadmap</li>
+            <li><span class="sr-num">03</span>Learn and practise</li>
+            <li><span class="sr-num">04</span>Adapts as you go</li>
+          </ol>
+          <a href="https://skillmantle.com/login?mode=signup" class="btn btn-primary btn-lg">Start Learning Free<span class="pull" aria-hidden="true"></span></a>
+          <p class="cta-note">No credit card required, and the free plan is yours forever. Already learning? <a href="https://skillmantle.com/login">Log In</a></p>
         </div>
       </div>
     </section>

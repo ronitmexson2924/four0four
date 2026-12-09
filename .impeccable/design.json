@@ -627,7 +627,7 @@
       },
       "brand": {
         "displayName": "Brand",
-        "purpose": "Wordmark beside the logo."
+        "purpose": "Wordmark beside the 52px logo in the navbar, bold."
       },
       "lead-hero": {
         "displayName": "Lead Hero",
@@ -669,9 +669,9 @@
         "displayName": "Numeral",
         "purpose": "Plan prices, tabular."
       },
-      "step": {
-        "displayName": "Step",
-        "purpose": "Hero stop labels beside the roadmap line."
+      "file-tag": {
+        "displayName": "File Tag",
+        "purpose": "The hero's code-file tags on the roadmap line, in the system monospace."
       }
     },
     "shadows": [
@@ -718,9 +718,9 @@
         "purpose": "Dashes below the cue travelling downward."
       },
       {
-        "name": "node-pop",
-        "value": "0.6s var(--ease-out)",
-        "purpose": "Roadmap nodes scaling in (start at 0.15s, checkpoint at 1.2s)."
+        "name": "tag-in",
+        "value": "0.6s var(--ease-out), staggered 0.3s apart",
+        "purpose": "The hero's code-file tags popping onto the line as it draws past."
       },
       {
         "name": "wheel-roll",
@@ -728,9 +728,9 @@
         "purpose": "The scroll cue wheel dot rolling down."
       },
       {
-        "name": "nav-arrive",
-        "value": "opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out)",
-        "purpose": "Log In and the Start button fading up after the first screen."
+        "name": "menu-drop",
+        "value": "clip-path 0.45s var(--ease-out); items staggered 40ms",
+        "purpose": "The mobile menu dropping down from the bar, its links and Start Learning Free following one by one."
       },
       {
         "name": "laptop-float",
@@ -738,15 +738,15 @@
         "purpose": "The peeking laptop floating on the first screen."
       },
       {
-        "name": "step-in",
-        "value": "0.6s var(--ease-out), staggered 0.3s apart",
-        "purpose": "Hero stop labels arriving as the line draws past."
+        "name": "reveal",
+        "value": "opacity 0.7s, translate and scale 0.9s var(--ease-out), staggered 90ms",
+        "purpose": "Section headings and cards rising into place as they reach the screen (once each)."
       }
     ],
     "breakpoints": [
       {
         "name": "nav-collapse",
-        "value": "1080px"
+        "value": "1100px"
       },
       {
         "name": "single-column",
@@ -803,10 +803,10 @@
       "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:11px 22px;border:2px solid #2B2A33;border-radius:12px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:.92rem;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 #07080B;transition:transform .15s ease,box-shadow .15s ease,background-color .2s ease}.ds-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #07080B}.ds-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #07080B}.ds-btn:focus-visible{outline:1px solid #5A42DC;outline-offset:4px}.ds-btn-primary{background:#6E5BF0;color:#fff}.ds-btn-primary:hover{background:#5E4AE6}.ds-btn-primary:active{background:#4B35C4}"
     },
     {
-      "name": "Navbar Start Button",
+      "name": "Start Learning Free Button",
       "kind": "button",
       "refersTo": "button-nav",
-      "description": "The navbar action in Signal Red; hidden on the first screen, it fades up once the journey begins.",
+      "description": "The one sign-up action in Signal Red: under How it works, in the closing panel and in the mobile menu, never in the top bar.",
       "html": "<a href=\"#\" class=\"ds-btn ds-btn-nav\">Start Learning Free</a>",
       "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:11px 22px;border:2px solid #2B2A33;border-radius:12px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:.92rem;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 #07080B;transition:transform .15s ease,box-shadow .15s ease,background-color .2s ease}.ds-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #07080B}.ds-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #07080B}.ds-btn:focus-visible{outline:1px solid #5A42DC;outline-offset:4px}.ds-btn-nav{background:#B3261E;color:#fff}.ds-btn-nav:hover{background:#9A2019}"
     },
@@ -848,15 +848,23 @@
       "refersTo": "nav-link",
       "description": "Cream bar with a 2px Ink rule; links in Slate Text with a 2px Ink underline drawing in on hover.",
       "html": "<nav class=\"ds-nav\"><b>SkillMantle</b><a href=\"#\">How it works</a><a href=\"#\">Pricing</a></nav>",
-      "css": ".ds-nav{display:flex;gap:6px;align-items:center;height:68px;padding:0 24px;background:#F6F3EC;border-bottom:2px solid #2B2A33;font-family:Inter,ui-sans-serif,system-ui,sans-serif}.ds-nav b{margin-right:auto;color:#2B2A33}.ds-nav a{padding:10px 14px;font-size:.92rem;font-weight:500;color:#4B5265;text-decoration:none}.ds-nav a:hover{color:#2B2A33;text-decoration:underline 2px;text-underline-offset:6px}"
+      "css": ".ds-nav{display:flex;gap:6px;align-items:center;height:68px;padding:0 24px;background:#F6F3EC;border-bottom:2px solid #2B2A33;font-family:Inter,ui-sans-serif,system-ui,sans-serif}.ds-nav b{margin-right:auto;color:#2B2A33}.ds-nav a{padding:8px 16px;border:2px solid transparent;border-radius:10px;font-size:.92rem;font-weight:600;color:#2B2A33;text-decoration:none}.ds-nav a:hover{background:#E9E6FF}.ds-nav a:first-of-type{background:#E1D5FF;border-color:#2B2A33;box-shadow:0 2px 0 #2B2A33;color:#5A42DC}"
     },
     {
       "name": "Roadmap Line",
       "kind": "signature",
       "refersTo": "roadmap-line",
-      "description": "The first-screen line: Ink, 3px, drawn in from a red start node through a yellow checkpoint into the mouse cue, then dashing downward.",
-      "html": "<svg class=\"ds-road\" viewBox=\"0 0 320 160\"><path d=\"M300 12 C300 120 160 120 60 120\" /><circle cx=\"300\" cy=\"16\" r=\"9\" fill=\"#B3261E\"/><circle cx=\"214\" cy=\"104\" r=\"9\" fill=\"#FFC83D\"/></svg>",
-      "css": ".ds-road{width:320px;height:160px}.ds-road path{fill:none;stroke:#2B2A33;stroke-width:3;stroke-linecap:round}.ds-road circle{stroke:#2B2A33;stroke-width:3}"
+      "description": "The first-screen line: Ink, 3px, drawn down the right margin through four code-file tags (main.py, Main.java, main.cpp, app.js) into the mouse cue, then dashing downward.",
+      "html": "<svg class=\"ds-road\" viewBox=\"0 0 320 160\"><path d=\"M300 12 C300 120 160 120 60 120\" /><rect x=\"262\" y=\"30\" width=\"76\" height=\"24\" rx=\"6\" fill=\"#E1D5FF\"/><text x=\"300\" y=\"46\" text-anchor=\"middle\">main.py</text></svg>",
+      "css": ".ds-road{width:320px;height:160px}.ds-road path{fill:none;stroke:#2B2A33;stroke-width:3;stroke-linecap:round}.ds-road rect{stroke:#2B2A33;stroke-width:2}.ds-road text{font:600 11px ui-monospace,Menlo,monospace;fill:#2B2A33}"
+    },
+    {
+      "name": "Hero Steps",
+      "kind": "signature",
+      "refersTo": "hero-flow",
+      "description": "Under the headline, how you start reads as three inked pills joined by arrows: 1 Pick a language, 2 Take a short assessment, 3 Get a roadmap tailored to you (the goal, in the Lilac tint with violet text and a violet number disc). They rise in one by one; on screens under 640px they stack with downward arrows. A quieter line below names the languages and what the plan covers.",
+      "html": "<ol class=\"ds-flow\"><li><b>1</b>Pick a language</li><li><b>2</b>Take a short assessment</li><li class=\"goal\"><b>3</b>Get a roadmap tailored to you</li></ol>",
+      "css": ".ds-flow{display:flex;gap:30px;list-style:none;padding:0;font-family:Inter,ui-sans-serif,system-ui,sans-serif}.ds-flow li{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border:2px solid #2B2A33;border-radius:999px;background:#fff;box-shadow:2px 2px 0 #2B2A33;font-weight:600;color:#2B2A33}.ds-flow b{display:inline-grid;place-items:center;width:26px;height:26px;border:2px solid #2B2A33;border-radius:50%;font-size:.78rem}.ds-flow .goal{background:#E1D5FF;color:#5A42DC}.ds-flow .goal b{background:#5A42DC;color:#fff}"
     },
     {
       "name": "Scroll Cue",
@@ -869,14 +877,15 @@
   ],
   "narrative": {
     "northStar": "The Inked Roadmap",
-    "overview": "The page is a cream study desk drawn in the same hand as the SkillMantle logo: everything that matters is outlined in ink and sits on a small, hard offset shadow, like the logo's yellow tile sitting on its black block. Across that desk runs one roadmap line. On the first screen it drops down the right margin through four labelled stops (the four steps of using SkillMantle, from a red start to a yellow checkpoint), turns in beneath the headline, enters the scroll cue and carries on as a travelling dashed line into a closed yellow laptop peeking up over the bottom edge. Scrolling opens that laptop and plays the learner's journey on it, like a website being read, not a video with a scrubber.\n\nThe mood is friendly, confident and studious, matching skillmantle.com. Headlines are bold Inter, tightly tracked, with the key phrase in violet. Body text is plain slate Inter on cream. Density is calm: 144px between bands, one idea per band, white cards that read as paper on the desk. Motion is short and purposeful on an expo-out curve: the line draws itself in, nodes pop in, the laptop floats and rises. Nothing bounces.\n\nThe page offers alternate themes on its theme page; this document describes the default. The other themes keep the same content and structure and swap tokens under `[data-theme]` in `src/style.css` (Lilac shares this structure; Black Silk, Linen, Indigo and Espresso use the drawcord structure).",
+    "overview": "The page is a cream study desk drawn in the same hand as the SkillMantle logo: everything that matters is outlined in ink and sits on a small, hard offset shadow, like the logo's yellow tile sitting on its black block. Across that desk runs one roadmap line. On the first screen it drops down the right margin past four code-file tags (main.py, Main.java, main.cpp, app.js: the four languages you can learn), turns in beneath the headline, enters the scroll cue and carries on as a travelling dashed line into a closed yellow laptop peeking up over the bottom edge. Scrolling opens that laptop and plays the learner's journey on it, like a website being read, not a video with a scrubber.\n\nThe mood is friendly, confident and studious, matching skillmantle.com. Headlines are bold Inter, tightly tracked, with the key phrase in violet. Body text is plain slate Inter on cream. Density is calm: 144px between bands, one idea per band, white cards that read as paper on the desk. Motion is short and purposeful on an expo-out curve: the line draws itself in, the file tags pop on, the laptop floats and rises, and each section's heading and cards rise into place as they reach the screen. Nothing bounces.\n\nThe page offers alternate themes on its theme page; this document describes the default. The other themes keep the same content and structure and swap tokens under `[data-theme]` in `src/style.css` (Lilac shares this structure; Black Silk, Linen, Indigo and Espresso use the drawcord structure).",
     "keyCharacteristics": [
       "Warm cream ground (#F6F3EC) with soft peach light on the stage, never stark white or grey.",
       "Ink outlines (2px) with a hard 3px offset shadow on every card, button and panel: the logo's own construction.",
       "Bold, tightly tracked Inter; violet for the one emphasised phrase.",
-      "One ink roadmap line with a red start node and a yellow checkpoint, leading the eye down to the laptop.",
+      "One ink roadmap line threaded with four tinted code-file tags, leading the eye down to the laptop.",
+      "One action, one name, one colour: every \"Start Learning Free\" is the red button, and the page leads to it rather than opening with it.",
       "A matte citrus-yellow laptop with soft, pillowy edges and an even black screen border.",
-      "Brand colours with fixed jobs: purple to act, red in the navbar, yellow for Pro, green for checks."
+      "Brand colours with fixed jobs: purple to act, red to start learning free, yellow for Pro, green for checks."
     ],
     "rules": [
       {
@@ -904,12 +913,13 @@
       "**Do** outline inked objects in 2px Ink and set them on the 3px hard offset (`3px 3px 0 #07080B`).",
       "**Do** keep the ground Cream (#F6F3EC) and let cards read as Paper on it.",
       "**Do** set headings bold with negative tracking, and put at most one phrase per headline in Roadmap Violet.",
-      "**Do** give each brand colour its job: purple to act, red for the navbar Start and the roadmap start, yellow for Pro and the checkpoint, green for checks.",
-      "**Do** lead the first screen down: the roadmap line, its four stops, the travelling dashes and the peeking laptop all point below the fold.",
+      "**Do** give each brand colour its job: purple to act, red for Start Learning Free, yellow for Pro, green for checks.",
+      "**Do** lead the first screen down: the roadmap line, its file tags, the travelling dashes and the peeking laptop all point below the fold.",
+      "**Do** lead the reader to Start Learning Free: hand each section on with a \"Next\" link, ask first right after the four steps, and end on the closing roadmap with step 01 marked \"You start here\".",
       "**Do** animate on the expo-out curve (cubic-bezier(0.16, 1, 0.3, 1)) and keep the reduced-motion path, where the journey becomes a stacked list and every loop stops."
     ],
     "donts": [
-      "**Don't** show Log In or the Start button on the first screen; the hero carries only the headline and description.",
+      "**Don't** put Log In or Start buttons in the top bar; the bar carries the brand and section links (and the menu on narrow screens).",
       "**Don't** use soft, blurred or coloured shadows on inked objects, or put the offset on something without an outline.",
       "**Don't** set headings in uppercase or light weights; uppercase is for tiny labels only.",
       "**Don't** fill panels or text with violet, or use red, yellow or green without their job.",

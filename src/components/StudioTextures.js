@@ -21,12 +21,13 @@ export function createLidMarkTexture() {
     ctx.clearRect(0, 0, w, w);
     const s = w * 0.72;
     const o = (w - s) / 2;
-    ctx.strokeStyle = 'rgba(200, 202, 210, 0.9)';
+    // inked like the logo: black border, S and dot
+    ctx.strokeStyle = '#15151B';
     ctx.lineWidth = w * 0.035;
     ctx.beginPath();
     ctx.roundRect(o, o, s, s, w * 0.11);
     ctx.stroke();
-    ctx.fillStyle = 'rgba(200, 202, 210, 0.9)';
+    ctx.fillStyle = '#15151B';
     ctx.font = `800 ${w * 0.5}px Inter, ui-sans-serif, system-ui, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';

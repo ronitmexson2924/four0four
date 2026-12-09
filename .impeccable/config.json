@@ -60,6 +60,15 @@
         ],
         "createdAt": "2026-12-08T23:10:32.852Z",
         "reason": "user asked to follow skillmantle.com: its How SkillMantle Works cards stack a coloured icon tile above each title"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "sf mono",
+        "files": [
+          "src/style.css"
+        ],
+        "createdAt": "2026-12-09T07:29:40.040Z",
+        "reason": "System monospace stack used only for the hero's code-file tags (main.py etc.); intentional, to be recorded in DESIGN.md typography on the next DESIGN.md update"
       }
     ]
   }

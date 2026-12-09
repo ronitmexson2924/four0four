@@ -672,26 +672,6 @@ summary:focus-visible {
   transform: scaleX(1);
 }
 
-.nav-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out), visibility 0s;
-}
-
-/* On the first screen the navbar carries only the brand; Log In and the Start
-   button arrive as the journey begins (toggled in main.js) */
-.navbar.at-hero .nav-actions {
-  opacity: 0;
-  visibility: hidden;
-  transform: translateY(-8px);
-  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s 0.3s;
-}
-
-.label-short {
-  display: none;
-}
-
 /* ==========================================================================
    Journey: pinned stage inside a tall scroll track (timing in src/journey.js)
    ========================================================================== */
@@ -834,8 +814,7 @@ summary:focus-visible {
 
 /* the roadmap version of the line belongs to the SkillMantle themes */
 .road-line,
-.road-tail,
-.road-node {
+.road-tail {
   display: none;
 }
 
@@ -1467,6 +1446,42 @@ summary:focus-visible {
   height: 2px;
 }
 
+/* SkillMantle look: bold ink links; the current section sits in a lilac pill
+   with an ink outline, as on skillmantle.com */
+[data-theme="studio"] .nav-links {
+  gap: 8px;
+}
+
+[data-theme="studio"] .nav-links a {
+  white-space: nowrap;
+  padding: 8px 16px;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  font-weight: 600;
+  color: var(--heading);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+[data-theme="studio"] .nav-links a::after {
+  content: none;
+}
+
+[data-theme="studio"] .nav-links a:hover {
+  background: var(--tint-violet);
+}
+
+[data-theme="studio"] .nav-links a[aria-current="true"] {
+  background: var(--tint-lilac);
+  border-color: var(--graphite);
+  box-shadow: 0 2px 0 var(--graphite);
+  color: var(--accent);
+}
+
+[data-theme="studio"] .nav-links a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 [data-family="studio"] .btn {
   font-size: 0.92rem;
   letter-spacing: 0;
@@ -1551,35 +1566,8 @@ summary:focus-visible {
   animation: road-flow 1.4s linear infinite, road-appear 0.6s ease 1.8s forwards;
 }
 
-[data-family="studio"] .road-node {
-  display: inline;
-  stroke: var(--heading);
-  stroke-width: 3;
-  opacity: 0;
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: node-pop 0.6s var(--ease-out) forwards;
-}
-
-[data-family="studio"] .road-start {
-  fill: var(--brand-red, #B3261E);
-  animation-delay: 0.15s;
-}
-
-[data-family="studio"] .road-step {
-  fill: var(--surface);
-}
-
-[data-family="studio"] .road-step:nth-of-type(2) { animation-delay: 0.45s; }
-[data-family="studio"] .road-step:nth-of-type(3) { animation-delay: 0.75s; }
-
-[data-family="studio"] .road-mid {
-  fill: var(--brand-yellow, #FFC83D);
-  animation-delay: 1.05s;
-}
-
-/* The four stops: inked labels beside the line's nodes, each a link down to
-   its part of the journey. They arrive one by one as the line draws past. */
+/* Code files threaded on the line, one per language, like tabs in an editor.
+   They pop on one by one as the line draws past. */
 .hero-steps {
   display: none;
 }
@@ -1597,80 +1585,52 @@ summary:focus-visible {
 
 [data-family="studio"] .hero-steps li {
   position: absolute;
-  transform: translate(-100%, -50%);
-  opacity: 0;
-  animation: step-in 0.6s var(--ease-out) forwards;
-}
-
-[data-family="studio"] .hero-steps li:nth-child(1) { animation-delay: 0.3s; }
-[data-family="studio"] .hero-steps li:nth-child(2) { animation-delay: 0.6s; }
-[data-family="studio"] .hero-steps li:nth-child(3) { animation-delay: 0.9s; }
-[data-family="studio"] .hero-steps li:nth-child(4) { animation-delay: 1.2s; }
-
-@keyframes step-in {
-  from { opacity: 0; transform: translate(calc(-100% + 10px), -50%); }
-  to { opacity: 1; transform: translate(-100%, -50%); }
-}
-
-[data-family="studio"] .hero-steps a {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 6px 13px 6px 7px;
-  font-size: 0.82rem;
+  gap: 7px;
+  padding: 5px 11px 5px 9px;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.8rem;
   font-weight: 600;
   white-space: nowrap;
   color: var(--heading);
-  background: var(--surface);
+  background: var(--tag-bg, var(--surface));
   border: 2px solid var(--graphite);
-  border-radius: 999px;
-  box-shadow: 2px 2px 0 rgb(var(--shade));
-  pointer-events: auto;
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+  border-radius: 8px;
+  box-shadow: 2px 2px 0 var(--graphite);
+  transform: translate(-50%, -50%);
+  opacity: 0;
+  animation: tag-in 0.6s var(--ease-out) forwards;
 }
 
-[data-family="studio"] .hero-steps a:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 3px 3px 0 rgb(var(--shade));
-}
-
-[data-family="studio"] .hero-steps a:active {
-  transform: translate(1px, 1px);
-  box-shadow: 1px 1px 0 rgb(var(--shade));
-}
-
-[data-family="studio"] .hero-steps a:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* the step number in a small inked disc, coloured like its node */
-[data-family="studio"] .hs-num {
-  display: inline-grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--heading);
-  background: var(--silk);
-  border: 2px solid var(--graphite);
+/* a coloured dot, like the file icon in an editor tab */
+[data-family="studio"] .hero-steps li::before {
+  content: '';
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
+  background: var(--tag-dot);
+  box-shadow: 0 0 0 1.5px var(--graphite);
 }
 
-[data-family="studio"] .hero-steps li:first-child .hs-num {
-  color: #FFFFFF;
-  background: var(--brand-red, #B3261E);
-}
+[data-family="studio"] .hero-steps .lt-py { --tag-bg: var(--tint-lilac); --tag-dot: #5A42DC; animation-delay: 0.3s; }
+[data-family="studio"] .hero-steps .lt-java { --tag-bg: var(--tint-orange); --tag-dot: #E8590C; animation-delay: 0.6s; }
+[data-family="studio"] .hero-steps .lt-cpp { --tag-bg: var(--tint-green); --tag-dot: #2F9E44; animation-delay: 0.9s; }
+[data-family="studio"] .hero-steps .lt-js { --tag-bg: var(--tint-yellow); --tag-dot: #F0B400; animation-delay: 1.2s; }
 
-[data-family="studio"] .hero-steps li:last-child .hs-num {
-  background: var(--brand-yellow, #FFC83D);
-}
-
-/* where the labels would crowd the copy (and on phones) the nodes stand alone */
-[data-family="studio"] .hero-steps.compact {
+/* stacked layouts keep just the extension, so the files fit the margin */
+[data-family="studio"] .hero-steps.short .lt-base {
   display: none;
+}
+
+/* where the files would cover the copy (and on narrow phones) the line runs clean */
+[data-family="studio"] .hero-steps.hidden {
+  display: none;
+}
+
+@keyframes tag-in {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 }
 
 @keyframes road-draw {
@@ -1991,8 +1951,6 @@ summary:focus-visible {
 }
 
 @media (max-width: 768px) {
-  [data-family="studio"] .nav-actions .btn-primary { padding-right: 14px; padding-left: 14px; letter-spacing: 0; }
-  [data-family="studio"] .nav-actions .btn-ghost { letter-spacing: 0; }
   [data-family="studio"] .cta-card { padding: 56px 22px; }
 }
 
@@ -2021,7 +1979,8 @@ summary:focus-visible {
 }
 
 /* the one emphasised phrase in a section title */
-.section-head h2 em {
+.section-head h2 em,
+.cta-card h2 em {
   font-style: normal;
   color: var(--accent);
 }
@@ -2721,7 +2680,6 @@ summary:focus-visible {
    Responsive
    ========================================================================== */
 @media (max-width: 1080px) {
-  .nav-links { display: none; }
   .journey-captions { right: 4vw; width: 320px; }
 }
 
@@ -2748,12 +2706,6 @@ summary:focus-visible {
   .nav-container { gap: 8px; }
   .brand-logo { flex-shrink: 0; gap: 7px; font-size: 0.92rem; }
   .brand-logo img { width: 28px; height: 28px; }
-  .nav-actions { gap: 4px; }
-  .nav-actions .btn-ghost { padding: 11px 7px; letter-spacing: 0.12em; }
-  .nav-actions .btn-primary { padding-left: 12px; padding-right: 32px; letter-spacing: 0.1em; }
-  .nav-actions .pull { right: 10px; width: 14px; }
-  .label-long { display: none; }
-  .label-short { display: inline; }
   .section { padding: 96px 0; }
   .section-head { margin-bottom: 44px; }
   .who-item { padding: 40px 28px 44px; }
@@ -2851,17 +2803,9 @@ summary:focus-visible {
   .scroll-cue-cord::after { animation: none; }
   [data-family="studio"] .road-line { animation: none; stroke-dashoffset: 0; }
   [data-family="studio"] .road-tail { animation: none; opacity: 1; }
-  [data-family="studio"] .road-node { animation: none; opacity: 1; }
   [data-family="studio"] .hero-steps li { animation: none; opacity: 1; }
-  [data-family="studio"] .hero-steps a { transition: none; }
-  .nav-actions,
-  .navbar.at-hero .nav-actions { transition: none; }
 }
 
-/* Small phones: the mark alone carries the brand so the action fits beside it */
-@media (max-width: 370px) {
-  .nav-actions .btn-ghost { display: none; }
-}
 
 /* ---------- Scroll reveal (sections after the laptop) ----------
    main.js adds .reveal and an index; .is-in arrives as the element enters
@@ -2907,4 +2851,514 @@ summary:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .reveal,
   .section-head.reveal > * { opacity: 1; translate: none; scale: none; transition: none; }
+}
+
+/* ==========================================================================
+   The path to sign-up: each section hands the reader to the next, the four
+   steps run on into the first one, and the page ends at step 01
+   ========================================================================== */
+.next-stop {
+  margin-top: 56px;
+  text-align: center;
+}
+
+.next-stop a {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 6px 6px 8px;
+  font-weight: 600;
+  color: var(--heading);
+}
+
+.next-label {
+  padding: 3px 10px;
+  border: 1.5px solid var(--graphite);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.next-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid var(--graphite);
+  border-radius: 50%;
+  transition: transform 0.3s var(--ease-out), background-color 0.2s ease;
+}
+
+.next-stop a:hover .next-arrow {
+  transform: translateY(3px);
+  background: var(--tint-lilac);
+}
+
+.next-stop a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 999px;
+}
+
+/* the road below the four steps runs straight into the button */
+.step-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.step-cta::before {
+  content: '';
+  width: 2px;
+  height: 48px;
+  margin-bottom: 6px;
+  background: var(--graphite);
+}
+
+.step-cta p {
+  font-size: 0.92rem;
+  color: var(--heading);
+}
+
+/* the closing stop: the hero's roadmap again, with the reader at step 01 */
+.start-road {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 8px 0 44px;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.start-road::before {
+  content: '';
+  position: absolute;
+  top: 17px;
+  left: 12.5%;
+  right: 12.5%;
+  height: 2px;
+  background: var(--graphite);
+}
+
+.start-road li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--heading);
+}
+
+.sr-num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid var(--graphite);
+  border-radius: 50%;
+  background: var(--silk-raised);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.start-road .is-here .sr-num {
+  background: var(--brand-red, var(--action));
+  color: var(--on-action);
+  box-shadow: 0 0 0 6px var(--tint-yellow);
+}
+
+.sr-tag {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--graphite);
+  color: var(--silk-raised);
+  font-size: 0.75rem;
+}
+
+.cta-note {
+  margin-top: 22px;
+  font-size: 0.92rem;
+}
+
+.cta-card .cta-note a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* one action, one colour: every Start Learning Free is the red button */
+[data-theme="studio"] .step-cta .btn-primary,
+[data-theme="studio"] .cta-card .btn-primary {
+  background: var(--brand-red);
+  color: #fff;
+}
+
+[data-theme="studio"] .start-road .is-here .sr-num {
+  color: #fff;
+}
+
+[data-theme="studio"] .step-cta .btn-primary:hover,
+[data-theme="studio"] .cta-card .btn-primary:hover {
+  background: var(--brand-red-hover);
+}
+
+@media (max-width: 640px) {
+  .start-road {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 18px;
+    max-width: 300px;
+    margin-inline: auto;
+  }
+  .start-road::before {
+    top: 18px;
+    bottom: 18px;
+    left: 17px;
+    right: auto;
+    width: 2px;
+    height: auto;
+  }
+  .start-road li {
+    flex-direction: row;
+    flex-wrap: wrap;
+    text-align: left;
+  }
+  .sr-tag { margin-left: 46px; margin-top: -6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .next-arrow { transition: none; }
+}
+
+/* ==========================================================================
+   Narrow screens: three bars that turn into a cross, and a menu that drops
+   down from the bar with its links following one after another
+   ========================================================================== */
+.nav-toggle {
+  display: none;
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border: 2px solid var(--graphite);
+  border-radius: 12px;
+  background: var(--silk-raised);
+  box-shadow: 3px 3px 0 var(--graphite);
+  color: var(--heading);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.nav-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--graphite);
+}
+
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.nav-toggle-bar {
+  position: absolute;
+  left: 11px;
+  right: 11px;
+  top: 50%;
+  height: 2.5px;
+  margin-top: -1.25px;
+  border-radius: 2px;
+  background: currentColor;
+  transition: transform 0.4s var(--ease-out), opacity 0.2s ease;
+}
+
+.nav-toggle-bar:nth-child(1) { transform: translateY(-7px); }
+.nav-toggle-bar:nth-child(3) { transform: translateY(7px); }
+
+.nav-open .nav-toggle-bar:nth-child(1) { transform: rotate(45deg); }
+.nav-open .nav-toggle-bar:nth-child(2) { opacity: 0; transform: scaleX(0.2); }
+.nav-open .nav-toggle-bar:nth-child(3) { transform: rotate(-45deg); }
+
+.nav-menu,
+.nav-menu-backdrop {
+  display: none;
+}
+
+@media (max-width: 1100px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: block; }
+
+  .nav-menu-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 98;
+    background: rgba(20, 20, 26, 0.32);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0s 0.35s;
+  }
+
+  .nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    position: fixed;
+    top: var(--nav-h);
+    left: 0;
+    right: 0;
+    z-index: 99;
+    max-height: calc(100dvh - var(--nav-h));
+    overflow-y: auto;
+    padding: 20px 24px 24px;
+    background: var(--silk);
+    border-bottom: 4px solid var(--graphite);
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+    transition: clip-path 0.45s var(--ease-out), visibility 0s 0.45s;
+  }
+
+  .nav-open .nav-menu-backdrop,
+  .nav-open .nav-menu {
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .nav-open .nav-menu-backdrop { opacity: 1; }
+  .nav-open .nav-menu { clip-path: inset(0 0 -8px 0); }
+
+  .nav-menu-links {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-menu-links a,
+  .nav-menu .nav-menu-cta {
+    opacity: 0;
+    translate: 0 -10px;
+    transition: opacity 0.3s ease, translate 0.4s var(--ease-out), background-color 0.2s ease;
+  }
+
+  .nav-menu-links a {
+    display: block;
+    padding: 14px 18px;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--heading);
+  }
+
+  .nav-menu-links a:hover {
+    background: var(--tint-violet);
+  }
+
+  .nav-menu-links a[aria-current="true"] {
+    background: var(--tint-lilac);
+    border-color: var(--graphite);
+    box-shadow: 0 2px 0 var(--graphite);
+    color: var(--accent);
+  }
+
+  .nav-menu-links a:focus-visible,
+  .nav-menu-cta:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .nav-menu-cta {
+    gap: 10px;
+    min-height: 56px;
+    padding: 14px 20px;
+    border-radius: 14px;
+    font-size: 1.05rem;
+  }
+
+  .nav-menu-cta .ic {
+    width: 20px;
+    height: 20px;
+  }
+
+  [data-theme="studio"] .nav-menu-cta {
+    background: var(--brand-red);
+    color: #fff;
+  }
+
+  .nav-open .nav-menu-links a,
+  .nav-open .nav-menu-cta {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  .nav-open .nav-menu-links li:nth-child(1) a { transition-delay: 0.08s; }
+  .nav-open .nav-menu-links li:nth-child(2) a { transition-delay: 0.12s; }
+  .nav-open .nav-menu-links li:nth-child(3) a { transition-delay: 0.16s; }
+  .nav-open .nav-menu-links li:nth-child(4) a { transition-delay: 0.2s; }
+  .nav-open .nav-menu-links li:nth-child(5) a { transition-delay: 0.24s; }
+  .nav-open .nav-menu-links li:nth-child(6) a { transition-delay: 0.28s; }
+  .nav-open .nav-menu .nav-menu-cta { transition-delay: 0.34s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-toggle,
+  .nav-toggle-bar,
+  .nav-menu,
+  .nav-menu-backdrop,
+  .nav-menu-links a,
+  .nav-menu-cta { transition: none !important; }
+}
+
+/* Wide screens: with no buttons on the right, the links sit centred in the bar */
+@media (min-width: 1101px) {
+  .nav-container {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto 1fr;
+  }
+  .nav-container .brand-logo { justify-self: start; }
+}
+
+/* A larger mark and name in the top bar */
+.navbar .brand-logo {
+  gap: 14px;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.navbar .brand-logo img {
+  width: 52px;
+  height: 52px;
+}
+
+@media (max-width: 768px) {
+  .navbar .brand-logo { gap: 10px; font-size: 1.4rem; }
+  .navbar .brand-logo img { width: 42px; height: 42px; }
+}
+
+/* ==========================================================================
+   Hero: how you start, as three inked steps joined by arrows, the last one
+   (your tailored roadmap) in the lilac of the current-section pill
+   ========================================================================== */
+.hero-flow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 34px;
+  margin: 34px auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-flow li {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 8px;
+  border: 2px solid var(--graphite);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 2px 2px 0 var(--graphite);
+  font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+  font-weight: 600;
+  color: var(--heading);
+  white-space: nowrap;
+  opacity: 0;
+  animation: flow-in 0.6s var(--ease-out) forwards;
+}
+
+.hero-flow li:nth-child(1) { animation-delay: 0.25s; }
+.hero-flow li:nth-child(2) { animation-delay: 0.45s; }
+.hero-flow li:nth-child(3) { animation-delay: 0.65s; }
+
+/* the arrow from one step to the next */
+.hero-flow li + li::before {
+  content: '';
+  position: absolute;
+  right: calc(100% + 9px);
+  top: 50%;
+  width: 18px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--graphite);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M1 6h15M11 1.5 16 6l-5 4.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 12'%3E%3Cpath d='M1 6h15M11 1.5 16 6l-5 4.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+.hf-num {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--graphite);
+  border-radius: 50%;
+  background: var(--silk);
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-flow .hf-goal {
+  background: var(--tint-lilac);
+  color: var(--accent);
+}
+
+.hero-flow .hf-goal .hf-num {
+  background: var(--accent);
+  color: var(--on-action, #fff);
+}
+
+/* under the steps, the quieter detail */
+.hero-flow + .hero-subtitle {
+  margin-top: 22px;
+}
+
+[data-theme="studio"] .hero-flow + .hero-subtitle {
+  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+}
+
+@keyframes flow-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* narrow screens: the steps stack, the arrows turn downward */
+@media (max-width: 640px) {
+  .hero-flow {
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 22px;
+  }
+  .hero-flow li { white-space: normal; padding: 5px 14px 5px 5px; font-size: 0.9rem; }
+  .hf-num { width: 24px; height: 24px; }
+  .hero-flow + .hero-subtitle { margin-top: 16px; font-size: 0.92rem !important; line-height: 1.55; }
+  .hero .scroll-cue { margin-top: 36px; }
+  .hero-flow li + li::before {
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: calc(100% + 2px);
+    margin: 0 0 0 -6px;
+    width: 12px;
+    height: 12px;
+    transform: rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-flow li { animation: none; opacity: 1; }
 }

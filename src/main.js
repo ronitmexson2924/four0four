@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AmbientBackground } from './components/AmbientBackground.js';
 import { JourneyOverlay } from './components/JourneyOverlay.js';
-import { BEATS, BEATS_START, BEAT_LENGTH, HERO_FADE, beatRange, screenSrc } from './journey.js';
+import { BEATS, BEATS_START, HERO_FADE, screenSrc } from './journey.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,7 +31,9 @@ document.querySelectorAll('.founder').forEach((card) => {
   close.addEventListener('click', () => turn(false));
 });
 
+setupNavMenu();
 revealOnScroll();
+highlightNavSection();
 
 if (reducedMotion) {
   startStaticJourney();
@@ -92,11 +94,19 @@ async function startScrollJourney() {
   };
   syncNavbar(window.scrollY);
   lenis.on('scroll', ({ scroll }) => syncNavbar(scroll));
+  // The open menu holds the page still
+  document.addEventListener('navmenu', (event) => (event.detail.open ? lenis.stop() : lenis.start()));
 
   // In-page links scroll smoothly through Lenis
   document.querySelectorAll('a[href^="#"]:not([data-beat])').forEach((link) => {
     link.addEventListener('click', (event) => {
-      const target = document.querySelector(link.getAttribute('href'));
+      const href = link.getAttribute('href');
+      if (href === '#top') {
+        event.preventDefault();
+        lenis.scrollTo(0, { duration: 2 });
+        return;
+      }
+      const target = document.querySelector(href);
       if (!target) return;
       event.preventDefault();
       lenis.scrollTo(target, { duration: 2, offset: target === anchor ? 0 : -72 });
@@ -105,22 +115,35 @@ async function startScrollJourney() {
 
   const stackedLayout = window.matchMedia('(max-width: 768px), (max-aspect-ratio: 1/1)'); // same as style.css
 
-  // The hero line: drops from the navbar's right end through four stops (the
-  // parts of the journey below), turns in beneath the copy and drops into the
-  // scroll cue, then carries on off the bottom of the screen into the laptop
-  // waiting below. Drawcord themes draw it as the gold cord; the SkillMantle
-  // themes draw it as an ink roadmap line with labelled stops.
+  // The hero line: drops from the navbar's right end past four code files (one
+  // for each language you can learn), turns in beneath the copy and drops into
+  // the scroll cue, then carries on off the bottom of the screen into the
+  // laptop waiting below. Drawcord themes draw it as the gold cord; the
+  // SkillMantle themes draw it as an ink roadmap line.
   const heroCord = document.getElementById('heroCord');
   const heroSteps = document.getElementById('heroSteps');
-  const nodes = Array.from(heroCord.querySelectorAll('.road-node'));
-  const stepLinks = Array.from(heroSteps.querySelectorAll('li'));
+  const tags = Array.from(heroSteps.querySelectorAll('li'));
+  // the rendered lines of the headline and subtitle, which the files must clear
+  const copyLines = () => ['.hero-title', '.hero-flow', '.hero-subtitle'].flatMap((sel) => {
+    const walker = document.createTreeWalker(document.querySelector(sel), NodeFilter.SHOW_TEXT);
+    const rects = [];
+    const range = document.createRange();
+    while (walker.nextNode()) {
+      range.selectNodeContents(walker.currentNode);
+      rects.push(...range.getClientRects());
+    }
+    return rects;
+  });
   const layoutHeroCord = () => {
     const s = stage.getBoundingClientRect();
     const cue = document.querySelector('.scroll-cue-cord').getBoundingClientRect();
     const label = document.querySelector('.cue-label').getBoundingClientRect();
     const copy = document.querySelector('.hero-subtitle').getBoundingClientRect();
     const stacked = stackedLayout.matches;
-    const x = stacked ? s.width - 16 : s.width - 56; // the drop, in the right margin clear of the edge
+    // on narrow phones the line keeps to the edge and carries no files
+    const narrow = s.width < 640;
+    heroSteps.classList.toggle('short', stacked);
+    const x = narrow ? s.width - 16 : stacked ? s.width - 52 : s.width - 76;
     const sy = navbar.getBoundingClientRect().bottom - s.top;
     const ex = cue.left + cue.width / 2 - s.left;
     const ey = cue.top - s.top;
@@ -137,43 +160,20 @@ async function startScrollJourney() {
     heroCord.querySelectorAll('.rope-base, .rope-twist, .road-line').forEach((path) => path.setAttribute('d', d));
     heroCord.querySelectorAll('.rope-tail, .road-tail').forEach((path) => path.setAttribute('d', tail));
 
-    // four stops spaced down the drop, each label sitting just left of its node
-    const top = sy + 44;
-    const gap = (turn - 24 - top) / (nodes.length - 1);
-    nodes.forEach((node, i) => {
-      const y = top + gap * i;
-      node.setAttribute('cx', x);
-      node.setAttribute('cy', y);
-      stepLinks[i].style.left = `${x - 20}px`;
-      stepLinks[i].style.top = `${y}px`;
+    // four files spaced down the drop, the line running through each
+    const top = sy + 48;
+    const gap = (turn - 30 - top) / (tags.length - 1);
+    tags.forEach((tag, i) => {
+      tag.style.left = `${x}px`;
+      tag.style.top = `${top + gap * i}px`;
     });
-    // labels only where they clear the copy; otherwise the nodes stand alone
-    heroSteps.classList.remove('compact');
-    // (measured on the rendered lines of text, not their full-width boxes)
-    const lines = ['.hero-title', '.hero-subtitle'].flatMap((sel) => {
-      const walker = document.createTreeWalker(document.querySelector(sel), NodeFilter.SHOW_TEXT);
-      const rects = [];
-      const range = document.createRange();
-      while (walker.nextNode()) {
-        range.selectNodeContents(walker.currentNode);
-        rects.push(...range.getClientRects());
-      }
-      return rects;
-    });
-    const clashes = (a) => lines.some((b) => a.left < b.right + 24 && a.right > b.left - 24 && a.top < b.bottom + 12 && a.bottom > b.top - 12);
-    const tooTight = stacked || stepLinks.some((li) => clashes(li.getBoundingClientRect()));
-    heroSteps.classList.toggle('compact', tooTight);
+    // shown only where every file clears the copy
+    heroSteps.classList.remove('hidden');
+    const lines = copyLines();
+    const clashes = (a) => lines.some((b) => a.left < b.right + 16 && a.right > b.left - 16 && a.top < b.bottom + 10 && a.bottom > b.top - 10);
+    heroSteps.classList.toggle('hidden', narrow || tags.some((tag) => clashes(tag.getBoundingClientRect())));
   };
 
-  // A stop jumps to its part of the journey
-  heroSteps.querySelectorAll('a[data-beat]').forEach((link) => {
-    link.addEventListener('click', (event) => {
-      event.preventDefault();
-      const [start] = beatRange(Number(link.dataset.beat));
-      const p = start + BEAT_LENGTH * 0.35;
-      lenis.scrollTo(track.offsetTop + (track.offsetHeight - window.innerHeight) * p, { duration: 2.4 });
-    });
-  });
   layoutHeroCord();
   window.addEventListener('resize', layoutHeroCord);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutHeroCord);
@@ -248,7 +248,8 @@ function revealOnScroll() {
   const groups = [
     ['.journey-track ~ .section .section-head'],
     ['.adapt-grid > *', '.works-grid > *', '.stat-row > *', '.who-grid > *',
-      '.founder-grid > *', '.plans > .plan', '.faq-list > *', '.footer-grid > *'],
+      '.founder-grid > *', '.plans > .plan', '.faq-list > *', '.footer-grid > *',
+      '.next-stop', '.step-cta', '.section-cta .cta-card', '.start-road > li'],
   ];
   const items = [];
   groups.flat().forEach((sel) => {
@@ -271,4 +272,63 @@ function revealOnScroll() {
     });
   }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
   items.forEach((el) => io.observe(el));
+}
+
+/**
+ * The navbar pill follows the reader: Home while the hero and laptop are on
+ * screen, then whichever section crosses the upper third of the viewport.
+ */
+function highlightNavSection() {
+  const links = [...document.querySelectorAll('.nav-links a, .nav-menu-links a')];
+  const hrefs = [...new Set(links.map((link) => link.getAttribute('href')))];
+  const targets = hrefs.map((href) => (href === '#top' ? null : document.querySelector(href)));
+  let current = null;
+  const update = () => {
+    const line = window.innerHeight * 0.35;
+    let active = hrefs[0];
+    targets.forEach((el, i) => {
+      if (el && el.getBoundingClientRect().top <= line) active = hrefs[i];
+    });
+    if (active === current) return;
+    current = active;
+    links.forEach((link) => {
+      if (link.getAttribute('href') === active) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  update();
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+}
+
+/**
+ * On narrow screens the three-bar button opens the menu below the bar. It
+ * closes on a link, the backdrop, Escape, or when the screen widens again.
+ */
+function setupNavMenu() {
+  const toggle = document.getElementById('navToggle');
+  const menu = document.getElementById('navMenu');
+  const backdrop = document.getElementById('navBackdrop');
+  const root = document.documentElement;
+  const wide = window.matchMedia('(min-width: 1101px)'); // same as style.css
+
+  const setOpen = (open, { returnFocus = false } = {}) => {
+    if (open === root.classList.contains('nav-open')) return;
+    root.classList.toggle('nav-open', open);
+    menu.inert = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.dispatchEvent(new CustomEvent('navmenu', { detail: { open } }));
+    if (open) menu.querySelector('a').focus({ preventScroll: true });
+    else if (returnFocus) toggle.focus({ preventScroll: true });
+  };
+
+  toggle.addEventListener('click', () => setOpen(!root.classList.contains('nav-open')));
+  backdrop.addEventListener('click', () => setOpen(false));
+  // Registered before the in-page scroll handlers, so the page is free to move
+  menu.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setOpen(false, { returnFocus: true });
+  });
+  wide.addEventListener('change', (event) => { if (event.matches) setOpen(false); });
 }

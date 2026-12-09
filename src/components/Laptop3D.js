@@ -404,15 +404,16 @@ export class Laptop3D {
     lidMesh.castShadow = true;
     this.lidGroup.add(lidMesh);
 
-    // Tone-on-tone SkillMantle mark on the back of the lid (visible as the closed laptop rises)
+    // The SkillMantle mark printed in black ink on the back of the lid (visible
+    // as the closed laptop rises); matte, so it stays black under the lights
     const mark = new THREE.Mesh(
       new THREE.PlaneGeometry(0.5, 0.5),
-      new THREE.MeshPhysicalMaterial({
+      new THREE.MeshStandardMaterial({
         map: createLidMarkTexture(),
         transparent: true,
-        metalness: 0.95,
-        roughness: 0.18,
-        envMapIntensity: 1.3
+        metalness: 0,
+        roughness: 0.7,
+        envMapIntensity: 0.15
       })
     );
     mark.rotation.x = -Math.PI / 2;

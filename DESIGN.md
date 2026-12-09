@@ -80,9 +80,9 @@ typography:
     fontWeight: 500
   brand:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "1.08rem"
-    fontWeight: 600
-    letterSpacing: "-0.01em"
+    fontSize: "1.7rem"
+    fontWeight: 700
+    letterSpacing: "-0.02em"
   lead-hero:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
     fontSize: "clamp(1.02rem, 1.35vw, 1.22rem)"
@@ -105,7 +105,7 @@ typography:
   nav:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
     fontSize: "0.92rem"
-    fontWeight: 500
+    fontWeight: 600
   button:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
     fontSize: "0.92rem"
@@ -124,9 +124,9 @@ typography:
     fontSize: "0.74rem"
     fontWeight: 600
     letterSpacing: "0.1em"
-  step:
-    fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "0.82rem"
+  file-tag:
+    fontFamily: "ui-monospace, 'SF Mono', Menlo, Consolas, monospace"
+    fontSize: "0.8rem"
     fontWeight: 600
   numeral:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
@@ -210,9 +210,9 @@ components:
     rounded: "{rounded.card}"
     padding: "52px 44px 48px"
   nav-link:
-    textColor: "{colors.text}"
+    textColor: "{colors.ink}"
     typography: "{typography.nav}"
-    padding: "10px 14px"
+    padding: "8px 16px"
   footer:
     backgroundColor: "{colors.night}"
     textColor: "{colors.night-muted}"
@@ -225,9 +225,9 @@ components:
 
 **Creative North Star: "The Inked Roadmap"**
 
-The page is a cream study desk drawn in the same hand as the SkillMantle logo: everything that matters is outlined in ink and sits on a small, hard offset shadow, like the logo's yellow tile sitting on its black block. Across that desk runs one roadmap line. On the first screen it drops down the right margin through four labelled stops (the four steps of using SkillMantle, from a red start to a yellow checkpoint), turns in beneath the headline, enters the scroll cue and carries on as a travelling dashed line into a closed yellow laptop peeking up over the bottom edge. Scrolling opens that laptop and plays the learner's journey on it, like a website being read, not a video with a scrubber.
+The page is a cream study desk drawn in the same hand as the SkillMantle logo: everything that matters is outlined in ink and sits on a small, hard offset shadow, like the logo's yellow tile sitting on its black block. Across that desk runs one roadmap line. On the first screen it drops down the right margin past four code-file tags (main.py, Main.java, main.cpp, app.js: the four languages you can learn), turns in beneath the headline, enters the scroll cue and carries on as a travelling dashed line into a closed yellow laptop peeking up over the bottom edge. Scrolling opens that laptop and plays the learner's journey on it, like a website being read, not a video with a scrubber.
 
-The mood is friendly, confident and studious, matching skillmantle.com. Headlines are bold Inter, tightly tracked, with the key phrase in violet. Body text is plain slate Inter on cream. Density is calm: 144px between bands, one idea per band, white cards that read as paper on the desk. Motion is short and purposeful on an expo-out curve: the line draws itself in, nodes pop in, the laptop floats and rises. Nothing bounces.
+The mood is friendly, confident and studious, matching skillmantle.com. Headlines are bold Inter, tightly tracked, with the key phrase in violet. Body text is plain slate Inter on cream. Density is calm: 144px between bands, one idea per band, white cards that read as paper on the desk. Motion is short and purposeful on an expo-out curve: the line draws itself in, the file tags pop on, the laptop floats and rises, and each section's heading and cards rise into place as they reach the screen. Nothing bounces.
 
 The page offers alternate themes on its theme page; this document describes the default. The other themes keep the same content and structure and swap tokens under `[data-theme]` in `src/style.css` (Lilac shares this structure; Black Silk, Linen, Indigo and Espresso use the drawcord structure).
 
@@ -235,9 +235,10 @@ The page offers alternate themes on its theme page; this document describes the 
 - Warm cream ground (#F6F3EC) with soft peach light on the stage, never stark white or grey.
 - Ink outlines (2px) with a hard 3px offset shadow on every card, button and panel: the logo's own construction.
 - Bold, tightly tracked Inter; violet for the one emphasised phrase.
-- One ink roadmap line with a red start node and a yellow checkpoint, leading the eye down to the laptop.
+- One ink roadmap line threaded with four tinted code-file tags, leading the eye down to the laptop.
+- One action, one name, one colour: every "Start Learning Free" is the red button, and the page leads to it rather than opening with it.
 - A matte citrus-yellow laptop with soft, pillowy edges and an even black screen border.
-- Brand colours with fixed jobs: purple to act, red in the navbar, yellow for Pro, green for checks.
+- Brand colours with fixed jobs: purple to act, red to start learning free, yellow for Pro, green for checks.
 
 ## Colors
 
@@ -248,7 +249,7 @@ A warm paper palette inked in near-black, with the brand's violet, red and yello
 - **Action Purple** (`purple`): the primary button fill. **Purple Hover** (`purple-hover`) and **Purple Pressed** (`purple-pressed`) are its hover and held states. **Action White** (`on-action`): labels on purple and red.
 
 ### Secondary
-- **Signal Red** (`brand-red`): the navbar's Start button and the roadmap line's start node. Hover deepens to `brand-red-hover`.
+- **Signal Red** (`brand-red`): every Start Learning Free button (under How it works, in the closing panel and in the mobile menu) and the "you start here" node of the closing roadmap. Hover deepens to `brand-red-hover`.
 - **Checkpoint Yellow** (`brand-yellow`): the Pro plan's button, the roadmap's checkpoint node and the footer's column headings. Hover deepens to `brand-yellow-hover`.
 - **Check Green** (`check-green`): the check marks in plan features and under the closing call to action.
 
@@ -273,12 +274,13 @@ A warm paper palette inked in near-black, with the brand's violet, red and yello
 ### Named Rules
 **The One Phrase Rule.** Violet emphasises one phrase per headline at most ("Tailored for You.", "SkillMantle", "actually learn", "founders", "AI superpower"), as on skillmantle.com. It is never a fill.
 
-**The Colour Has A Job Rule.** Purple is the primary action, red is the navbar action and the roadmap's start, yellow is Pro and the checkpoint, green is a check. A brand colour never appears as decoration without its job.
+**The Colour Has A Job Rule.** Purple is the primary action, red is Start Learning Free and the reader's first step, yellow is Pro, green is a check. A brand colour never appears as decoration without its job.
 
 ## Typography
 
 **Display Font:** Inter (with ui-sans-serif, system-ui, -apple-system, sans-serif)
 **Body Font:** Inter
+**Code Font:** the system monospace (ui-monospace, SF Mono, Menlo, Consolas), only for the hero's code-file tags.
 
 **Character:** One family, split by weight: bold and tightly tracked for anything you should read first, regular and roomy for instruction. It is the voice of skillmantle.com, direct and encouraging.
 
@@ -286,11 +288,11 @@ A warm paper palette inked in near-black, with the brand's violet, red and yello
 - **Display** (`display`, 700, fluid to 4.6rem, 1.1, -0.035em): the hero headline only, the second line in violet.
 - **Headline** (`headline`, 700, fluid to 3rem, 1.1, -0.025em): section titles. Journey captions use `headline-sm`; the closing call to action uses `headline-lg`.
 - **Title** (`title`, 700, 1.12rem, -0.01em): card and plan titles. **Row title** (`title-row`, 500): FAQ questions, in Ink.
-- **Brand** (`brand`, 600, -0.01em): the wordmark beside the logo.
+- **Brand** (`brand`, 700, 1.7rem, -0.02em; 1.4rem on phones): the wordmark beside the 52px logo (42px on phones).
 - **Lead** (`lead-hero`, 500, fluid, 1.7): the hero description. `lead` sets section intros, held to 62ch.
 - **Body** (`body`, 400, 1rem, 1.65): reading text, `text-wrap: pretty`; FAQ answers hold to 64ch. Footer links use `body-sm`.
-- **Nav** (`nav`, 500, 0.92rem): navbar section links. **Button** (`button`, 600, 0.92rem, sentence case). **Chip** (`chip`, 600, 0.86rem): founder links and pill buttons.
-- **Labels** (600, uppercase): `label-head` (footer column heads, 0.08em), `label-cue` (scroll cue, 0.1em). **Step** (`step`, 600, 0.82rem): the hero stop labels.
+- **Nav** (`nav`, 600, 0.92rem, Ink): navbar section links; 1.05rem in the mobile menu. **Button** (`button`, 600, 0.92rem, sentence case). **Chip** (`chip`, 600, 0.86rem): founder links and pill buttons.
+- **Labels** (600, uppercase): `label-head` (footer column heads, 0.08em), `label-cue` (scroll cue, 0.1em). **File tag** (`file-tag`, system monospace, 600, 0.8rem): the hero's code-file tags. **Next** (600): the "Next" hand-off links, with an uppercase 0.75rem pill label.
 - **Numeral** (`numeral`, 700, 3.4rem, -0.03em, tabular): plan prices.
 
 ### Named Rules
@@ -302,28 +304,28 @@ A warm paper palette inked in near-black, with the brand's violet, red and yello
 
 A single centred column of full-bleed bands. Content sits in a 1160px container with 32px side padding (22px at 768px and below). Bands pad 144px top and bottom (96px on phones); each opens with a 2px ink rule drawn inside the content width, not edge to edge.
 
-The first band is a pinned 100vh stage inside a tall scroll track. On the first screen it holds only the brand in the navbar (Log In and the Start button fade in once the journey begins), the centred headline and description, the scroll cue, the roadmap line, and the closed laptop peeking over the bottom edge. As the visitor scrolls, the copy fades, the laptop rises and opens, and captions sit in a 380px column on the right. There is deliberately no progress bar or step counter: the journey reads as a page, not a video.
+The first band is a pinned 100vh stage inside a tall scroll track. On the first screen it holds the navbar (brand and section links, no buttons), the centred headline and description, the scroll cue, the roadmap line, and the closed laptop peeking over the bottom edge. As the visitor scrolls, the copy fades, the laptop rises and opens, and captions sit in a 380px column on the right. There is deliberately no progress bar or step counter: the journey reads as a page, not a video.
 
-On phones and any portrait screen (max-width 768px or aspect ratio at most 1/1) captions move under the laptop, the roadmap line runs down the right margin 16px in (its stop labels hidden; nodes only) before turning in beneath the copy, the hero copy narrows to leave it room, and the laptop is framed head-on.
+On phones and any portrait screen (max-width 768px or aspect ratio at most 1/1) captions move under the laptop, the roadmap line runs down the right margin (52px in, its file tags shortened to .py, .java, .cpp, .js; on screens under 640px wide 16px in with no tags) before turning in beneath the copy, the hero copy narrows to leave it room, and the laptop is framed head-on.
 
-Below the stage the sections follow skillmantle.com: How it adapts (five tiles on a three-column grid, the first spanning two), How it works (four numbered steps, two by two), Who it's for (three stat cards above three audience cards), Meet our founders (three cards that turn over), Pricing (two cards at 5fr / 7fr, 1040px max, centred) and the FAQ (4fr / 7fr), then the footer. Section heads are centred (940px max) except the FAQ's. All grids use a 24px gap (28px for founders). At 900px every grid collapses to one column (founders at 420px, centred) and pricing stacks at 560px. Breakpoints: 1080px (nav links hide), 900px, 768px, portrait, 370px (Log In hides). The stacked-layout query is duplicated in the scripts that route the roadmap line and frame the laptop; change all three together.
+Below the stage the sections follow skillmantle.com: How it adapts (five tiles on a three-column grid, the first spanning two), How it works (four numbered steps, two by two), Who it's for (three stat cards above three audience cards), Meet our founders (three cards that turn over), Pricing (two cards at 5fr / 7fr, 1040px max, centred), the FAQ (4fr / 7fr) and the closing panel ("Your roadmap starts with step 01", 820px max), then the footer. Sections hand the reader on with a centred "Next" link (How it adapts, Who it's for, Founders), and How it works ends in the first Start Learning Free button, joined to the steps by a 48px Ink line. Section heads are centred (940px max) except the FAQ's. All grids use a 24px gap (28px for founders). At 900px every grid collapses to one column (founders at 420px, centred) and pricing stacks at 560px. Breakpoints: 1100px (nav links fold into the menu), 900px, 768px, 640px (no file tags), portrait. The stacked-layout query is duplicated in the scripts that route the roadmap line and frame the laptop; change all three together.
 
 ## Elevation & Depth
 
-Depth comes from ink, not blur. Inked objects (cards, tiles, buttons, pills, the scroll cue) sit on a hard offset shadow in Ink Shadow, the same construction as the logo tile; the page ground itself stays flat. The 3D laptop is the one soft object: a matte painted body under soft studio light, resting on round feet with a blurred contact shadow, on a stage lit by a faint peach pool and a soft vignette.
+Depth comes from ink, not blur. Inked objects (cards, tiles, buttons, pills, file tags, the menu button, the scroll cue) sit on a hard offset shadow in Ink Shadow, the same construction as the logo tile; the page ground itself stays flat. The 3D laptop is the one soft object: a matte painted body under soft studio light, resting on round feet with a blurred contact shadow, on a stage lit by a faint peach pool and a soft vignette.
 
 ### Shadow Vocabulary
 - **Ink offset** (`box-shadow: 3px 3px 0 #07080B`): every card, tile, button and plan at rest.
 - **Ink lift** (`box-shadow: 4px 4px 0 #07080B` with `translate(-1px, -1px)`): a button on hover.
 - **Ink press** (`box-shadow: 1px 1px 0 #07080B` with `translate(2px, 2px)`): a button held down.
-- **Ink small** (`box-shadow: 2px 2px 0 #07080B`): the scroll cue's mouse, icon tiles, hero stop labels and small pills.
+- **Ink small** (`box-shadow: 2px 2px 0 #07080B`): the scroll cue's mouse, icon tiles, the hero's file tags, the current-section pill and small pills.
 
 ### Named Rules
 **The Inked Object Rule.** If it has an ink outline, it sits on the hard offset; if it has none, it casts nothing. Never a soft or coloured glow on an inked object.
 
 ## Shapes
 
-Inked, rounded rectangles. Outlines are 2px Ink. Corners step up with size: 12px on buttons, icon tiles and founder photos, 16px on cards and plans, full pills on small buttons, links and badges. Lines are 2px Ink rules between bands and a 3px Ink roadmap line with round caps; the only circles are the roadmap's 8-9px-radius nodes and the stops' numbered discs.
+Inked, rounded rectangles. Outlines are 2px Ink. Corners step up with size: 12px on buttons, icon tiles and founder photos, 16px on cards and plans, full pills on small buttons, links and badges. Lines are 2px Ink rules between bands and a 3px Ink roadmap line with round caps; the circles are the closing roadmap's 36px numbered nodes and the "Next" arrows. The hero's file tags use 8px corners, like editor tabs.
 
 The laptop follows the reference recording: a slim slab with soft, pillowy edges (a generous bevel) and 0.2-unit plan corners, a thin lid, round feet, and a display set in an even black border with rounded corners, no notch, and a slightly deeper chin.
 
@@ -332,10 +334,10 @@ The laptop follows the reference recording: a slim slab with soft, pillowy edges
 ### Buttons
 - **Shape:** 12px corners, 2px Ink outline, 42px minimum height (54px large), sentence-case 0.92rem 600 labels.
 - **Primary:** Action Purple with Action White label on the ink offset. Hover: Purple Hover, lifted 1px with the 4px offset. Held: Purple Pressed, pressed 2px in with a 1px offset.
-- **Navbar Start:** the same shape in Signal Red; it appears only after the first screen.
+- **Start Learning Free:** the same shape in Signal Red with a white label, large (54px) under How it works and in the closing panel, full-width with a sparkle icon in the mobile menu. It is the page's one sign-up action and never sits in the top bar.
 - **Pro:** the same shape in Checkpoint Yellow with an Ink label.
 - **Outline:** Paper with Ink label, ink outline and offset; it lifts on hover.
-- **Ghost:** label only (Log In), Slate Text rising to Ink.
+- **Text link:** Log In appears only as an underlined link in the closing panel's note.
 - **Focus:** a solid violet outline offset from the shape.
 
 ### Cards / Containers
@@ -346,7 +348,8 @@ The laptop follows the reference recording: a slim slab with soft, pillowy edges
 - **Internal Padding:** tiles 30px 30px 32px; plans 52px 44px 48px.
 
 ### Navigation
-- A fixed 68px bar on Cream with a 2px Ink rule along its foot. The brand sits left; section links (0.92rem 500, Slate Text) centre, with a 2px Ink underline drawing in on hover. Log In and the red Start button are hidden on the first screen and fade up once the journey begins. Below 1080px the links hide; below 768px the Start button reads "Start free".
+- A fixed 68px bar on Cream with a 2px Ink rule along its foot, following skillmantle.com: the brand left, six section links centred (Home, How it Adapts, How It Works, Who It's For, Founders, Pricing; 600 Ink), and no buttons. The section in view sits in a pill (Lilac tint, 2px Ink outline, 10px corners, a 2px ink drop) with violet text; hovering a link gives it a Violet tint. Home scrolls to the top.
+- Below 1100px the links fold behind a 46px three-bar button (2px Ink, 12px corners, ink offset). It turns into a cross and a Cream panel drops down from the bar (clip reveal, 0.45s expo-out) over a blurred, dimmed page; the six links (same current-section pill) and a full-width red "Start Learning Free" button follow one by one. A link, the backdrop, Escape or widening the window closes it, and the page holds still while it is open.
 
 ### Tiles (How it adapts, How it works, Who it's for)
 - Inked cards (2px Ink, 16px corners, the ink offset) filled with a section tint or Paper, 30px padding. Adapt tiles lead with a 26px line icon in its icon colour; How it works steps lead with a 44px solid icon tile (icon colour, Ink outline, 12px corners, small offset) and carry their number, 01 to 04, in the top right corner. Stat cards centre a bold coloured figure over a muted caption.
@@ -360,13 +363,16 @@ The laptop follows the reference recording: a slim slab with soft, pillowy edges
 ### Footer
 - Night ground with Night Text links and wordmark, Night Muted copy, Checkpoint Yellow uppercase column heads, and a faint light rule above the base line. A "Change theme" link in the Product column opens the theme page.
 
+### Hero Steps
+Under the headline, how you start reads as three inked pills joined by arrows: 1 Pick a language, 2 Take a short assessment, 3 Get a roadmap tailored to you (the goal, in the Lilac tint with violet text and a violet number disc). They rise in one by one; on screens under 640px they stack with downward arrows. A quieter line below names the languages and what the plan covers.
+
 ### The Roadmap Line (signature)
-On the first screen a 3px Ink line draws itself in over 1.8s, down the right margin 56px in from the edge, through four nodes: a red start, two Paper stops and a yellow checkpoint. Beside each node an inked pill label names one step of using SkillMantle (Set your starting point, Get your roadmap, Learn and practise, Adapts as you go), its number in a small disc coloured like the node. The labels arrive one by one as the line draws past, and each is a link that scrolls the journey to that part of the app. Labels appear only where they clear the headline and description; on phones and narrow windows the nodes stand alone.
+On the first screen a 3px Ink line draws itself in over 1.8s, down the right margin 76px in from the edge, through four code-file tags, one per language you can learn: main.py (Lilac), Main.java (Orange), main.cpp (Green) and app.js (Yellow). Each is a small editor tab in the system monospace with a coloured dot, a 2px Ink outline, 8px corners and the small ink offset, centred on the line so the line runs through it. They pop on one by one as the line draws past. They are decorative (hidden from screen readers; the description names the languages). Stacked layouts show only the extension; where any tag would touch the headline or description, and on screens under 640px wide, the line runs clean.
 
 Below the last stop the line turns in beneath the description and drops vertically into the top of the scroll cue's mouse, a 26 x 40px Paper pill with an Ink outline and small offset whose wheel dot rolls down on a loop. Below the cue it continues as a dashed line whose dashes keep travelling downward, ending behind the peeking laptop. The whole group fades with the hero copy. Under reduced motion it appears fully drawn and still.
 
 ### The Laptop
-The closed laptop waits low on the first screen with its lid and logo facing the visitor, cut by the bottom edge and floating gently; it rises and opens as the journey begins. Its body is matte Citrus with Ink keys; screens play inside the even black border, and cut-out cards from the screenshots lift off the display at key beats.
+The closed laptop waits low on the first screen with its lid and logo facing the visitor, cut by the bottom edge and floating gently; it rises and opens as the journey begins. Its body is matte Citrus with Ink keys and the SkillMantle mark (border, S and dot) printed matte black on the lid; screens play inside the even black border, and cut-out cards from the screenshots lift off the display at key beats.
 
 ## Do's and Don'ts
 
@@ -374,12 +380,13 @@ The closed laptop waits low on the first screen with its lid and logo facing the
 - **Do** outline inked objects in 2px Ink and set them on the 3px hard offset (`3px 3px 0 #07080B`).
 - **Do** keep the ground Cream (#F6F3EC) and let cards read as Paper on it.
 - **Do** set headings bold with negative tracking, and put at most one phrase per headline in Roadmap Violet.
-- **Do** give each brand colour its job: purple to act, red for the navbar Start and the roadmap start, yellow for Pro and the checkpoint, green for checks.
-- **Do** lead the first screen down: the roadmap line, its four stops, the travelling dashes and the peeking laptop all point below the fold.
+- **Do** give each brand colour its job: purple to act, red for Start Learning Free, yellow for Pro, green for checks.
+- **Do** lead the first screen down: the roadmap line, its file tags, the travelling dashes and the peeking laptop all point below the fold.
+- **Do** lead the reader to Start Learning Free: hand each section on with a "Next" link, ask first right after the four steps, and end on the closing roadmap with step 01 marked "You start here".
 - **Do** animate on the expo-out curve (cubic-bezier(0.16, 1, 0.3, 1)) and keep the reduced-motion path, where the journey becomes a stacked list and every loop stops.
 
 ### Don't:
-- **Don't** show Log In or the Start button on the first screen; the hero carries only the headline and description.
+- **Don't** put Log In or Start buttons in the top bar; the bar carries the brand and section links (and the menu on narrow screens).
 - **Don't** use soft, blurred or coloured shadows on inked objects, or put the offset on something without an outline.
 - **Don't** set headings in uppercase or light weights; uppercase is for tiny labels only.
 - **Don't** fill panels or text with violet, or use red, yellow or green without their job.
