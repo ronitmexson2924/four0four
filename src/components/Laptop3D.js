@@ -207,20 +207,36 @@ export class Laptop3D {
     //    as the lid opens. A drawn placeholder shows until each screenshot has loaded.
     this.placeholderTexture = createDashboardTexture();
     this.screenTextures = SCREENS.map(() => null);
-    this.maxAnisotropy = 16; // replaced with the GPU's limit once the renderer exists
-    // Load in journey order, one after another, so the first screens arrive first
+    this.screenFailed = new Set();
+    this.screenRequested = new Set();
+    // Load in journey order, one after another, so the first screens arrive
+    // first. A screenshot that fails to load is replaced by the drawn
+    // placeholder (and its card doesn't pop), so the journey never stalls
+    // waiting for it.
     const loader = new THREE.TextureLoader();
-    const loadFrom = (i) => {
+    this.loadScreen = (i, then) => {
       if (i >= SCREENS.length) return;
+      if (this.screenRequested.has(i)) {
+        if (then) then();
+        return;
+      }
+      this.screenRequested.add(i);
+      const settle = (tex) => {
+        this.screenTextures[i] = tex;
+        if (this.shownScreen === i) this.screenMaterial.map = tex;
+        if (then) then();
+      };
       loader.load(SCREENS[i].src, (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace;
         this.prepareScreenTexture(tex);
-        this.screenTextures[i] = tex;
-        if (this.shownScreen === i) this.screenMaterial.map = tex;
-        loadFrom(i + 1);
-      }, undefined, () => loadFrom(i + 1));
+        settle(tex);
+      }, undefined, () => {
+        this.screenFailed.add(i);
+        settle(this.placeholderTexture);
+      });
     };
-    loadFrom(0);
+    const loadInOrder = (i) => this.loadScreen(i, () => loadInOrder(i + 1));
+    loadInOrder(0);
     this.shownScreen = 0;
     this.screenMaterial = new THREE.MeshBasicMaterial({ map: this.placeholderTexture, toneMapped: false });
     this.screenMaterial.color.setScalar(0.008);
@@ -275,7 +291,7 @@ export class Laptop3D {
     this.scene.add(rimLeft);
   }
 
-  /** Swaps the aluminium between space black and silver. */
+  /** Applies a finish (space black, silver, citrus or lilac) from the theme's --laptop-finish. */
   setFinish(name) {
     const f = FINISHES[name] || FINISHES.black;
     this.finish = name in FINISHES ? name : 'black';
@@ -309,10 +325,10 @@ export class Laptop3D {
   }
 
   /**
-   * Builds the laptop after the one in the reference video: a slim slab with
-   * soft, pillowy edges and generous corners in matte painted aluminium, round
-   * feet, a full Mac keyboard, a large trackpad and speaker grilles, and a thin
-   * lid whose display sits inside an even black border with rounded corners.
+   * Builds a MacBook Pro: a flat slab with crisp, lightly eased edges, round
+   * feet, a full Mac keyboard in a black well (the home row spelling the
+   * brand), a large trackpad and speaker grilles, and a thin lid whose display
+   * sits inside an even black border with the notch.
    */
   buildStructurallyIntactLaptop() {
     const width = 3.8;
@@ -655,7 +671,7 @@ export class Laptop3D {
   /** Crops a loaded screenshot texture down to one card's rectangle. */
   cardTextureFor(card) {
     const source = this.screenTextures[card.screenIndex];
-    if (!source) return null;
+    if (!source || this.screenFailed.has(card.screenIndex)) return null;
     const [x, y, w, h] = card.rect;
     const tex = source.clone();
     tex.repeat.set(w / 1600, h / 1000);
@@ -824,6 +840,7 @@ export class Laptop3D {
     this.shownScreen = this.screenIndexFor(progress);
     this.fadingTo = -1;
     this.screenMaterial.map = this.screenTextures[this.shownScreen] || this.placeholderTexture;
+    this.loadScreen(this.shownScreen); // this one first, ahead of the queue
   }
 
   /**

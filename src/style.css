@@ -230,8 +230,8 @@
   --ic-amber: #D97706;
   --ic-orange: #C2410C;
   --ic-teal: #0F5E4F;
-  --laptop-color: #F6D860;
-  --laptop-keys: #2B2A33;
+  --laptop-color: #2A2B2E; /* the space black MacBook */
+  --laptop-keys: linear-gradient(90deg, #0A0A0B 0 30%, #FDF403 30% 70%, #0A0A0B 70%); /* with its SkillMantle keys */
   --silk: #F6F3EC;
   --silk-raised: #F1EDE4;
   --silk-deep: #ECE7DC;
@@ -3310,4 +3310,34 @@ summary:focus-visible {
   [data-theme="studio"] .hero-lead + .hero-subtitle { margin-top: 0.7em; line-height: 1.55; }
   .hero .scroll-cue { margin-top: 64px; }
   .hero { top: calc(50% - 6vh); }
+}
+
+/* Narrow phones: the roadmap line keeps to the very edge there, so the copy
+   can use more of the width and the headline needs fewer lines */
+@media (max-width: 400px) {
+  .hero { width: calc(100vw - 44px); }
+  [data-family="studio"] .hero-title { font-size: clamp(2rem, 10.4vw, 2.6rem); }
+}
+
+/* Short landscape screens (a phone on its side): tighter type and spacing so
+   the whole hero fits between the navbar and the laptop */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hero { top: calc(50% + var(--nav-h) / 2); }
+  [data-family="studio"] .hero-title { font-size: clamp(1.7rem, 8.5vh, 2.6rem); }
+  .hero-lead { margin-top: 0.55em; font-size: clamp(0.95rem, 4.2vh, 1.15rem); }
+  .hero-lead + .hero-subtitle,
+  [data-theme="studio"] .hero-lead + .hero-subtitle { margin-top: 0.5em; font-size: 0.85rem; line-height: 1.45; }
+  .hero .scroll-cue { margin-top: 30px; }
+}
+
+/* The theme page's navbar keeps one action, at the right end of the bar (the
+   landing page's bar has none) */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (min-width: 1101px) {
+  .nav-container .nav-actions { grid-column: 3; justify-self: end; }
 }

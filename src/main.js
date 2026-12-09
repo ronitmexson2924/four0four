@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AmbientBackground } from './components/AmbientBackground.js';
 import { JourneyOverlay } from './components/JourneyOverlay.js';
-import { BEATS, BEATS_START, HERO_FADE, screenSrc, journeySpeedAt } from './journey.js';
+import { BEATS, BEATS_START, screenSrc, journeySpeedAt } from './journey.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -39,10 +39,23 @@ setupNavMenu();
 revealOnScroll();
 highlightNavSection();
 
-if (reducedMotion) {
+if (reducedMotion || !webglAvailable()) {
   startStaticJourney();
 } else {
   startScrollJourney();
+}
+
+/** True when this browser can draw the 3D laptop (WebGL on, not blocked). */
+function webglAvailable() {
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
+    if (!gl) return false;
+    gl.getExtension('WEBGL_lose_context')?.loseContext(); // release the test context
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 /**
@@ -79,6 +92,7 @@ async function startScrollJourney() {
   });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.lagSmoothing(0);
+  let smooth = true; // false once the page has fallen back to native scrolling
 
   // Inside the laptop journey the page may only scroll as fast as the journey
   // can play, so a fast flick still shows every page's clicks and pop-ups.
@@ -110,7 +124,7 @@ async function startScrollJourney() {
   const overlay = new JourneyOverlay();
   overlay.update(0);
 
-  // "How it works" lands at the start of the first beat
+  // #journey (the first beat) is a scroll target inside the pinned track
   const anchor = document.getElementById('journey');
   const placeAnchor = () => {
     anchor.style.top = `${(track.offsetHeight - window.innerHeight) * (BEATS_START + 0.02)}px`;
@@ -118,22 +132,23 @@ async function startScrollJourney() {
   placeAnchor();
   window.addEventListener('resize', placeAnchor);
 
-  // Navbar: transparent over the hero, frosted once the page has moved on. On
-  // the first screen it carries only the brand: Log In and the Start button
-  // arrive once the hero has faded and the journey begins.
-  const heroEnd = () => (track.offsetHeight - window.innerHeight) * HERO_FADE[1];
+  // Navbar: marked once the page has moved on
   const syncNavbar = (scroll) => {
     navbar.classList.toggle('scrolled', scroll > 40);
-    navbar.classList.toggle('at-hero', scroll < heroEnd());
   };
   syncNavbar(window.scrollY);
   lenis.on('scroll', ({ scroll }) => syncNavbar(scroll));
   // The open menu holds the page still
-  document.addEventListener('navmenu', (event) => (event.detail.open ? lenis.stop() : lenis.start()));
+  document.addEventListener('navmenu', (event) => {
+    if (!smooth) return;
+    if (event.detail.open) lenis.stop();
+    else lenis.start();
+  });
 
   // In-page links scroll smoothly through Lenis
   document.querySelectorAll('a[href^="#"]:not([data-beat])').forEach((link) => {
     link.addEventListener('click', (event) => {
+      if (!smooth) return; // native anchor jumps after a fallback
       const href = link.getAttribute('href');
       if (href === '#top') {
         event.preventDefault();
@@ -168,7 +183,15 @@ async function startScrollJourney() {
     }
     return rects;
   });
+  const hero = document.getElementById('heroHeader');
   const layoutHeroCord = () => {
+    // Keep the copy clear of the navbar however short or narrow the screen:
+    // measured without the nudge (and without the scroll drift), then nudged
+    hero.style.setProperty('--hero-nudge', '0px');
+    const clearance = navbar.getBoundingClientRect().bottom + 12;
+    const heroTop = hero.getBoundingClientRect().top + overlay.heroDrift;
+    hero.style.setProperty('--hero-nudge', `${Math.max(0, Math.round(clearance - heroTop))}px`);
+
     const s = stage.getBoundingClientRect();
     const cue = document.querySelector('.scroll-cue-cord').getBoundingClientRect();
     const label = document.querySelector('.cue-label').getBoundingClientRect();
@@ -183,8 +206,9 @@ async function startScrollJourney() {
     const ey = cue.top - s.top;
     // the drop ends level with the bottom of the copy, then the line turns in
     // and comes down into the top of the mouse
-    // (never above the copy's last line, so the curve can't cross the text)
-    const turn = Math.max(sy + 160, Math.min(ey - 40, copy.bottom - s.top + 10));
+    // (just below the copy's last line, so the curve never crosses the text,
+    // but always above the mouse, however little room a short screen leaves)
+    const turn = Math.min(ey - 12, Math.max(sy + 60, copy.bottom - s.top + 10));
     const bend = Math.min(90, (ey - turn) * 0.9);
     const d = `M${x} ${sy} L${x} ${turn} C${x} ${turn + bend} ${ex} ${ey - bend} ${ex} ${ey}`;
     // ...and on below the cue, down into the laptop waiting at the foot of the
@@ -202,22 +226,86 @@ async function startScrollJourney() {
       tag.style.left = `${x}px`;
       tag.style.top = `${top + gap * i}px`;
     });
-    // shown only where every file clears the copy
+    // shown only where every file clears the copy and they have room to breathe
     heroSteps.classList.remove('hidden');
     const lines = copyLines();
     const clashes = (a) => lines.some((b) => a.left < b.right + 16 && a.right > b.left - 16 && a.top < b.bottom + 10 && a.bottom > b.top - 10);
-    heroSteps.classList.toggle('hidden', narrow || tags.some((tag) => clashes(tag.getBoundingClientRect())));
+    const crowded = gap < 36;
+    heroSteps.classList.toggle('hidden', narrow || crowded || tags.some((tag) => clashes(tag.getBoundingClientRect())));
   };
 
   layoutHeroCord();
   window.addEventListener('resize', layoutHeroCord);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutHeroCord);
 
-  // three.js loads as its own chunk so the hero text paints first
-  const { Laptop3D } = await import('./components/Laptop3D.js');
-  const laptopScene = new Laptop3D(document.getElementById('laptopCanvas'));
+  // The journey playhead: where the laptop, captions and hero are drawn. It
+  // follows the scroll with a short, frame-rate independent ease and never
+  // runs faster than the journey can play; if it falls well behind (a
+  // scrollbar drag, a key, a link) it speeds up to catch up.
+  const journey = { target: 0, shown: -1 };
+  const journeyTrigger = ScrollTrigger.create({
+    trigger: track,
+    start: 'top top',
+    end: 'bottom bottom',
+    onUpdate: (self) => { journey.target = self.progress; }
+  });
+  journey.target = journeyTrigger.progress;
 
-  // Themes repaint the stage cloth and swap the laptop between space black and silver
+  // The stage is only drawn while the journey track is on screen
+  let stageInView = true;
+  const stageWatch = new IntersectionObserver(([entry]) => { stageInView = entry.isIntersecting; });
+  stageWatch.observe(track);
+
+  // One loop for everything, after Lenis has moved the page this frame. It
+  // starts before the 3D laptop has loaded, so scrolling never waits on it.
+  let laptopScene = null;
+  const tick = (time, deltaMs) => {
+    lenis.raf(time * 1000);
+    const dt = Math.min(0.05, Math.max(0.001, deltaMs / 1000));
+    if (journey.shown < 0) journey.shown = journey.target;
+    const lag = journey.target - journey.shown;
+    const eased = lag * (1 - Math.exp(-dt * 10));
+    const cap = (journeySpeedAt(journey.shown) * PLAYHEAD_HEADROOM + Math.max(0, Math.abs(lag) - 0.02) * 5) * dt;
+    journey.shown += Math.sign(eased) * Math.min(Math.abs(eased), cap);
+    if (Math.abs(journey.target - journey.shown) < 1e-5) journey.shown = journey.target;
+
+    overlay.update(journey.shown);
+    if (!stageInView) return;
+    ambientBg.setProgress(journey.shown);
+    ambientBg.update(dt);
+    if (laptopScene) {
+      laptopScene.updateScrollProgress(journey.shown);
+      laptopScene.render(dt);
+    }
+  };
+  gsap.ticker.add(tick);
+
+  // three.js loads as its own chunk so the hero text paints first. The brand
+  // lettering on the keys and lid is drawn into canvases, so it waits (briefly)
+  // for the Inter font. If the laptop cannot start, the journey becomes the
+  // plain stacked list the reduced-motion path uses, with native scrolling.
+  const fontReady = Promise.race([
+    document.fonts ? document.fonts.load('700 64px Inter').catch(() => {}) : null,
+    new Promise((resolve) => setTimeout(resolve, 2500))
+  ]);
+  try {
+    const [{ Laptop3D }] = await Promise.all([import('./components/Laptop3D.js'), fontReady]);
+    laptopScene = new Laptop3D(document.getElementById('laptopCanvas'));
+  } catch (error) {
+    console.error('SkillMantle: the 3D laptop could not start; showing the journey as a list.', error);
+    smooth = false;
+    gsap.ticker.remove(tick);
+    stageWatch.disconnect();
+    journeyTrigger.kill();
+    lenis.destroy();
+    ['heroHeader', 'heroCord', 'heroSteps'].forEach((id) => document.getElementById(id)?.removeAttribute('style'));
+    captionList.querySelectorAll('.journey-caption').forEach((li) => li.classList.remove('visible'));
+    startStaticJourney();
+    return;
+  }
+  laptopScene.jumpTo(journey.target);
+
+  // Themes repaint the stage cloth and swap the laptop's finish
   const finishFromTheme = () => getComputedStyle(document.documentElement).getPropertyValue('--laptop-finish').trim();
   laptopScene.setFinish(finishFromTheme());
   window.addEventListener('themechange', () => {
@@ -245,38 +333,6 @@ async function startScrollJourney() {
   measureSafeAreas();
   window.addEventListener('resize', measureSafeAreas);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(measureSafeAreas);
-
-  // The journey playhead: where the laptop, captions and hero are drawn. It
-  // follows the scroll with a short, frame-rate independent ease and never
-  // runs faster than the journey can play; if it falls well behind (a
-  // scrollbar drag, a key, a link) it speeds up to catch up.
-  const journey = { target: 0, shown: -1 };
-  const journeyTrigger = ScrollTrigger.create({
-    trigger: track,
-    start: 'top top',
-    end: 'bottom bottom',
-    onUpdate: (self) => { journey.target = self.progress; }
-  });
-  journey.target = journeyTrigger.progress;
-  laptopScene.jumpTo(journey.target);
-
-  // One loop for everything, after Lenis has moved the page this frame
-  gsap.ticker.add((time, deltaMs) => {
-    lenis.raf(time * 1000);
-    const dt = Math.min(0.05, Math.max(0.001, deltaMs / 1000));
-    if (journey.shown < 0) journey.shown = journey.target;
-    const lag = journey.target - journey.shown;
-    const eased = lag * (1 - Math.exp(-dt * 10));
-    const cap = (journeySpeedAt(journey.shown) * PLAYHEAD_HEADROOM + Math.max(0, Math.abs(lag) - 0.02) * 5) * dt;
-    journey.shown += Math.sign(eased) * Math.min(Math.abs(eased), cap);
-    if (Math.abs(journey.target - journey.shown) < 1e-5) journey.shown = journey.target;
-
-    overlay.update(journey.shown);
-    ambientBg.setProgress(journey.shown);
-    ambientBg.update();
-    laptopScene.updateScrollProgress(journey.shown);
-    laptopScene.render(dt);
-  });
 
   // Dev-only handle for inspecting the scene from the console (stripped from production builds)
   if (import.meta.env.DEV) {
@@ -364,6 +420,8 @@ function setupNavMenu() {
     if (open === root.classList.contains('nav-open')) return;
     root.classList.toggle('nav-open', open);
     menu.inert = !open;
+    // the page behind the open menu can't take focus (Tab stays in the bar and menu)
+    document.querySelectorAll('main, footer').forEach((el) => { el.inert = open; });
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     document.dispatchEvent(new CustomEvent('navmenu', { detail: { open } }));

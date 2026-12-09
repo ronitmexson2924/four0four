@@ -10,13 +10,16 @@ export class JourneyOverlay {
     this.heroCord = document.getElementById('heroCord');
     this.heroSteps = document.getElementById('heroSteps');
     this.captions = Array.from(document.querySelectorAll('.journey-caption[data-beat]'));
+    this.heroDrift = 0;
   }
 
   update(progress) {
     // Hero: fades and drifts up as the laptop starts to rise; unclickable once gone
     const t = Math.min(1, Math.max(0, (progress - HERO_FADE[0]) / (HERO_FADE[1] - HERO_FADE[0])));
     this.hero.style.opacity = (1 - t).toString();
-    this.hero.style.transform = `translate(-50%, calc(-50% - ${t * 48}px))`;
+    // (--hero-nudge, set by main.js, keeps the copy clear of the navbar on short screens)
+    this.heroDrift = t * 48;
+    this.hero.style.transform = `translate(-50%, calc(-50% - ${this.heroDrift}px + var(--hero-nudge, 0px)))`;
     this.hero.style.visibility = t >= 1 ? 'hidden' : 'visible';
     this.heroCord.style.opacity = (1 - t).toString();
     this.heroSteps.style.opacity = (1 - t).toString();

@@ -12,7 +12,7 @@ export const THEMES = [
     family: 'studio',
     group: 'studio',
     name: 'SkillMantle',
-    note: 'Matches skillmantle.com: cream, ink outlines, bold type, and the yellow laptop. The default.'
+    note: 'Matches skillmantle.com: cream, ink outlines, bold type, and a space black MacBook. The default.'
   },
   {
     id: 'lilac',

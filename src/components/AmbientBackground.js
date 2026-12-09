@@ -54,10 +54,11 @@ export class AmbientBackground {
     this.exit = Math.min(1, Math.max(0, (progress - 0.955) / 0.04));
   }
 
-  update() {
+  update(dt = 1 / 60) {
     const { ctx, width: w, height: h } = this;
-    this.time += 1 / 60;
-    this.gather += (this.gatherTarget - this.gather) * 0.06;
+    this.time += dt;
+    // eased toward its target, frame-rate independent (0.06 per frame at 60fps)
+    this.gather += (this.gatherTarget - this.gather) * (1 - Math.pow(0.94, dt * 60));
 
     const t = this.theme;
     const keep = 1 - this.exit;
