@@ -187,12 +187,16 @@ async function startScrollJourney() {
   const layoutHeroCord = () => {
     // Keep the copy clear of the navbar however short or narrow the screen:
     // measured without the nudge (and without the scroll drift), then nudged
+    // Everything is measured relative to the stage, not the window: the stage
+    // is only pinned at the top while the journey is on screen, and this also
+    // runs on a resize or a reload far down the page
     hero.style.setProperty('--hero-nudge', '0px');
-    const clearance = navbar.getBoundingClientRect().bottom + 12;
-    const heroTop = hero.getBoundingClientRect().top + overlay.heroDrift;
+    const s = stage.getBoundingClientRect();
+    const navBottom = navbar.getBoundingClientRect().bottom;
+    const clearance = navBottom + 12;
+    const heroTop = hero.getBoundingClientRect().top - s.top + overlay.heroDrift;
     hero.style.setProperty('--hero-nudge', `${Math.max(0, Math.round(clearance - heroTop))}px`);
 
-    const s = stage.getBoundingClientRect();
     const cue = document.querySelector('.scroll-cue-cord').getBoundingClientRect();
     const label = document.querySelector('.cue-label').getBoundingClientRect();
     const copy = document.querySelector('.hero-subtitle').getBoundingClientRect();
@@ -201,7 +205,7 @@ async function startScrollJourney() {
     const narrow = s.width < 640;
     heroSteps.classList.toggle('short', stacked);
     const x = narrow ? s.width - 16 : stacked ? s.width - 52 : s.width - 76;
-    const sy = navbar.getBoundingClientRect().bottom - s.top;
+    const sy = navBottom;
     const ex = cue.left + cue.width / 2 - s.left;
     const ey = cue.top - s.top;
     // the drop ends level with the bottom of the copy, then the line turns in
