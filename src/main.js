@@ -50,7 +50,7 @@ function startStaticJourney() {
   captionList.querySelectorAll('.journey-caption').forEach((li) => {
     const beat = BEATS[Number(li.dataset.beat)];
     const img = document.createElement('img');
-    img.src = screenSrc(beat.frames[beat.frames.length - 1]);
+    img.src = screenSrc(beat.still || beat.frames[beat.frames.length - 1]);
     img.alt = beat.alt;
     img.width = 1600;
     img.height = 1000;
@@ -124,7 +124,7 @@ async function startScrollJourney() {
   const heroSteps = document.getElementById('heroSteps');
   const tags = Array.from(heroSteps.querySelectorAll('li'));
   // the rendered lines of the headline and subtitle, which the files must clear
-  const copyLines = () => ['.hero-title', '.hero-flow', '.hero-subtitle'].flatMap((sel) => {
+  const copyLines = () => ['.hero-title', '.hero-lead', '.hero-subtitle'].flatMap((sel) => {
     const walker = document.createTreeWalker(document.querySelector(sel), NodeFilter.SHOW_TEXT);
     const rects = [];
     const range = document.createRange();
@@ -149,7 +149,8 @@ async function startScrollJourney() {
     const ey = cue.top - s.top;
     // the drop ends level with the bottom of the copy, then the line turns in
     // and comes down into the top of the mouse
-    const turn = Math.max(sy + 160, Math.min(ey - 70, copy.bottom - s.top));
+    // (never above the copy's last line, so the curve can't cross the text)
+    const turn = Math.max(sy + 160, Math.min(ey - 40, copy.bottom - s.top + 10));
     const bend = Math.min(90, (ey - turn) * 0.9);
     const d = `M${x} ${sy} L${x} ${turn} C${x} ${turn + bend} ${ex} ${ey - bend} ${ex} ${ey}`;
     // ...and on below the cue, down into the laptop waiting at the foot of the

@@ -35,13 +35,14 @@ export const BEATS = [
     cam: [1.1, 1.6, 8.2], look: [0, 1.2, 0]
   },
   {
-    frames: ['beat-04a-building', 'beat-04b-building', 'beat-04c-roadmap'],
-    alt: 'SkillMantle building the roadmap, then the finished 4-week roadmap',
+    frames: ['beat-04a-building', 'beat-04b-building'],
+    alt: 'SkillMantle synthesizing the roadmap from the setup and assessment answers',
     cam: [0, 2.3, 8.8], look: [0, 1.1, 0]
   },
   {
-    frames: ['beat-05-dashboard'],
-    alt: 'Dashboard on arrival: goal, upcoming milestones and learning profile',
+    frames: ['beat-05-dashboard', 'beat-04c-roadmap'],
+    still: 'beat-05-dashboard', // the picture used when motion is reduced
+    alt: 'The dashboard on arrival with the goal and upcoming milestones, then the 4-week roadmap',
     cam: [0, 1.6, 9.4], look: [0, 1.2, 0]
   },
   {
@@ -83,30 +84,66 @@ export function beatIndexAt(progress) {
 }
 
 /**
- * Every screen in order, with the progress where it takes over. A beat with
- * several frames steps through them within its scroll range.
+ * What the cursor clicks on each screen, in order: [x, y] in its 1600x1000
+ * screenshot. The last click is what takes the user to the next screen.
+ * Screens without clicks (the roadmap being synthesized) play on their own.
+ */
+export const CLICKS = {
+  'beat-01-signup': [[1200, 457]],                         // Sign up with Google
+  'beat-02a-setup-goal': [[585, 360], [1305, 956]],         // Landing a first developer job, Next
+  'beat-02b-setup-language': [[585, 406], [1305, 956]],     // Python, Next
+  'beat-02c-setup-schedule': [[1016, 404], [1305, 956]],    // 3-4 days per week, Next
+  'beat-03a-assessment': [[585, 366], [1293, 960]],         // Keep trying on my own, Next Question
+  'beat-03b-assessment': [[734, 624], [1293, 960]],         // 15m, Next Question
+  'beat-05-dashboard': [[97, 366]],                         // Roadmap in the sidebar
+  'beat-04c-roadmap': [[740, 824]],                         // Study topic
+  'beat-06-lesson': [[765, 894], [1318, 256]],              // Next Step, Mark as complete
+  'beat-07a-editor-code': [[1411, 105]],                    // Run Code
+  'beat-07b-editor-passed': [[92, 486]],                    // AI Tutor in the sidebar
+  'beat-08a-tutor-empty': [[766, 412]],                     // Give me a hint...
+  'beat-08b-tutor-hint': [[97, 366]],                       // Roadmap in the sidebar
+  'beat-09a-roadmap-before': [[1252, 487]]                  // Week 1 check
+};
+
+/**
+ * Every screen in order, with the stretch of scroll progress it owns
+ * ([from, to)). A beat's frames share its range equally.
  */
 export const SCREENS = BEATS.flatMap((beat, i) => {
   const [start] = beatRange(i);
+  const n = beat.frames.length;
   return beat.frames.map((name, k) => ({
+    name,
+    beat: i,
     src: screenSrc(name),
-    // frames step through the first 60% of the beat, leaving the rest for the last frame
-    from: i === 0 && k === 0 ? 0 : start + (k / beat.frames.length) * BEAT_LENGTH * 0.6
+    from: i === 0 && k === 0 ? 0 : start + (k / n) * BEAT_LENGTH,
+    to: start + ((k + 1) / n) * BEAT_LENGTH,
+    clicks: CLICKS[name] || []
   }));
 });
 
 /**
+ * Within one screen's stretch (t = 0..1): a card that pops out rises over
+ * POP_UP, holds, and is back in its place by the end of POP_DOWN; the clicks
+ * come after it, the last at CLICK_END, so nothing is lifted when the page
+ * changes.
+ */
+export const POP_UP = [0.1, 0.26];
+export const POP_DOWN = [0.5, 0.64];
+export const CLICK_END = 0.9;
+
+/**
  * UI cards that lift out of the display (the signature moment). Each is cut
- * from one frame's screenshot: rect = [x, y, w, h] in that 1600x1000 image.
- * liftAt = where in its beat (0..1) the card starts to rise; tilt = slight turn (rad);
- * grow = how much larger it gets when lifted (default 0.1).
+ * from its screen's screenshot: rect = [x, y, w, h] in that 1600x1000 image;
+ * tilt = slight turn (rad); grow = how much larger it gets when lifted.
  */
 export const POP_CARDS = [
-  { beat: 3, frame: 'beat-04b-building', rect: [462, 152, 682, 704], liftAt: 0.24, tilt: -0.015, grow: 0.34 },
-  { beat: 3, frame: 'beat-04c-roadmap', rect: [450, 120, 960, 266], liftAt: 0.47, tilt: 0.02 },
-  { beat: 6, frame: 'beat-07b-editor-passed', rect: [876, 756, 708, 174], liftAt: 0.38, tilt: -0.025 },
-  { beat: 7, frame: 'beat-08b-tutor-hint', rect: [610, 168, 660, 352], liftAt: 0.38, tilt: 0.02 },
-  { beat: 8, frame: 'beat-09b-roadmap-after', rect: [624, 580, 660, 170], liftAt: 0.38, tilt: -0.03 }
+  { frame: 'beat-04b-building', rect: [462, 152, 682, 704], tilt: -0.015, grow: 0.22 },
+  { frame: 'beat-05-dashboard', rect: [314, 276, 814, 560], tilt: 0.015, grow: 0.1 },
+  { frame: 'beat-04c-roadmap', rect: [450, 120, 960, 266], tilt: 0.02, grow: 0.1 },
+  { frame: 'beat-07b-editor-passed', rect: [876, 756, 708, 174], tilt: -0.025, grow: 0.1 },
+  { frame: 'beat-08b-tutor-hint', rect: [610, 168, 660, 352], tilt: 0.02, grow: 0.1 },
+  { frame: 'beat-09b-roadmap-after', rect: [624, 580, 660, 170], tilt: -0.03, grow: 0.1 }
 ];
 
 /**

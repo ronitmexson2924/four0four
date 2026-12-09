@@ -859,14 +859,6 @@
       "css": ".ds-road{width:320px;height:160px}.ds-road path{fill:none;stroke:#2B2A33;stroke-width:3;stroke-linecap:round}.ds-road rect{stroke:#2B2A33;stroke-width:2}.ds-road text{font:600 11px ui-monospace,Menlo,monospace;fill:#2B2A33}"
     },
     {
-      "name": "Hero Steps",
-      "kind": "signature",
-      "refersTo": "hero-flow",
-      "description": "Under the headline, how you start reads as three inked pills joined by arrows: 1 Pick a language, 2 Take a short assessment, 3 Get a roadmap tailored to you (the goal, in the Lilac tint with violet text and a violet number disc). They rise in one by one; on screens under 640px they stack with downward arrows. A quieter line below names the languages and what the plan covers.",
-      "html": "<ol class=\"ds-flow\"><li><b>1</b>Pick a language</li><li><b>2</b>Take a short assessment</li><li class=\"goal\"><b>3</b>Get a roadmap tailored to you</li></ol>",
-      "css": ".ds-flow{display:flex;gap:30px;list-style:none;padding:0;font-family:Inter,ui-sans-serif,system-ui,sans-serif}.ds-flow li{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border:2px solid #2B2A33;border-radius:999px;background:#fff;box-shadow:2px 2px 0 #2B2A33;font-weight:600;color:#2B2A33}.ds-flow b{display:inline-grid;place-items:center;width:26px;height:26px;border:2px solid #2B2A33;border-radius:50%;font-size:.78rem}.ds-flow .goal{background:#E1D5FF;color:#5A42DC}.ds-flow .goal b{background:#5A42DC;color:#fff}"
-    },
-    {
       "name": "Scroll Cue",
       "kind": "signature",
       "refersTo": "scroll-cue",
@@ -923,7 +915,7 @@
       "**Don't** use soft, blurred or coloured shadows on inked objects, or put the offset on something without an outline.",
       "**Don't** set headings in uppercase or light weights; uppercase is for tiny labels only.",
       "**Don't** fill panels or text with violet, or use red, yellow or green without their job.",
-      "**Don't** give the laptop a notch, glossy reflections or bright edge highlights; it stays matte and soft-edged.",
+      "**Don't** give the laptop glossy reflections, bright edge highlights or an uneven bezel; it stays matte, soft-edged and evenly framed.",
       "**Don't** add a progress bar, step counter or scrubber to the journey; it should read as a website, not a video.",
       "**Don't** bounce, overshoot or spring any motion."
     ]

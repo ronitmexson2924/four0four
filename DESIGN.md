@@ -46,10 +46,10 @@ colors:
 typography:
   display:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    fontSize: "clamp(2.2rem, 5.2vw, 4.6rem)"
+    fontSize: "clamp(2.5rem, min(7.2vw, 11.5vh), 6rem)"
     fontWeight: 700
-    lineHeight: 1.1
-    letterSpacing: "-0.035em"
+    lineHeight: 1.05
+    letterSpacing: "-0.04em"
   headline-lg:
     fontFamily: "Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
     fontSize: "clamp(2.1rem, 4.4vw, 3.8rem)"
@@ -285,7 +285,7 @@ A warm paper palette inked in near-black, with the brand's violet, red and yello
 **Character:** One family, split by weight: bold and tightly tracked for anything you should read first, regular and roomy for instruction. It is the voice of skillmantle.com, direct and encouraging.
 
 ### Hierarchy
-- **Display** (`display`, 700, fluid to 4.6rem, 1.1, -0.035em): the hero headline only, the second line in violet.
+- **Display** (`display`, 700, scaled to the screen up to 6rem, 1.05, -0.04em): the hero headline only, the second line in violet.
 - **Headline** (`headline`, 700, fluid to 3rem, 1.1, -0.025em): section titles. Journey captions use `headline-sm`; the closing call to action uses `headline-lg`.
 - **Title** (`title`, 700, 1.12rem, -0.01em): card and plan titles. **Row title** (`title-row`, 500): FAQ questions, in Ink.
 - **Brand** (`brand`, 700, 1.7rem, -0.02em; 1.4rem on phones): the wordmark beside the 52px logo (42px on phones).
@@ -327,7 +327,7 @@ Depth comes from ink, not blur. Inked objects (cards, tiles, buttons, pills, fil
 
 Inked, rounded rectangles. Outlines are 2px Ink. Corners step up with size: 12px on buttons, icon tiles and founder photos, 16px on cards and plans, full pills on small buttons, links and badges. Lines are 2px Ink rules between bands and a 3px Ink roadmap line with round caps; the circles are the closing roadmap's 36px numbered nodes and the "Next" arrows. The hero's file tags use 8px corners, like editor tabs.
 
-The laptop follows the reference recording: a slim slab with soft, pillowy edges (a generous bevel) and 0.2-unit plan corners, a thin lid, round feet, and a display set in an even black border with rounded corners, no notch, and a slightly deeper chin.
+The laptop follows the reference recording: a slim slab with soft, pillowy edges (a generous bevel) and 0.2-unit plan corners, a thin lid, round feet, and a display set in an even black border on all four sides with rounded corners concentric with the glass, and a MacBook notch at the top centre (rounded lower corners, small concave fillets into the bezel, the camera inside it).
 
 ## Components
 
@@ -363,8 +363,8 @@ The laptop follows the reference recording: a slim slab with soft, pillowy edges
 ### Footer
 - Night ground with Night Text links and wordmark, Night Muted copy, Checkpoint Yellow uppercase column heads, and a faint light rule above the base line. A "Change theme" link in the Product column opens the theme page.
 
-### Hero Steps
-Under the headline, how you start reads as three inked pills joined by arrows: 1 Pick a language, 2 Take a short assessment, 3 Get a roadmap tailored to you (the goal, in the Lilac tint with violet text and a violet number disc). They rise in one by one; on screens under 640px they stack with downward arrows. A quieter line below names the languages and what the plan covers.
+### Hero Lead
+Under the headline, how you start is said plainly in one larger line of text, no pills or arrows: "Pick a language, take a short assessment, and get a roadmap tailored to you." (Inter 600, Ink, with "tailored to you" in bold violet). A quieter line below names the languages and what the plan covers. The whole hero is sized to the screen: each line scales with the smaller of the viewport's width and height (title up to 6rem at 1.05 leading, lead up to 2rem, detail up to 1.3rem; stacked layouts lean on width), and its gaps are in em, so it fills a wide desktop, a tall tablet and a phone without reaching the navbar or the peeking laptop. The roadmap line never turns in above the copy's last line.
 
 ### The Roadmap Line (signature)
 On the first screen a 3px Ink line draws itself in over 1.8s, down the right margin 76px in from the edge, through four code-file tags, one per language you can learn: main.py (Lilac), Main.java (Orange), main.cpp (Green) and app.js (Yellow). Each is a small editor tab in the system monospace with a coloured dot, a 2px Ink outline, 8px corners and the small ink offset, centred on the line so the line runs through it. They pop on one by one as the line draws past. They are decorative (hidden from screen readers; the description names the languages). Stacked layouts show only the extension; where any tag would touch the headline or description, and on screens under 640px wide, the line runs clean.
@@ -372,7 +372,7 @@ On the first screen a 3px Ink line draws itself in over 1.8s, down the right mar
 Below the last stop the line turns in beneath the description and drops vertically into the top of the scroll cue's mouse, a 26 x 40px Paper pill with an Ink outline and small offset whose wheel dot rolls down on a loop. Below the cue it continues as a dashed line whose dashes keep travelling downward, ending behind the peeking laptop. The whole group fades with the hero copy. Under reduced motion it appears fully drawn and still.
 
 ### The Laptop
-The closed laptop waits low on the first screen with its lid and logo facing the visitor, cut by the bottom edge and floating gently; it rises and opens as the journey begins. Its body is matte Citrus with Ink keys and the SkillMantle mark (border, S and dot) printed matte black on the lid; screens play inside the even black border, and cut-out cards from the screenshots lift off the display at key beats.
+The closed laptop waits low on the first screen with its lid and logo facing the visitor, cut by the bottom edge and floating gently; it rises and opens as the journey begins. Its body is matte Citrus with Ink keys and the SkillMantle mark (border, S and dot) printed matte black on the lid; screens play inside the even black border in the order a new learner meets them (sign-up, setup, assessment, the roadmap being synthesized, dashboard, roadmap, lesson, editor, AI tutor, adapted roadmap). A white Mac pointer walks to the option or button on each page and clicks it, a violet ring spreading from the tip, before the next page fades in. Cut-out cards (the synthesizing panel, the dashboard goal, the roadmap header, the passed tests, the tutor's answer, the added practice) lift off the display and settle back into their exact place before their page changes; a page never changes under a lifted card. While a page shows on wide screens the camera frames the display itself, so the screens read large.
 
 ## Do's and Don'ts
 
@@ -390,6 +390,6 @@ The closed laptop waits low on the first screen with its lid and logo facing the
 - **Don't** use soft, blurred or coloured shadows on inked objects, or put the offset on something without an outline.
 - **Don't** set headings in uppercase or light weights; uppercase is for tiny labels only.
 - **Don't** fill panels or text with violet, or use red, yellow or green without their job.
-- **Don't** give the laptop a notch, glossy reflections or bright edge highlights; it stays matte and soft-edged.
+- **Don't** give the laptop glossy reflections, bright edge highlights or an uneven bezel; it stays matte, soft-edged and evenly framed.
 - **Don't** add a progress bar, step counter or scrubber to the journey; it should read as a website, not a video.
 - **Don't** bounce, overshoot or spring any motion.

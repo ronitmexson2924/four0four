@@ -3,9 +3,9 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { createDashboardTexture } from './DashboardTexture.js';
-import { createLidMarkTexture, createSheenTexture, createContactShadowTexture, createCardShadowTexture } from './StudioTextures.js';
+import { createLidMarkTexture, createSheenTexture, createContactShadowTexture, createCardShadowTexture, createCursorTexture, createClickRingTexture } from './StudioTextures.js';
 
-import { CAMERA_KEYS, SCREENS, POP_CARDS, RISE, LID_OPEN, SCREEN_ON, BEAT_LENGTH, beatRange } from '../journey.js';
+import { CAMERA_KEYS, SCREENS, POP_CARDS, POP_UP, POP_DOWN, CLICK_END, RISE, LID_OPEN, SCREEN_ON } from '../journey.js';
 
 const SCREEN_ASPECT = 1600 / 1000;
 const MAX_LID_ANGLE = Math.PI * 0.57; // ~103 degrees
@@ -37,6 +37,28 @@ function roundedRectGeometry(w, h, r) {
     uv.setXY(i, (pos.getX(i) - x) / w, (pos.getY(i) - y) / h);
   }
   return geo;
+}
+
+/**
+ * The MacBook notch: a black tab hanging from the top edge of the display,
+ * with rounded lower corners and small concave fillets where it meets the
+ * bezel. Top edge at y = 0, hanging down to y = -h.
+ */
+function notchGeometry(w, h, r, f) {
+  const shape = new THREE.Shape();
+  const hw = w / 2;
+  shape.moveTo(-hw - f, 0.02);
+  shape.lineTo(-hw - f, 0);
+  shape.absarc(-hw - f, -f, f, Math.PI / 2, 0, true);
+  shape.lineTo(-hw, -h + r);
+  shape.absarc(-hw + r, -h + r, r, Math.PI, Math.PI * 1.5, false);
+  shape.lineTo(hw - r, -h);
+  shape.absarc(hw - r, -h + r, r, Math.PI * 1.5, Math.PI * 2, false);
+  shape.lineTo(hw, -f);
+  shape.absarc(hw + f, -f, f, Math.PI, Math.PI / 2, true);
+  shape.lineTo(hw + f, 0.02);
+  shape.closePath();
+  return new THREE.ShapeGeometry(shape, 32);
 }
 
 /**
@@ -134,6 +156,7 @@ export class Laptop3D {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.05;
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.maxAnisotropy = this.renderer.capabilities.getMaxAnisotropy();
 
     // 3. Materials: space black anodised aluminium, lit by a studio environment map
     //    so the metal picks up real reflections instead of reading as plastic.
@@ -179,13 +202,14 @@ export class Laptop3D {
     //    as the lid opens. A drawn placeholder shows until each screenshot has loaded.
     this.placeholderTexture = createDashboardTexture();
     this.screenTextures = SCREENS.map(() => null);
+    this.maxAnisotropy = 16; // replaced with the GPU's limit once the renderer exists
     // Load in journey order, one after another, so the first screens arrive first
     const loader = new THREE.TextureLoader();
     const loadFrom = (i) => {
       if (i >= SCREENS.length) return;
       loader.load(SCREENS[i].src, (tex) => {
         tex.colorSpace = THREE.SRGBColorSpace;
-        tex.anisotropy = 8;
+        this.prepareScreenTexture(tex);
         this.screenTextures[i] = tex;
         if (this.shownScreen === i) this.screenMaterial.map = tex;
         loadFrom(i + 1);
@@ -429,18 +453,20 @@ export class Laptop3D {
     bezelMesh.position.set(0, -0.0004, lidH / 2);
     this.lidGroup.add(bezelMesh);
 
-    // Display: an even black border all round with rounded corners and no
-    // notch, a touch deeper at the chin, like the laptop in the reference video.
+    // Display: an even black border on all four sides, rounded corners
+    // concentric with the glass, and a MacBook notch at the top centre. The
+    // screenshots are 16:10 and the display a touch squarer, so they fill it
+    // edge to edge with a sliver trimmed from each side (see prepareScreenTexture).
     // With only the X rotation, the texture's top edge points at the lid's
     // front lip (+Z), which becomes "up" once the lid swings open.
-    const border = 0.1;
+    const border = 0.075;
     const screenW = glassW - border * 2;
-    const screenH = screenW / SCREEN_ASPECT;
+    const screenH = glassH - border * 2;
     const screenTop = lidH - rim - border;
     const screenCenterZ = screenTop - screenH / 2;
+    this.screenCrop = Math.min(1, (screenW / screenH) / SCREEN_ASPECT); // share of the image width shown
     this.screenGeometry = { screenW, screenH, screenCenterZ };
-    // rounded corners, concentric with the glass
-    const screenMesh = new THREE.Mesh(roundedRectGeometry(screenW, screenH, 0.06), this.screenMaterial);
+    const screenMesh = new THREE.Mesh(roundedRectGeometry(screenW, screenH, corner - rim - border), this.screenMaterial);
     screenMesh.rotation.x = Math.PI / 2;
     screenMesh.position.set(0, -0.0008, screenCenterZ);
     this.lidGroup.add(screenMesh);
@@ -451,10 +477,19 @@ export class Laptop3D {
     fadeMesh.renderOrder = 1;
     this.lidGroup.add(fadeMesh);
 
-    // The camera, a small dot centred in the top border
-    const camDot = new THREE.Mesh(new THREE.CircleGeometry(0.014, 20), new THREE.MeshBasicMaterial({ color: 0x15171c, toneMapped: false }));
+    // The notch, in the bezel's black, with the camera inside it
+    const notchW = screenW * 0.12;
+    const notchH = screenH * 0.034;
+    const notch = new THREE.Mesh(notchGeometry(notchW, notchH, notchH * 0.42, notchH * 0.22), new THREE.MeshBasicMaterial({ color: 0x030304, toneMapped: false }));
+    notch.rotation.x = Math.PI / 2;
+    notch.position.set(0, -0.0012, screenTop);
+    notch.renderOrder = 1;
+    this.lidGroup.add(notch);
+
+    const camDot = new THREE.Mesh(new THREE.CircleGeometry(notchH * 0.2, 24), new THREE.MeshBasicMaterial({ color: 0x1b1e26, toneMapped: false }));
     camDot.rotation.x = Math.PI / 2;
-    camDot.position.set(0, -0.0012, lidH - rim - border / 2);
+    camDot.position.set(0, -0.0013, screenTop - notchH * 0.5);
+    camDot.renderOrder = 1;
     this.lidGroup.add(camDot);
 
     // A faint diagonal sheen on the glass, so the display reads as glass, not a sticker
@@ -474,7 +509,9 @@ export class Laptop3D {
 
     this.lidGroup.rotation.x = 0; // closed at scroll = 0
 
+    this.prepareScreenTexture(this.placeholderTexture);
     this.buildPopCards();
+    this.buildCursor();
 
     // Floor: a soft contact shadow right under the laptop, plus the key light's cast shadow
     const contact = new THREE.Mesh(
@@ -515,10 +552,11 @@ export class Laptop3D {
 
     this.popCards = POP_CARDS.map((card) => {
       const [x, y, w, h] = card.rect;
-      const cw = (w / 1600) * screenW;
+      const cw = (w / 1600 / this.screenCrop) * screenW;
       const ch = (h / 1000) * screenH;
       const group = new THREE.Group();
-      group.position.set(((x + w / 2) / 1600 - 0.5) * screenW, 0, screenCenterZ + screenH / 2 - ((y + h / 2) / 1000) * screenH);
+      const [cx, cz] = this.screenPoint(x + w / 2, y + h / 2);
+      group.position.set(cx, 0, cz);
       group.visible = false;
 
       const shadowMat = new THREE.MeshBasicMaterial({
@@ -544,7 +582,7 @@ export class Laptop3D {
       this.cardsGroup.add(group);
       return {
         ...card,
-        screenIndex: SCREENS.findIndex((s) => s.src.endsWith(`${card.frame}.jpg`)),
+        screenIndex: SCREENS.findIndex((sc) => sc.name === card.frame),
         group, face, faceMat, shadow, shadowMat, lift: 0, textured: false
       };
     });
@@ -562,7 +600,100 @@ export class Laptop3D {
     return tex;
   }
 
-  /** Lifts each card while its frame is fully on screen inside its window, eased per frame. */
+  /**
+   * A pointer that moves across each page to the button or option the user
+   * would pick and clicks it (a ring spreads from the tip), before the next
+   * page arrives. It rests just above the display, under any lifted card.
+   */
+  buildCursor() {
+    const size = 0.2;
+    const tip = 0.08; // the arrow's tip sits this far into the texture from its top-left
+    const geo = new THREE.PlaneGeometry(size, size);
+    geo.translate(size / 2 - tip * size, -size / 2 + tip * size, 0);
+    this.cursorMat = new THREE.MeshBasicMaterial({ map: createCursorTexture(), transparent: true, depthWrite: false, toneMapped: false, opacity: 0 });
+    this.cursor = new THREE.Mesh(geo, this.cursorMat);
+    this.cursor.rotation.x = Math.PI / 2;
+    this.cursor.renderOrder = 5;
+    this.lidGroup.add(this.cursor);
+
+    this.ringMat = new THREE.MeshBasicMaterial({ map: createClickRingTexture(), transparent: true, depthWrite: false, toneMapped: false, opacity: 0 });
+    this.ring = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), this.ringMat);
+    this.ring.rotation.x = Math.PI / 2;
+    this.ring.renderOrder = 5;
+    this.lidGroup.add(this.ring);
+
+    // where the pointer enters each screen: the last thing clicked before it
+    let last = [1480, 880];
+    this.cursorStart = SCREENS.map((sc) => {
+      const start = last;
+      if (sc.clicks.length) last = sc.clicks[sc.clicks.length - 1];
+      return start;
+    });
+    // screens with a card start their clicks once the card is home
+    const withCard = new Set(POP_CARDS.map((c) => c.frame));
+    this.clickTimes = SCREENS.map((sc) => {
+      const n = sc.clicks.length;
+      const a = withCard.has(sc.name) ? POP_DOWN[1] + 0.04 : 0.12;
+      return sc.clicks.map((_, i) => a + (CLICK_END - a) * ((i + 1) / n));
+    });
+    this.cursorShown = 0;
+  }
+
+  /** Places the pointer for the screen on display and plays any click due. */
+  stepCursor(progress, brightness) {
+    if (!this.cursor) return;
+    const i = this.shownScreen;
+    const sc = SCREENS[i];
+    const t = this.localT(i, progress);
+    const times = this.clickTimes[i];
+    const on = sc.clicks.length > 0 && brightness > 0.6 && this.fadingTo === -1 && !this.cardsLifted() && t > -0.05 && t < 1.05;
+    this.cursorShown = THREE.MathUtils.lerp(this.cursorShown, on ? 1 : 0, 0.2);
+
+    // walk from point to point, arriving just before each click
+    let from = this.cursorStart[i];
+    let pos = from;
+    let press = 0;
+    let ringT = -1;
+    for (let k = 0; k < sc.clicks.length; k++) {
+      const to = sc.clicks[k];
+      const leave = k === 0 ? Math.max(0.02, times[0] - 0.3) : times[k - 1] + 0.05;
+      const arrive = times[k] - 0.03;
+      if (t < leave) { pos = from; break; }
+      const m = smooth(clamp01((t - leave) / (arrive - leave)));
+      pos = [from[0] + (to[0] - from[0]) * m, from[1] + (to[1] - from[1]) * m];
+      const d = t - times[k];
+      if (Math.abs(d) < 0.025) press = 1 - Math.abs(d) / 0.025;
+      if (d >= 0 && d < 0.09) ringT = d / 0.09;
+      if (t < times[k] + 0.05) break;
+      from = to;
+    }
+
+    const [x, z] = this.screenPoint(pos[0], pos[1]);
+    this.cursor.position.set(x, -0.0022, z);
+    this.cursor.scale.setScalar(1 - press * 0.16);
+    this.cursorMat.opacity = this.cursorShown;
+    this.cursorMat.color.setScalar(brightness);
+    this.cursor.visible = this.cursorShown > 0.01;
+
+    this.ring.visible = ringT >= 0 && this.cursor.visible;
+    if (this.ring.visible) {
+      this.ring.position.set(x, -0.0019, z);
+      this.ring.scale.setScalar(0.06 + ringT * 0.22);
+      this.ringMat.opacity = (1 - ringT) * this.cursorShown;
+    }
+  }
+
+  /** Where in its own screen's stretch of scroll (0..1) the journey is. */
+  localT(screenIndex, progress) {
+    const { from, to } = SCREENS[screenIndex];
+    return (progress - from) / (to - from);
+  }
+
+  /**
+   * Each card rises and settles back inside its own screen's stretch of
+   * scroll, so it is always home before the page changes, and only while
+   * its screen is the one showing.
+   */
   stepPopCards(progress, brightness) {
     if (!this.popCards) return;
     this.lidGroup.updateMatrixWorld();
@@ -576,24 +707,48 @@ export class Laptop3D {
           card.textured = true;
         }
       }
-      const [start, end] = beatRange(card.beat);
+      const t = this.localT(card.screenIndex, progress);
+      const up = clamp01((t - POP_UP[0]) / (POP_UP[1] - POP_UP[0]));
+      const down = clamp01((t - POP_DOWN[0]) / (POP_DOWN[1] - POP_DOWN[0]));
       const frameShown = this.shownScreen === card.screenIndex && this.fadingTo === -1;
-      const inWindow = progress > start + BEAT_LENGTH * card.liftAt && progress < end - BEAT_LENGTH * 0.12;
-      const target = card.textured && frameShown && inWindow ? 1 : 0;
-      card.lift = THREE.MathUtils.lerp(card.lift, target, 0.07);
-      if (Math.abs(card.lift - target) < 0.001) card.lift = target;
+      const target = card.textured && frameShown ? up * (1 - down) : 0;
+      // eased a little for smoothness, but quick, so a fast scroll never leaves a card out
+      card.lift = THREE.MathUtils.lerp(card.lift, target, 0.22);
+      if (Math.abs(card.lift - target) < 0.002) card.lift = target;
 
-      const t = smooth(card.lift);
+      const e = smooth(card.lift);
       card.group.visible = card.lift > 0.002;
-      card.face.position.y = -0.003 - t * 0.6;           // toward the viewer
-      card.face.position.z = t * 0.03;                     // a touch upward
-      card.face.scale.setScalar(1 + t * (card.grow ?? 0.1));
-      card.face.rotation.z = t * card.tilt;                 // slight in-plane turn
+      card.face.position.y = -0.003 - e * 0.6;           // toward the viewer
+      card.face.position.z = e * 0.03;                     // a touch upward
+      card.face.scale.setScalar(1 + e * (card.grow ?? 0.1));
+      card.face.rotation.z = e * card.tilt;                 // slight in-plane turn
       card.faceMat.color.setScalar(brightness);
-      card.shadow.position.z = -t * 0.12;                  // shadow falls below the lifted card
-      card.shadow.scale.setScalar(1 + t * ((card.grow ?? 0.1) + 0.02));
-      card.shadowMat.opacity = t * 0.7;
+      card.shadow.position.z = -e * 0.12;                  // shadow falls below the lifted card
+      card.shadow.scale.setScalar(1 + e * ((card.grow ?? 0.1) + 0.02));
+      card.shadowMat.opacity = e * 0.7;
     });
+  }
+
+  /** True while any card is out of its place on the display. */
+  cardsLifted() {
+    return this.popCards ? this.popCards.some((c) => c.lift > 0.01) : false;
+  }
+
+  /** Lid-space (x, z) of a point [x, y] in a 1600x1000 screenshot, allowing for the trim. */
+  screenPoint(x, y) {
+    const { screenW, screenH, screenCenterZ } = this.screenGeometry;
+    return [((x / 1600 - 0.5) / this.screenCrop) * screenW, screenCenterZ + screenH / 2 - (y / 1000) * screenH];
+  }
+
+  /** Fits a screenshot to the display: trims the sides evenly, sharp at an angle. */
+  prepareScreenTexture(tex) {
+    tex.repeat.set(this.screenCrop, 1);
+    tex.offset.set((1 - this.screenCrop) / 2, 0);
+    tex.anisotropy = this.maxAnisotropy;
+    tex.minFilter = THREE.LinearMipmapLinearFilter;
+    tex.magFilter = THREE.LinearFilter;
+    tex.generateMipmaps = true;
+    tex.needsUpdate = true;
   }
 
   /**
@@ -689,8 +844,9 @@ export class Laptop3D {
       // the display itself fills the width and its screens stay readable
       const widthAllowance = portrait ? 0.94 + 0.42 * side : 0.94;
       let scale = Math.max(box.w / (areaW * widthAllowance), box.h / (areaH * 0.94));
-      if (!portrait || side < 0.5) scale = Math.max(1, scale);  // only phones may move in
-      scale = Math.max(0.7, scale);
+      // while a page is showing the camera may move in on the display; otherwise it only pulls back
+      if (side < 0.5) scale = Math.max(1, scale);
+      scale = Math.max(portrait ? 0.7 : 0.5, scale);
       if (Math.abs(scale - 1) < 0.005) break;
       pos = look.map((x, k) => x + (pos[k] - x) * scale);
     }
@@ -721,12 +877,13 @@ export class Laptop3D {
     const brightness = THREE.MathUtils.lerp(this.screenMaterial.color.r, 0.008 + on * 0.992, 0.14);
     this.screenMaterial.color.setScalar(brightness);
     this.fadeMaterial.color.setScalar(brightness);
-    this.sheenMaterial.opacity = 0.05 + on * 0.06;
+    this.sheenMaterial.opacity = 0.02 + on * 0.025;
 
     // Screen changes crossfade: the next screen fades in on the top layer, then
     // becomes the base. A screen that hasn't loaded yet is waited for.
     const wanted = this.screenIndexFor(progress);
-    if (wanted !== this.shownScreen && this.screenTextures[wanted]) {
+    // a page never changes under a lifted card: the card settles home first
+    if (wanted !== this.shownScreen && this.screenTextures[wanted] && (this.fadingTo === wanted || !this.cardsLifted())) {
       if (this.fadingTo !== wanted) {
         this.fadingTo = wanted;
         this.fadeMaterial.map = this.screenTextures[wanted];
@@ -745,13 +902,23 @@ export class Laptop3D {
     }
 
     this.stepPopCards(progress, brightness);
+    this.stepCursor(progress, brightness);
 
     // Camera follows the keyframed path. The lifted cards are left out of the
     // laptop's bounds so a card popping out doesn't make the camera pull back.
+    // While a page is showing, the display alone is framed (the keyboard may
+    // run off the bottom) so the screens read large and clear.
+    const shot = this.cameraTargetsFor(progress);
     this.lidGroup.remove(this.cardsGroup);
-    this.laptopBox.setFromObject(this.laptopGroup);
+    this.lidGroup.remove(this.cursor);
+    this.lidGroup.remove(this.ring);
+    // (stacked layouts keep the whole laptop above the caption, as before)
+    const displayOnly = shot.side > 0.5 && this.camera.aspect > 1;
+    this.laptopBox.setFromObject(displayOnly ? this.lidGroup : this.laptopGroup);
     this.lidGroup.add(this.cardsGroup);
-    const { camPos, look, offset } = this.frameIntoSafeArea(this.cameraTargetsFor(progress));
+    this.lidGroup.add(this.cursor);
+    this.lidGroup.add(this.ring);
+    const { camPos, look, offset } = this.frameIntoSafeArea(shot);
     this.camera.position.x = THREE.MathUtils.lerp(this.camera.position.x, camPos[0], 0.08);
     this.camera.position.y = THREE.MathUtils.lerp(this.camera.position.y, camPos[1], 0.08);
     this.camera.position.z = THREE.MathUtils.lerp(this.camera.position.z, camPos[2], 0.08);

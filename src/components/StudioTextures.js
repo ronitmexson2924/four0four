@@ -80,3 +80,50 @@ export function createCardShadowTexture() {
     ctx.filter = 'none';
   });
 }
+
+/**
+ * A Mac arrow pointer: white with an ink outline and a soft drop shadow. The
+ * tip sits at the texture's top-left corner (with a little padding).
+ */
+export function createCursorTexture() {
+  return canvasTexture(256, 256, (ctx, w) => {
+    ctx.clearRect(0, 0, w, w);
+    const s = w / 26;
+    const pad = w * 0.08;
+    const path = new Path2D();
+    // arrow outline in a 26-unit box, tip at (0, 0)
+    [[0, 0], [0, 19], [4.6, 14.8], [7.6, 21.6], [10.8, 20.2], [7.9, 13.6], [14, 13.4]].forEach(([x, y], i) => {
+      const px = pad + x * s;
+      const py = pad + y * s;
+      if (i === 0) path.moveTo(px, py); else path.lineTo(px, py);
+    });
+    path.closePath();
+    ctx.save();
+    ctx.shadowColor = 'rgba(0, 0, 0, 0.35)';
+    ctx.shadowBlur = w * 0.03;
+    ctx.shadowOffsetY = w * 0.012;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.fill(path);
+    ctx.restore();
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = w * 0.022;
+    ctx.strokeStyle = '#15151B';
+    ctx.stroke(path);
+  });
+}
+
+/** The ring that spreads out from a click. */
+export function createClickRingTexture() {
+  return canvasTexture(256, 256, (ctx, w) => {
+    ctx.clearRect(0, 0, w, w);
+    ctx.fillStyle = 'rgba(90, 66, 220, 0.18)';
+    ctx.beginPath();
+    ctx.arc(w / 2, w / 2, w * 0.44, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineWidth = w * 0.05;
+    ctx.strokeStyle = 'rgba(90, 66, 220, 0.9)';
+    ctx.beginPath();
+    ctx.arc(w / 2, w / 2, w * 0.44, 0, Math.PI * 2);
+    ctx.stroke();
+  });
+}
