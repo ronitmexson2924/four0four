@@ -79,21 +79,6 @@
           "#FDF7E2"
         ]
       },
-      "butter": {
-        "role": "tertiary",
-        "displayName": "Butter",
-        "canonical": "#FCEB82",
-        "tonalRamp": [
-          "#272202",
-          "#615405",
-          "#9B8708",
-          "#D5B90B",
-          "#F4D82A",
-          "#F7E264",
-          "#FAED9E",
-          "#FDFAE2"
-        ]
-      },
       "ink": {
         "role": "neutral",
         "displayName": "Ink",
@@ -433,6 +418,186 @@
           "#FAE29E",
           "#FDF6E2"
         ]
+      },
+      "tint-violet": {
+        "role": "tertiary",
+        "displayName": "Tint Violet",
+        "canonical": "#E9E6FF",
+        "tonalRamp": [
+          "#060227",
+          "#100561",
+          "#1A089B",
+          "#230BD5",
+          "#422AF4",
+          "#7664F7",
+          "#A99EFA",
+          "#E5E2FD"
+        ]
+      },
+      "tint-peach": {
+        "role": "tertiary",
+        "displayName": "Tint Peach",
+        "canonical": "#FFE8D6",
+        "tonalRamp": [
+          "#271202",
+          "#612D05",
+          "#9B4908",
+          "#D5640B",
+          "#F4822A",
+          "#F7A464",
+          "#FAC69E",
+          "#FDEEE2"
+        ]
+      },
+      "tint-butter": {
+        "role": "tertiary",
+        "displayName": "Tint Butter",
+        "canonical": "#FEFCE8",
+        "tonalRamp": [
+          "#272302",
+          "#615905",
+          "#9B8E08",
+          "#D5C30B",
+          "#F4E12A",
+          "#F7E964",
+          "#FAF29E",
+          "#FDFBE2"
+        ]
+      },
+      "tint-mint": {
+        "role": "tertiary",
+        "displayName": "Tint Mint",
+        "canonical": "#B2ECD6",
+        "tonalRamp": [
+          "#082117",
+          "#14523A",
+          "#20835E",
+          "#2CB481",
+          "#4BD39F",
+          "#7CDFB9",
+          "#ADEBD3",
+          "#E6F9F2"
+        ]
+      },
+      "tint-lilac": {
+        "role": "tertiary",
+        "displayName": "Tint Lilac",
+        "canonical": "#E1D5FF",
+        "tonalRamp": [
+          "#0D0227",
+          "#1F0561",
+          "#32089B",
+          "#450BD5",
+          "#642AF4",
+          "#8E64F7",
+          "#B89EFA",
+          "#EAE2FD"
+        ]
+      },
+      "tint-green": {
+        "role": "tertiary",
+        "displayName": "Tint Green",
+        "canonical": "#C6F6D5",
+        "tonalRamp": [
+          "#06230F",
+          "#0E5825",
+          "#168D3B",
+          "#1FC252",
+          "#3DE070",
+          "#72E997",
+          "#A7F1BE",
+          "#E5FBEC"
+        ]
+      },
+      "tint-orange": {
+        "role": "tertiary",
+        "displayName": "Tint Orange",
+        "canonical": "#FED7AA",
+        "tonalRamp": [
+          "#271602",
+          "#613605",
+          "#9B5708",
+          "#D5770B",
+          "#F4962A",
+          "#F7B364",
+          "#FACF9E",
+          "#FDF1E2"
+        ]
+      },
+      "tint-yellow": {
+        "role": "tertiary",
+        "displayName": "Tint Yellow",
+        "canonical": "#FCEB82",
+        "tonalRamp": [
+          "#272202",
+          "#615405",
+          "#9B8708",
+          "#D5B90B",
+          "#F4D82A",
+          "#F7E264",
+          "#FAED9E",
+          "#FDFAE2"
+        ]
+      },
+      "icon-green": {
+        "role": "tertiary",
+        "displayName": "Icon Green",
+        "canonical": "#047857",
+        "tonalRamp": [
+          "#02271C",
+          "#056147",
+          "#089B71",
+          "#0BD59C",
+          "#2AF4BA",
+          "#64F7CD",
+          "#9EFAE0",
+          "#E2FDF6"
+        ]
+      },
+      "icon-amber": {
+        "role": "tertiary",
+        "displayName": "Icon Amber",
+        "canonical": "#D97706",
+        "tonalRamp": [
+          "#271602",
+          "#613605",
+          "#9B5708",
+          "#D5770B",
+          "#F4962A",
+          "#F7B364",
+          "#FACF9E",
+          "#FDF1E2"
+        ]
+      },
+      "icon-orange": {
+        "role": "tertiary",
+        "displayName": "Icon Orange",
+        "canonical": "#C2410C",
+        "tonalRamp": [
+          "#260D02",
+          "#602006",
+          "#9A330A",
+          "#D3470D",
+          "#F2652C",
+          "#F58F65",
+          "#F9B99F",
+          "#FDEAE2"
+        ]
+      },
+      "icon-teal": {
+        "role": "tertiary",
+        "displayName": "Icon Teal",
+        "canonical": "#0F5E4F",
+        "tonalRamp": [
+          "#06231E",
+          "#0E584A",
+          "#168D76",
+          "#1FC2A3",
+          "#3DE0C1",
+          "#72E9D2",
+          "#A7F1E3",
+          "#E5FBF7"
+        ]
       }
     },
     "typographyMeta": {
@@ -500,13 +665,13 @@
         "displayName": "Label Cue",
         "purpose": "Scroll cue label, uppercase."
       },
-      "label-count": {
-        "displayName": "Label Count",
-        "purpose": "Journey step count, tabular."
-      },
       "numeral": {
         "displayName": "Numeral",
         "purpose": "Plan prices, tabular."
+      },
+      "step": {
+        "displayName": "Step",
+        "purpose": "Hero stop labels beside the roadmap line."
       }
     },
     "shadows": [
@@ -571,6 +736,11 @@
         "name": "laptop-float",
         "value": "sin(t / 650ms) at 0.8% of viewport height",
         "purpose": "The peeking laptop floating on the first screen."
+      },
+      {
+        "name": "step-in",
+        "value": "0.6s var(--ease-out), staggered 0.3s apart",
+        "purpose": "Hero stop labels arriving as the line draws past."
       }
     ],
     "breakpoints": [
@@ -657,14 +827,6 @@
       "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:42px;padding:11px 22px;border:2px solid #2B2A33;border-radius:12px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:.92rem;font-weight:600;text-decoration:none;cursor:pointer;box-shadow:3px 3px 0 #07080B;transition:transform .15s ease,box-shadow .15s ease,background-color .2s ease}.ds-btn:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 #07080B}.ds-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #07080B}.ds-btn:focus-visible{outline:1px solid #5A42DC;outline-offset:4px}.ds-btn-outline{background:#fff;color:#2B2A33}"
     },
     {
-      "name": "Language Chip",
-      "kind": "chip",
-      "refersTo": "chip-language",
-      "description": "A Paper pill with an Ink outline; static.",
-      "html": "<span class=\"ds-chip\">JavaScript</span>",
-      "css": ".ds-chip{display:inline-block;padding:11px 16px;background:#fff;border:2px solid #2B2A33;border-radius:999px;font-family:Inter,ui-sans-serif,system-ui,sans-serif;font-size:.86rem;font-weight:600;color:#2B2A33}"
-    },
-    {
       "name": "Card",
       "kind": "card",
       "refersTo": "card",
@@ -707,7 +869,7 @@
   ],
   "narrative": {
     "northStar": "The Inked Roadmap",
-    "overview": "The page is a cream study desk drawn in the same hand as the SkillMantle logo: everything that matters is outlined in ink and sits on a small, hard offset shadow, like the logo's yellow tile sitting on its black block. Across that desk runs one roadmap line. On the first screen it drops from under the navbar at a red start node, sweeps past the headline through a yellow checkpoint, enters the scroll cue and carries on as a travelling dashed line into a closed yellow laptop peeking up over the bottom edge. Scrolling opens that laptop and plays the learner's journey on it; the line becomes the measuring ruler down the side of the journey.\n\nThe mood is friendly, confident and studious, matching skillmantle.com. Headlines are bold Inter, tightly tracked, with the key phrase in violet. Body text is plain slate Inter on cream. Density is calm: 144px between bands, one idea per band, white cards that read as paper on the desk. Motion is short and purposeful on an expo-out curve: the line draws itself in, nodes pop in, the laptop floats and rises. Nothing bounces.\n\nThe page offers alternate themes on its theme page; this document describes the default. The other themes keep the same content and structure and swap tokens under `[data-theme]` in `src/style.css` (Lilac shares this structure; Black Silk, Linen, Indigo and Espresso use the drawcord structure).",
+    "overview": "The page is a cream study desk drawn in the same hand as the SkillMantle logo: everything that matters is outlined in ink and sits on a small, hard offset shadow, like the logo's yellow tile sitting on its black block. Across that desk runs one roadmap line. On the first screen it drops down the right margin through four labelled stops (the four steps of using SkillMantle, from a red start to a yellow checkpoint), turns in beneath the headline, enters the scroll cue and carries on as a travelling dashed line into a closed yellow laptop peeking up over the bottom edge. Scrolling opens that laptop and plays the learner's journey on it, like a website being read, not a video with a scrubber.\n\nThe mood is friendly, confident and studious, matching skillmantle.com. Headlines are bold Inter, tightly tracked, with the key phrase in violet. Body text is plain slate Inter on cream. Density is calm: 144px between bands, one idea per band, white cards that read as paper on the desk. Motion is short and purposeful on an expo-out curve: the line draws itself in, nodes pop in, the laptop floats and rises. Nothing bounces.\n\nThe page offers alternate themes on its theme page; this document describes the default. The other themes keep the same content and structure and swap tokens under `[data-theme]` in `src/style.css` (Lilac shares this structure; Black Silk, Linen, Indigo and Espresso use the drawcord structure).",
     "keyCharacteristics": [
       "Warm cream ground (#F6F3EC) with soft peach light on the stage, never stark white or grey.",
       "Ink outlines (2px) with a hard 3px offset shadow on every card, button and panel: the logo's own construction.",
@@ -719,7 +881,7 @@
     "rules": [
       {
         "name": "The One Phrase Rule",
-        "text": "Violet emphasises one phrase per headline at most, and only the hero uses it by default. It is never a fill."
+        "text": "Violet emphasises one phrase per headline at most (\"Tailored for You.\", \"SkillMantle\", \"actually learn\", \"founders\", \"AI superpower\"), as on skillmantle.com. It is never a fill."
       },
       {
         "name": "The Colour Has A Job Rule",
@@ -743,7 +905,7 @@
       "**Do** keep the ground Cream (#F6F3EC) and let cards read as Paper on it.",
       "**Do** set headings bold with negative tracking, and put at most one phrase per headline in Roadmap Violet.",
       "**Do** give each brand colour its job: purple to act, red for the navbar Start and the roadmap start, yellow for Pro and the checkpoint, green for checks.",
-      "**Do** lead the first screen down: the roadmap line, the travelling dashes and the peeking laptop all point below the fold.",
+      "**Do** lead the first screen down: the roadmap line, its four stops, the travelling dashes and the peeking laptop all point below the fold.",
       "**Do** animate on the expo-out curve (cubic-bezier(0.16, 1, 0.3, 1)) and keep the reduced-motion path, where the journey becomes a stacked list and every loop stops."
     ],
     "donts": [
@@ -752,6 +914,7 @@
       "**Don't** set headings in uppercase or light weights; uppercase is for tiny labels only.",
       "**Don't** fill panels or text with violet, or use red, yellow or green without their job.",
       "**Don't** give the laptop a notch, glossy reflections or bright edge highlights; it stays matte and soft-edged.",
+      "**Don't** add a progress bar, step counter or scrubber to the journey; it should read as a website, not a video.",
       "**Don't** bounce, overshoot or spring any motion."
     ]
   }

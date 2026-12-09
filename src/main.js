@@ -3,7 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { AmbientBackground } from './components/AmbientBackground.js';
 import { JourneyOverlay } from './components/JourneyOverlay.js';
-import { BEATS, BEATS_START, HERO_FADE, screenSrc } from './journey.js';
+import { BEATS, BEATS_START, BEAT_LENGTH, HERO_FADE, beatRange, screenSrc } from './journey.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -11,8 +11,27 @@ const track = document.getElementById('journeyTrack');
 const stage = document.getElementById('journeyStage');
 const navbar = document.getElementById('navbar');
 const captionList = document.getElementById('journeyCaptions');
-const cord = document.getElementById('journeyProgress');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Founder cards turn over to show the founder's role, words and links; the
+// hidden face is inert so keyboard and screen readers only meet the visible one
+document.querySelectorAll('.founder').forEach((card) => {
+  const front = card.querySelector('.founder-front');
+  const back = card.querySelector('.founder-back');
+  const open = card.querySelector('.founder-flip:not(.founder-unflip)');
+  const close = card.querySelector('.founder-unflip');
+  const turn = (toBack) => {
+    card.classList.toggle('flipped', toBack);
+    front.inert = toBack;
+    back.inert = !toBack;
+    open.setAttribute('aria-expanded', String(toBack));
+    (toBack ? close : open).focus({ preventScroll: true });
+  };
+  open.addEventListener('click', () => turn(true));
+  close.addEventListener('click', () => turn(false));
+});
+
+revealOnScroll();
 
 if (reducedMotion) {
   startStaticJourney();
@@ -75,7 +94,7 @@ async function startScrollJourney() {
   lenis.on('scroll', ({ scroll }) => syncNavbar(scroll));
 
   // In-page links scroll smoothly through Lenis
-  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  document.querySelectorAll('a[href^="#"]:not([data-beat])').forEach((link) => {
     link.addEventListener('click', (event) => {
       const target = document.querySelector(link.getAttribute('href'));
       if (!target) return;
@@ -86,34 +105,30 @@ async function startScrollJourney() {
 
   const stackedLayout = window.matchMedia('(max-width: 768px), (max-aspect-ratio: 1/1)'); // same as style.css
 
-  // The hero line: drops from the navbar's right end, sweeps in beneath the
-  // copy to the scroll cue, then carries on off the bottom of the screen into
-  // the laptop waiting below. Drawcord themes draw it as the gold cord; the
-  // SkillMantle themes draw it as an ink roadmap line with its start and
-  // checkpoint nodes, as on skillmantle.com.
+  // The hero line: drops from the navbar's right end through four stops (the
+  // parts of the journey below), turns in beneath the copy and drops into the
+  // scroll cue, then carries on off the bottom of the screen into the laptop
+  // waiting below. Drawcord themes draw it as the gold cord; the SkillMantle
+  // themes draw it as an ink roadmap line with labelled stops.
   const heroCord = document.getElementById('heroCord');
-  const roadStart = heroCord.querySelector('.road-start');
-  const roadMid = heroCord.querySelector('.road-mid');
+  const heroSteps = document.getElementById('heroSteps');
+  const nodes = Array.from(heroCord.querySelectorAll('.road-node'));
+  const stepLinks = Array.from(heroSteps.querySelectorAll('li'));
   const layoutHeroCord = () => {
     const s = stage.getBoundingClientRect();
-    const actions = navbar.querySelector('.nav-actions').getBoundingClientRect();
     const cue = document.querySelector('.scroll-cue-cord').getBoundingClientRect();
     const label = document.querySelector('.cue-label').getBoundingClientRect();
-    const sx = actions.right - s.left - 24;
+    const copy = document.querySelector('.hero-subtitle').getBoundingClientRect();
+    const stacked = stackedLayout.matches;
+    const x = stacked ? s.width - 16 : s.width - 56; // the drop, in the right margin clear of the edge
     const sy = navbar.getBoundingClientRect().bottom - s.top;
     const ex = cue.left + cue.width / 2 - s.left;
     const ey = cue.top - s.top;
-    const dy = ey - sy;
-    let d;
-    if (stackedLayout.matches) {
-      // phones and portrait: the headline spans the width, so the line runs
-      // down the right margin and turns in beneath the copy
-      const x = s.width - 16; // clear of the edge, so the nodes show whole
-      d = `M${x} ${sy} L${x} ${ey - 70} C${x} ${ey - 10} ${ex + 70} ${ey} ${ex} ${ey}`;
-    } else {
-      // drops straight down beside the copy, then sweeps in beneath it to the cue
-      d = `M${sx} ${sy} C${sx} ${sy + dy * 0.95} ${ex + (sx - ex) * 0.5} ${ey} ${ex} ${ey}`;
-    }
+    // the drop ends level with the bottom of the copy, then the line turns in
+    // and comes down into the top of the mouse
+    const turn = Math.max(sy + 160, Math.min(ey - 70, copy.bottom - s.top));
+    const bend = Math.min(90, (ey - turn) * 0.9);
+    const d = `M${x} ${sy} L${x} ${turn} C${x} ${turn + bend} ${ex} ${ey - bend} ${ex} ${ey}`;
     // ...and on below the cue, down into the laptop waiting at the foot of the
     // screen (it ends behind the lid, which sits about this far below the cue)
     const tailTop = label.bottom - s.top + 16;
@@ -121,14 +136,44 @@ async function startScrollJourney() {
     heroCord.setAttribute('viewBox', `0 0 ${s.width} ${s.height}`);
     heroCord.querySelectorAll('.rope-base, .rope-twist, .road-line').forEach((path) => path.setAttribute('d', d));
     heroCord.querySelectorAll('.rope-tail, .road-tail').forEach((path) => path.setAttribute('d', tail));
-    const line = heroCord.querySelector('.road-line');
-    const mid = line.getPointAtLength(line.getTotalLength() * 0.58);
-    roadStart.setAttribute('cx', sx);
-    roadStart.setAttribute('cy', sy + 14);
-    if (stackedLayout.matches) roadStart.setAttribute('cx', s.width - 16);
-    roadMid.setAttribute('cx', mid.x);
-    roadMid.setAttribute('cy', mid.y);
+
+    // four stops spaced down the drop, each label sitting just left of its node
+    const top = sy + 44;
+    const gap = (turn - 24 - top) / (nodes.length - 1);
+    nodes.forEach((node, i) => {
+      const y = top + gap * i;
+      node.setAttribute('cx', x);
+      node.setAttribute('cy', y);
+      stepLinks[i].style.left = `${x - 20}px`;
+      stepLinks[i].style.top = `${y}px`;
+    });
+    // labels only where they clear the copy; otherwise the nodes stand alone
+    heroSteps.classList.remove('compact');
+    // (measured on the rendered lines of text, not their full-width boxes)
+    const lines = ['.hero-title', '.hero-subtitle'].flatMap((sel) => {
+      const walker = document.createTreeWalker(document.querySelector(sel), NodeFilter.SHOW_TEXT);
+      const rects = [];
+      const range = document.createRange();
+      while (walker.nextNode()) {
+        range.selectNodeContents(walker.currentNode);
+        rects.push(...range.getClientRects());
+      }
+      return rects;
+    });
+    const clashes = (a) => lines.some((b) => a.left < b.right + 24 && a.right > b.left - 24 && a.top < b.bottom + 12 && a.bottom > b.top - 12);
+    const tooTight = stacked || stepLinks.some((li) => clashes(li.getBoundingClientRect()));
+    heroSteps.classList.toggle('compact', tooTight);
   };
+
+  // A stop jumps to its part of the journey
+  heroSteps.querySelectorAll('a[data-beat]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      event.preventDefault();
+      const [start] = beatRange(Number(link.dataset.beat));
+      const p = start + BEAT_LENGTH * 0.35;
+      lenis.scrollTo(track.offsetTop + (track.offsetHeight - window.innerHeight) * p, { duration: 2.4 });
+    });
+  });
   layoutHeroCord();
   window.addEventListener('resize', layoutHeroCord);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutHeroCord);
@@ -159,7 +204,7 @@ async function startScrollJourney() {
     const idle = { left: edge, right: s.width - edge, top, bottom: s.height - gap };
     const step = stackedLayout.matches
       ? { left: gap, right: s.width - gap, top, bottom: list.bottom - s.top - capH - 28 }
-      : { left: Math.max(edge, cord.getBoundingClientRect().right - s.left + 40), right: list.right - s.left - capW - 48, top, bottom: s.height - gap };
+      : { left: edge, right: list.right - s.left - capW - 48, top, bottom: s.height - gap };
     laptopScene.setSafeAreas({ idle, step });
   };
   measureSafeAreas();
@@ -189,4 +234,41 @@ async function startScrollJourney() {
   if (import.meta.env.DEV) {
     window.__skillmantle = { laptopScene, overlay, ambientBg, lenis, ScrollTrigger, measureSafeAreas };
   }
+}
+
+/**
+ * Sections after the laptop rise into place as they reach the viewport. Each
+ * heading comes first, then its cards follow one after another. The classes
+ * are added here, so without JavaScript (or with reduced motion) everything
+ * is simply visible.
+ */
+function revealOnScroll() {
+  if (reducedMotion || !('IntersectionObserver' in window)) return;
+
+  const groups = [
+    ['.journey-track ~ .section .section-head'],
+    ['.adapt-grid > *', '.works-grid > *', '.stat-row > *', '.who-grid > *',
+      '.founder-grid > *', '.plans > .plan', '.faq-list > *', '.footer-grid > *'],
+  ];
+  const items = [];
+  groups.flat().forEach((sel) => {
+    document.querySelectorAll(sel).forEach((el, i) => {
+      el.classList.add('reveal');
+      el.style.setProperty('--reveal-i', String(Math.min(i, 6)));
+      items.push(el);
+    });
+  });
+  // Head parts stagger inside the heading itself
+  document.querySelectorAll('.section-head.reveal').forEach((head) => {
+    [...head.children].forEach((el, i) => el.style.setProperty('--reveal-i', String(i)));
+  });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-in');
+      io.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+  items.forEach((el) => io.observe(el));
 }

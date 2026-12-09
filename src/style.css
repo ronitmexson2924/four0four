@@ -22,6 +22,21 @@
   --action-border: #7F6EF5;
   --action-radius: 2px;
   --on-action: #FFFFFF;
+  /* section tints and icon colours (the SkillMantle themes set the site's own) */
+  --tint-violet: var(--silk-raised);
+  --tint-peach: var(--silk-raised);
+  --tint-butter: var(--silk-raised);
+  --tint-mint: var(--silk-raised);
+  --tint-lilac: var(--silk-raised);
+  --tint-green: var(--silk-raised);
+  --tint-orange: var(--silk-raised);
+  --tint-yellow: var(--silk-raised);
+  --ic-red: var(--accent);
+  --ic-violet: var(--accent);
+  --ic-green: var(--accent);
+  --ic-amber: var(--accent);
+  --ic-orange: var(--accent);
+  --ic-teal: var(--accent);
 }
 
 /* Black Silk: matte black cloth, gold cord (the default) */
@@ -201,6 +216,20 @@
    offset shadows, bold Inter, violet for the key phrase, purple buttons, and
    the citrus laptop from the reference video. (Structure: the studio family.) */
 [data-theme="studio"] {
+  --tint-violet: #E9E6FF;
+  --tint-peach: #FFE8D6;
+  --tint-butter: #FEFCE8;
+  --tint-mint: #B2ECD6;
+  --tint-lilac: #E1D5FF;
+  --tint-green: #C6F6D5;
+  --tint-orange: #FED7AA;
+  --tint-yellow: #FCEB82;
+  --ic-red: #B3261E;
+  --ic-violet: #5A42DC;
+  --ic-green: #047857;
+  --ic-amber: #D97706;
+  --ic-orange: #C2410C;
+  --ic-teal: #0F5E4F;
   --laptop-color: #F6D860;
   --laptop-keys: #2B2A33;
   --silk: #F6F3EC;
@@ -254,10 +283,23 @@
   --fan: none;
 }
 
-
 /* Lilac: the look from the first reference video. Warm grey studio, a lilac laptop
    with pastel keys, pastel cards outlined in ink, a navy pill button. */
 [data-theme="lilac"] {
+  --tint-violet: #E9E6FF;
+  --tint-peach: #FFE8D6;
+  --tint-butter: #FEFCE8;
+  --tint-mint: #B2ECD6;
+  --tint-lilac: #E1D5FF;
+  --tint-green: #C6F6D5;
+  --tint-orange: #FED7AA;
+  --tint-yellow: #FCEB82;
+  --ic-red: #B3261E;
+  --ic-violet: #5A42DC;
+  --ic-green: #047857;
+  --ic-amber: #D97706;
+  --ic-orange: #C2410C;
+  --ic-teal: #0F5E4F;
   --laptop-color: #B9A8E8;
   --laptop-keys: linear-gradient(90deg, #F2A65E 0 33%, #93D4A2 33% 66%, #F3D36E 66%);
   --silk: #E7E4DF;
@@ -836,116 +878,6 @@ summary:focus-visible {
   line-height: 1.65;
 }
 
-/* The gold cord: a stitched channel down the left edge, one stop per beat,
-   an extra stop the roadmap adds, and the toggle at "now" */
-.journey-cord {
-  --pull: 0;
-  position: absolute;
-  left: max(24px, 3vw);
-  top: 50%;
-  width: 18px;
-  height: 54vh;
-  transform: translateY(-50%);
-  z-index: 20;
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  pointer-events: none;
-}
-
-.journey-cord.visible {
-  opacity: 1;
-}
-
-.cord-channel {
-  position: absolute;
-  left: 50%;
-  top: -14px;
-  bottom: -14px;
-  border-left: 1px dashed var(--seam);
-}
-
-.cord-line {
-  position: absolute;
-  left: 50%;
-  top: -14px;
-  width: 3px;
-  margin-left: -1px;
-  height: calc(var(--pull) * (100% + 14px) + 14px);
-  background: var(--cord-v);
-  border-radius: 1px;
-}
-
-.cord-stop {
-  position: absolute;
-  left: 50%;
-  top: calc(var(--at) * 100%);
-  width: 7px;
-  height: 7px;
-  margin: -3.5px 0 0 -3px;
-  border-radius: 50%;
-  background: var(--silk);
-  border: 1px solid var(--slate);
-  transition: background-color 0.4s ease, border-color 0.4s ease;
-}
-
-.cord-stop.passed {
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.cord-stop.current {
-  border-color: var(--accent);
-}
-
-.cord-stop-added {
-  background: var(--accent);
-  border-color: var(--accent-light);
-  transform: scale(0);
-  transition: transform 0.7s var(--ease-out);
-}
-
-.cord-stop-added.shown {
-  transform: scale(1);
-}
-
-.cord-stop-added::after {
-  content: 'added';
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 0.6rem;
-  font-weight: 500;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--accent);
-}
-
-.cord-toggle {
-  position: absolute;
-  left: 50%;
-  top: calc(var(--pull) * 100%);
-  width: 10px;
-  height: 18px;
-  margin: -9px 0 0 -4.5px;
-  border-radius: 4px;
-  background: var(--barrel-bands), var(--barrel);
-  box-shadow: 0 2px 6px rgba(var(--shade), 0.6);
-}
-
-.cord-count {
-  position: absolute;
-  left: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  color: var(--heading);
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
 /* ==========================================================================
    Sections after the journey
    ========================================================================== */
@@ -1472,7 +1404,7 @@ summary:focus-visible {
    The studio family (Studio and Lilac themes): the same page, built the way
    the previous SkillMantle site and the reference video are. Bold
    sentence-case type, ink outlines with offset shadows, rounded cards; the
-   cords become plain ink lines and the journey cord becomes a ruler.
+   cords become plain ink lines.
    [data-family] sits on <html>, and on each preview in the theme page.
    ========================================================================== */
 [data-family="studio"] {
@@ -1634,9 +1566,111 @@ summary:focus-visible {
   animation-delay: 0.15s;
 }
 
+[data-family="studio"] .road-step {
+  fill: var(--surface);
+}
+
+[data-family="studio"] .road-step:nth-of-type(2) { animation-delay: 0.45s; }
+[data-family="studio"] .road-step:nth-of-type(3) { animation-delay: 0.75s; }
+
 [data-family="studio"] .road-mid {
   fill: var(--brand-yellow, #FFC83D);
-  animation-delay: 1.2s;
+  animation-delay: 1.05s;
+}
+
+/* The four stops: inked labels beside the line's nodes, each a link down to
+   its part of the journey. They arrive one by one as the line draws past. */
+.hero-steps {
+  display: none;
+}
+
+[data-family="studio"] .hero-steps {
+  display: block;
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+[data-family="studio"] .hero-steps li {
+  position: absolute;
+  transform: translate(-100%, -50%);
+  opacity: 0;
+  animation: step-in 0.6s var(--ease-out) forwards;
+}
+
+[data-family="studio"] .hero-steps li:nth-child(1) { animation-delay: 0.3s; }
+[data-family="studio"] .hero-steps li:nth-child(2) { animation-delay: 0.6s; }
+[data-family="studio"] .hero-steps li:nth-child(3) { animation-delay: 0.9s; }
+[data-family="studio"] .hero-steps li:nth-child(4) { animation-delay: 1.2s; }
+
+@keyframes step-in {
+  from { opacity: 0; transform: translate(calc(-100% + 10px), -50%); }
+  to { opacity: 1; transform: translate(-100%, -50%); }
+}
+
+[data-family="studio"] .hero-steps a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 13px 6px 7px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--heading);
+  background: var(--surface);
+  border: 2px solid var(--graphite);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 rgb(var(--shade));
+  pointer-events: auto;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.2s ease;
+}
+
+[data-family="studio"] .hero-steps a:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 rgb(var(--shade));
+}
+
+[data-family="studio"] .hero-steps a:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 rgb(var(--shade));
+}
+
+[data-family="studio"] .hero-steps a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* the step number in a small inked disc, coloured like its node */
+[data-family="studio"] .hs-num {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--heading);
+  background: var(--silk);
+  border: 2px solid var(--graphite);
+  border-radius: 50%;
+}
+
+[data-family="studio"] .hero-steps li:first-child .hs-num {
+  color: #FFFFFF;
+  background: var(--brand-red, #B3261E);
+}
+
+[data-family="studio"] .hero-steps li:last-child .hs-num {
+  background: var(--brand-yellow, #FFC83D);
+}
+
+/* where the labels would crowd the copy (and on phones) the nodes stand alone */
+[data-family="studio"] .hero-steps.compact {
+  display: none;
 }
 
 @keyframes road-draw {
@@ -1693,55 +1727,6 @@ summary:focus-visible {
   100% { transform: translateY(0); opacity: 0; }
 }
 
-/* Journey: the cord becomes a measuring ruler down the left edge */
-[data-family="studio"] .cord-channel {
-  border-left: 1px solid var(--seam);
-}
-
-[data-family="studio"] .cord-line {
-  width: 2px;
-  margin-left: -0.5px;
-}
-
-[data-family="studio"] .cord-stop {
-  width: 12px;
-  height: 2px;
-  margin: -1px 0 0 -5.5px;
-  border: 0;
-  border-radius: 0;
-  background: var(--slate);
-}
-
-[data-family="studio"] .cord-stop.passed,
-[data-family="studio"] .cord-stop.current {
-  background: var(--heading);
-}
-
-[data-family="studio"] .cord-stop-added {
-  width: 8px;
-  background: var(--accent);
-}
-
-[data-family="studio"] .cord-stop-added::after {
-  color: var(--accent);
-}
-
-[data-family="studio"] .cord-toggle {
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -5.5px;
-  border-radius: 50%;
-  background: var(--heading);
-  box-shadow: 0 0 0 3px var(--silk);
-}
-
-[data-family="studio"] .cord-count {
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
-  font-weight: 600;
-  color: var(--heading);
-}
-
 /* Sections: plain studio ground, hairline dividers */
 [data-family="studio"] .section,
 [data-family="studio"] .section-tint {
@@ -1774,8 +1759,6 @@ summary:focus-visible {
   box-shadow: var(--offset-lg);
 }
 
-[data-family="studio"] .who-item:nth-child(2) { background: var(--pastel-2); }
-[data-family="studio"] .who-item:nth-child(3) { background: var(--pastel-3); }
 
 [data-family="studio"] .who-item p {
   color: var(--text);
@@ -1915,11 +1898,6 @@ summary:focus-visible {
   --footer-bg: #13141A;
 }
 
-/* audience cards are plain paper, as on the site */
-[data-theme="studio"] .who-item:nth-child(n) {
-  background: var(--surface);
-}
-
 /* the navbar sits on cream with a 2px ink rule, as on the site */
 [data-theme="studio"] .navbar {
   background: var(--nav-bg);
@@ -2018,17 +1996,353 @@ summary:focus-visible {
   [data-family="studio"] .cta-card { padding: 56px 22px; }
 }
 
-@media (max-width: 768px), (max-aspect-ratio: 1/1) {
-  [data-family="studio"] .cord-stop { width: 2px; height: 12px; margin: -6px 0 0 -1px; }
-  [data-family="studio"] .cord-stop-added { height: 8px; margin-top: -4px; }
-  [data-family="studio"] .cord-channel { border-left: 0; border-top: 1px solid var(--seam); }
-  [data-family="studio"] .cord-line { width: calc(var(--pull) * (100% + 12px) + 12px); height: 2px; margin: -0.5px 0 0; }
-  [data-family="studio"] .cord-toggle { width: 12px; height: 12px; margin: -6px 0 0 -6px; background: var(--heading); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   [data-family="studio"] .btn-primary,
   [data-family="studio"] .btn-outline { transition: none; }
+}
+
+/* ==========================================================================
+   Sections after the journey, after skillmantle.com: how it adapts, how it
+   works, who it's for (with its stats), and the founders. Built from theme
+   tokens, so every theme dresses them; the SkillMantle themes ink them.
+   ========================================================================== */
+.section-head-center {
+  max-width: 940px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section-head-center p {
+  max-width: 62ch;
+}
+
+.section-head-center p {
+  margin-inline: auto;
+}
+
+/* the one emphasised phrase in a section title */
+.section-head h2 em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.tint-violet { --tint: var(--tint-violet); }
+.tint-peach { --tint: var(--tint-peach); }
+.tint-butter { --tint: var(--tint-butter); }
+.tint-mint { --tint: var(--tint-mint); }
+.tint-lilac { --tint: var(--tint-lilac); }
+.tint-green { --tint: var(--tint-green); }
+.tint-orange { --tint: var(--tint-orange); }
+.tint-yellow { --tint: var(--tint-yellow); }
+
+.ic-red { --ic: var(--ic-red); }
+.ic-violet { --ic: var(--ic-violet); }
+.ic-green { --ic: var(--ic-green); }
+.ic-amber { --ic: var(--ic-amber); }
+.ic-orange { --ic: var(--ic-orange); }
+.ic-teal { --ic: var(--ic-teal); }
+
+.tile {
+  position: relative;
+  padding: 30px 30px 32px;
+  background: var(--tint, var(--surface));
+  border: 1px solid var(--graphite);
+  outline: 1px dashed var(--seam-soft);
+  outline-offset: -8px;
+}
+
+.tile h3 {
+  margin-top: 18px;
+}
+
+.tile p {
+  margin-top: 10px;
+}
+
+/* on a coloured tile the copy takes the ink, not grey */
+.tile[class*="tint-"] p {
+  color: var(--heading);
+}
+
+.tile-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--ic, var(--accent));
+}
+
+.ic {
+  width: 26px;
+  height: 26px;
+}
+
+.tile-icon.solid {
+  color: var(--on-action);
+  background: var(--ic, var(--accent));
+  border: 1px solid var(--graphite);
+}
+
+/* How it adapts: five tiles, the first one wide */
+.adapt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.tile-wide {
+  grid-column: span 2;
+}
+
+/* How it works: four numbered steps */
+.works-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.work-num {
+  position: absolute;
+  top: 26px;
+  right: 30px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+/* Who it's for: three stats above the three situations */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+  margin: 0 0 28px;
+}
+
+.stat {
+  padding: 26px 20px 24px;
+  text-align: center;
+}
+
+.stat-value {
+  font-size: clamp(2.2rem, 3.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--sv, var(--heading));
+}
+
+.v-violet { --sv: var(--ic-violet); }
+.v-green { --sv: var(--ic-green); }
+.v-orange { --sv: var(--ic-orange); }
+
+.stat dd {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* Founders: cards that turn over */
+.founder-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.founder {
+  perspective: 1400px;
+}
+
+.founder-inner {
+  position: relative;
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s var(--ease-out);
+}
+
+.founder.flipped .founder-inner {
+  transform: rotateY(180deg);
+}
+
+.founder-face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 1px solid var(--graphite);
+}
+
+.founder-front {
+  align-items: center;
+  gap: 14px;
+  padding: 14px 14px 22px;
+  text-align: center;
+  background: var(--tint, var(--surface));
+}
+
+.founder-front img {
+  width: 100%;
+  aspect-ratio: 6 / 7;
+  object-fit: cover;
+  border: 1px solid var(--graphite);
+}
+
+.founder-front h3 + .founder-post {
+  margin-top: -8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.founder-back {
+  gap: 6px;
+  padding: 28px 26px 24px;
+  background: var(--surface);
+  transform: rotateY(180deg);
+}
+
+.founder-role {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.founder-focus {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+.founder-back blockquote {
+  margin: 12px 0 16px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.founder-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: auto;
+}
+
+.founder-links a,
+.founder-flip {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--heading);
+  background: var(--surface);
+  border: 1px solid var(--graphite);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.founder-unflip {
+  align-self: flex-start;
+  margin-top: 14px;
+}
+
+.founder-links a:focus-visible,
+.founder-flip:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Pricing: the recommended plan's tag */
+.plan-pro {
+  position: relative;
+}
+
+.plan-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 12px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--silk);
+  background: var(--accent);
+  border: 1px solid var(--graphite);
+}
+
+/* --- inked, in the SkillMantle themes --- */
+[data-family="studio"] .tile,
+[data-family="studio"] .founder-face {
+  border: 2px solid var(--graphite);
+  border-radius: var(--card-radius);
+  outline: 0;
+  box-shadow: var(--offset-lg);
+}
+
+[data-family="studio"] .who-item.tile {
+  background: var(--tint, var(--surface));
+}
+
+[data-family="studio"] .tile-icon.solid {
+  border: 2px solid var(--graphite);
+  border-radius: 12px;
+  box-shadow: 2px 2px 0 rgb(var(--shade));
+}
+
+[data-family="studio"] .founder-front img {
+  border: 2px solid var(--graphite);
+  border-radius: 12px;
+}
+
+[data-family="studio"] .founder-links a,
+[data-family="studio"] .founder-flip {
+  border: 2px solid var(--graphite);
+  border-radius: 999px;
+  box-shadow: 2px 2px 0 rgb(var(--shade));
+}
+
+[data-family="studio"] .founder-links a:hover,
+[data-family="studio"] .founder-flip:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 rgb(var(--shade));
+}
+
+[data-family="studio"] .plan-badge {
+  color: var(--heading);
+  background: var(--brand-yellow, var(--accent-light));
+  border: 2px solid var(--graphite);
+  border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+  .adapt-grid,
+  .works-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tile-wide {
+    grid-column: auto;
+  }
+
+  .founder-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+    margin-inline: auto;
+  }
+}
+
+/* pricing centres under its centred heading */
+#pricing .plans {
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .founder-inner,
+  .founder-links a,
+  .founder-flip { transition: none; }
 }
 
 /* ==========================================================================
@@ -2450,8 +2764,8 @@ summary:focus-visible {
   .footer-base { flex-direction: column; }
 }
 
-/* Phones and any portrait screen: the caption sits under the laptop and the
-   cord runs across the foot of the stage (keep in sync with stackedLayout in main.js) */
+/* Phones and any portrait screen: the caption sits under the laptop
+   (keep in sync with stackedLayout in main.js) */
 @media (max-width: 768px), (max-aspect-ratio: 1/1) {
   /* keep the copy clear of the hero cord running down the right margin */
   .hero {
@@ -2482,56 +2796,6 @@ summary:focus-visible {
     margin-top: 12px;
     font-size: 0.96rem;
   }
-
-  .journey-cord {
-    left: 50%;
-    top: auto;
-    bottom: 2.6vh;
-    width: min(70vw, 340px);
-    height: 18px;
-    transform: translateX(-50%);
-  }
-
-  .cord-channel {
-    left: -12px;
-    right: -12px;
-    top: 50%;
-    bottom: auto;
-    border-left: 0;
-    border-top: 1px dashed var(--seam);
-  }
-
-  .cord-line {
-    left: -12px;
-    top: 50%;
-    width: calc(var(--pull) * (100% + 12px) + 12px);
-    height: 3px;
-    margin: -1px 0 0;
-    background: var(--cord);
-  }
-
-  .cord-stop {
-    left: calc(var(--at) * 100%);
-    top: 50%;
-    margin: -3.5px 0 0 -3.5px;
-  }
-
-  .cord-stop-added::after {
-    content: none;
-  }
-
-  .cord-toggle {
-    left: calc(var(--pull) * 100%);
-    top: 50%;
-    width: 18px;
-    height: 10px;
-    margin: -5px 0 0 -9px;
-    background: linear-gradient(90deg, transparent 2px, var(--accent-band) 2px 3px, transparent 3px calc(100% - 3px), var(--accent-band) calc(100% - 3px) calc(100% - 2px), transparent calc(100% - 2px)), linear-gradient(180deg, var(--accent-edge) 0 1px, var(--accent) 1px calc(100% - 1px), var(--accent-edge) calc(100% - 1px));
-  }
-
-  .cord-count {
-    display: none;
-  }
 }
 
 /* ==========================================================================
@@ -2541,9 +2805,9 @@ summary:focus-visible {
 .static-journey .journey-stage { position: relative; height: auto; overflow: visible; }
 .static-journey .bg-canvas,
 .static-journey .laptop-layer,
-.static-journey .journey-cord,
 .static-journey .scroll-cue,
-.static-journey .hero-cord { display: none; }
+.static-journey .hero-cord,
+.static-journey .hero-steps { display: none !important; }
 
 .static-journey .hero {
   position: static;
@@ -2583,12 +2847,13 @@ summary:focus-visible {
   .btn,
   .pull::after,
   .nav-links a::after,
-  .faq-list summary::after,
-  .cord-stop-added { transition: none; }
+  .faq-list summary::after { transition: none; }
   .scroll-cue-cord::after { animation: none; }
   [data-family="studio"] .road-line { animation: none; stroke-dashoffset: 0; }
   [data-family="studio"] .road-tail { animation: none; opacity: 1; }
   [data-family="studio"] .road-node { animation: none; opacity: 1; }
+  [data-family="studio"] .hero-steps li { animation: none; opacity: 1; }
+  [data-family="studio"] .hero-steps a { transition: none; }
   .nav-actions,
   .navbar.at-hero .nav-actions { transition: none; }
 }
@@ -2596,4 +2861,50 @@ summary:focus-visible {
 /* Small phones: the mark alone carries the brand so the action fits beside it */
 @media (max-width: 370px) {
   .nav-actions .btn-ghost { display: none; }
+}
+
+/* ---------- Scroll reveal (sections after the laptop) ----------
+   main.js adds .reveal and an index; .is-in arrives as the element enters
+   the viewport. Individual translate/scale keep hover and badge transforms. */
+.reveal {
+  opacity: 0;
+  translate: 0 36px;
+  scale: 0.97;
+  transition:
+    opacity 0.7s var(--ease-out),
+    translate 0.9s var(--ease-out),
+    scale 0.9s var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * 90ms);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+
+/* Headings stay put; their lines rise one after another */
+.section-head.reveal {
+  opacity: 1;
+  translate: none;
+  scale: none;
+}
+
+.section-head.reveal > * {
+  opacity: 0;
+  translate: 0 22px;
+  transition:
+    opacity 0.7s var(--ease-out),
+    translate 0.8s var(--ease-out);
+  transition-delay: calc(var(--reveal-i, 0) * 120ms);
+}
+
+.section-head.reveal.is-in > * {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .section-head.reveal > * { opacity: 1; translate: none; scale: none; transition: none; }
 }

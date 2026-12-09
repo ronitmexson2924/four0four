@@ -35,10 +35,11 @@
       </a>
 
       <nav class="nav-links" aria-label="Sections">
-        <a href="#journey">How it works</a>
+        <a href="#how-it-adapts">How it adapts</a>
+        <a href="#how-it-works">How it works</a>
         <a href="#who">Who it's for</a>
+        <a href="#founders">Founders</a>
         <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
       </nav>
 
       <div class="nav-actions">
@@ -71,15 +72,24 @@
           <path class="road-line" pathLength="1" d=""></path>
           <path class="road-tail" pathLength="1" d=""></path>
           <circle class="road-node road-start" r="9"></circle>
+          <circle class="road-node road-step" r="8"></circle>
+          <circle class="road-node road-step" r="8"></circle>
           <circle class="road-node road-mid" r="9"></circle>
         </svg>
+
+        <!-- The four stops on the hero line: what the journey below shows, each a
+             link to its part of the journey (placed beside the line by main.js) -->
+        <ol class="hero-steps" id="heroSteps" aria-label="What you'll see">
+          <li><a href="#journey" data-beat="1"><span class="hs-num">01</span>Set your starting point</a></li>
+          <li><a href="#journey" data-beat="3"><span class="hs-num">02</span>Get your roadmap</a></li>
+          <li><a href="#journey" data-beat="5"><span class="hs-num">03</span>Learn and practise</a></li>
+          <li><a href="#journey" data-beat="8"><span class="hs-num">04</span>Adapts as you go</a></li>
+        </ol>
 
         <div class="laptop-layer">
           <canvas id="laptopCanvas" role="img" aria-label="A laptop showing SkillMantle, from sign-up to an adapted roadmap"></canvas>
         </div>
 
-        <!-- The gold cord: where you are in the nine beats (filled by JourneyOverlay) -->
-        <div class="journey-cord" id="journeyProgress" aria-hidden="true"></div>
 
         <!-- One caption per beat, in journey order (data-beat matches BEATS in src/journey.js) -->
         <ol class="journey-captions" id="journeyCaptions">
@@ -123,23 +133,101 @@
       </div>
     </section>
 
+    <!-- How it adapts -->
+    <section class="section" id="how-it-adapts">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <h2>How <em>SkillMantle</em> adapts in real time</h2>
+          <p>Most courses send everyone down the same path. SkillMantle's roadmap changes with you: it starts at your level and adds practice wherever a task turns out to be hard.</p>
+        </div>
+        <div class="adapt-grid">
+          <article class="tile tile-wide tint-violet">
+            <span class="tile-icon ic-violet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></svg></span>
+            <h3>Practice where you struggle</h3>
+            <p>When you rate a practice task as hard, or fail its tests and open hints, your roadmap adds a short task on the idea underneath (say, the array basics behind a sliding-window problem) before you move on.</p>
+          </article>
+          <article class="tile tint-peach">
+            <span class="tile-icon ic-orange"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span>
+            <h3>A start that fits you</h3>
+            <p>Setup asks your goal, language, deadline, level and weekly schedule. Beginners start at the foundations; if you know the basics, you start further along.</p>
+          </article>
+          <article class="tile tint-butter">
+            <span class="tile-icon ic-amber"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+            <h3>Your learning profile</h3>
+            <p>A short assessment describes how you learn best, such as theory first or learning by doing, and when a hint helps. Your dashboard shows it.</p>
+          </article>
+          <article class="tile">
+            <span class="tile-icon ic-green"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect width="6" height="10" x="16" y="12" rx="2"/></svg></span>
+            <h3>Three tracks, one language</h3>
+            <p>Programming basics, then OOP, then data structures &amp; algorithms, all in Python, Java, C++ or JavaScript, with quizzes and interactive visualisers in many lessons.</p>
+          </article>
+          <article class="tile tint-mint">
+            <span class="tile-icon ic-teal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg></span>
+            <h3>Learn alongside others</h3>
+            <p>Ask questions, share what you built and talk through problems in the community forum, with upvotes and comments.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section section-tint" id="how-it-works">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <h2>How <em>SkillMantle</em> works</h2>
+          <p>From initial assessment to continuous AI recalibration, discover how our 4-stage adaptive engine accelerates your path to software engineering mastery.</p>
+        </div>
+        <ol class="works-grid">
+          <li class="tile work-step">
+            <span class="work-num">01</span>
+            <span class="tile-icon solid ic-red"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/></svg></span>
+            <h3>Set your starting point</h3>
+            <p>Answer a few setup questions (goal, language, deadline, level and schedule) and a short assessment of how you like to learn.</p>
+          </li>
+          <li class="tile work-step">
+            <span class="work-num">02</span>
+            <span class="tile-icon solid ic-violet"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/><path d="M9 13a4.5 4.5 0 0 0 3-4"/><path d="M6.003 5.125A3 3 0 0 0 6.401 6.5"/><path d="M3.477 10.896a4 4 0 0 1 .585-.396"/><path d="M6 18a4 4 0 0 1-1.967-.516"/><path d="M12 13h4"/><path d="M12 18h6a2 2 0 0 1 2 2v1"/><path d="M12 8h8"/><path d="M16 8V5a2 2 0 0 1 2-2"/><circle cx="16" cy="13" r=".5"/><circle cx="18" cy="3" r=".5"/><circle cx="20" cy="21" r=".5"/><circle cx="20" cy="8" r=".5"/></svg></span>
+            <h3>Get your roadmap</h3>
+            <p>With Pro, you get a 4-week roadmap built from your assessment. Each week has a lesson to study, practice problems to solve and a short review, starting at your level.</p>
+          </li>
+          <li class="tile work-step">
+            <span class="work-num">03</span>
+            <span class="tile-icon solid ic-green"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h8"/><path d="M10 19v-3.96 3.15"/><path d="M7 19h5"/><rect width="6" height="10" x="16" y="12" rx="2"/></svg></span>
+            <h3>Learn and practise</h3>
+            <p>Study bite-size lessons, then solve problems in the browser editor against hidden tests. Pro learners can ask the AI tutor for a hint.</p>
+          </li>
+          <li class="tile work-step">
+            <span class="work-num">04</span>
+            <span class="tile-icon solid ic-amber"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg></span>
+            <h3>Adapts as you go</h3>
+            <p>Hard tasks add practice on the idea underneath. With Pro, the next 4-week phase is built from how the last one went.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- Who it's for -->
     <section class="section" id="who">
       <div class="container">
-        <div class="section-head">
-          <h2>Built for how you actually learn</h2>
+        <div class="section-head section-head-center">
+          <h2>Built for how you <em>actually learn</em></h2>
           <p>Whether you're switching careers, prepping for interviews, or levelling up on the job, SkillMantle shapes the path around your goal, not the other way around.</p>
         </div>
+        <dl class="stat-row">
+          <div class="tile stat"><dt class="stat-value v-violet">Free</dt><dd>To start, no card required</dd></div>
+          <div class="tile stat"><dt class="stat-value v-green">24/7</dt><dd>AI tutor availability</dd></div>
+          <div class="tile stat"><dt class="stat-value v-orange">Real-time</dt><dd>Roadmap recalibration</dd></div>
+        </dl>
         <div class="who-grid">
-          <article class="who-item">
+          <article class="tile who-item tint-lilac">
             <h3>Starting from scratch</h3>
             <p>Pick Python, Java, C++ or JavaScript. A short assessment places you, and your roadmap starts with the basics, one week at a time.</p>
           </article>
-          <article class="who-item">
+          <article class="tile who-item tint-green">
             <h3>Preparing for interviews</h3>
             <p>Work through data structures and algorithms with 400+ practice problems in a real editor. When a task is hard, your path adds easier practice before moving on.</p>
           </article>
-          <article class="who-item">
+          <article class="tile who-item tint-orange">
             <h3>Learning on your own</h3>
             <p>Always know what to do next: each week lists its lessons and problems. Pro adds an AI tutor for questions about your code and your roadmap.</p>
           </article>
@@ -147,44 +235,77 @@
       </div>
     </section>
 
-    <!-- Curriculum -->
-    <section class="section section-tint" id="curriculum">
-      <div class="container curriculum">
-        <div class="curriculum-copy">
-          <h2>Three tracks, one language</h2>
-          <p>Programming basics, then OOP, then data structures &amp; algorithms, all in the language you pick, with quizzes and interactive visualisers in many lessons.</p>
-
-          <ol class="track-path">
-            <li><span class="track-stop" aria-hidden="true"></span>Programming basics</li>
-            <li><span class="track-stop" aria-hidden="true"></span>Object-oriented programming</li>
-            <li><span class="track-stop" aria-hidden="true"></span>Data structures &amp; algorithms</li>
-          </ol>
-
-          <ul class="lang-list" aria-label="Languages">
-            <li>Python</li>
-            <li>Java</li>
-            <li>C++</li>
-            <li>JavaScript</li>
-          </ul>
-
-          <div class="community-note">
-            <h3>Learn alongside others</h3>
-            <p>Ask questions, share what you built and talk through problems in the community forum, with upvotes and comments.</p>
-          </div>
+    <!-- Founders -->
+    <section class="section section-tint" id="founders">
+      <div class="container">
+        <div class="section-head section-head-center">
+          <h2>Meet our <em>founders</em></h2>
+          <p>Tap a card to turn it over and meet the founder.</p>
         </div>
-
-        <figure class="product-shot">
-          <img src="/screens/beat-06-lesson.jpg" width="1600" height="1000" loading="lazy" decoding="async"
-               alt="A SkillMantle lesson on array traversal with an interactive two-pointer visualiser">
-        </figure>
+        <div class="founder-grid">
+          <article class="founder tint-yellow">
+            <div class="founder-inner">
+              <div class="founder-face founder-front">
+                <img src="https://skillmantle.com/founders/mit.webp" alt="Mit Kumar Raju Panchal" width="480" height="560" loading="lazy" decoding="async">
+                <h3>Mit Kumar Raju Panchal</h3>
+                <p class="founder-post">CEO</p>
+                <button type="button" class="founder-flip" aria-expanded="false">Meet Mit</button>
+              </div>
+              <div class="founder-face founder-back" inert>
+                <h3>Mit Kumar Raju Panchal</h3>
+                <p class="founder-role">CEO</p>
+                <p class="founder-focus">Vision &amp; Product Strategy</p>
+                <blockquote>I started SkillMantle because I was frustrated by how one-size-fits-all most learning platforms are. Every learner is different: their pace, their goals, their gaps. SkillMantle meets you where you are and adapts as you learn.</blockquote>
+                <p class="founder-links"><a href="https://www.linkedin.com/in/mit-kumar-raju-panchal-056540267/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/MitPanchal14" target="_blank" rel="noopener">GitHub</a></p>
+                <button type="button" class="founder-flip founder-unflip">Back to photo</button>
+              </div>
+            </div>
+          </article>
+          <article class="founder tint-lilac">
+            <div class="founder-inner">
+              <div class="founder-face founder-front">
+                <img src="https://skillmantle.com/founders/ronit-niece.webp" alt="Ronit Mexson" width="480" height="560" loading="lazy" decoding="async">
+                <h3>Ronit Mexson</h3>
+                <p class="founder-post">CTO</p>
+                <button type="button" class="founder-flip" aria-expanded="false">Meet Ronit</button>
+              </div>
+              <div class="founder-face founder-back" inert>
+                <h3>Ronit Mexson</h3>
+                <p class="founder-role">CTO</p>
+                <p class="founder-focus">AI Engine Architecture &amp; Infrastructure</p>
+                <blockquote>I build the technology behind SkillMantle's roadmaps, from the adaptive engine to the code editor. Every technical decision has one goal: make learning feel effortless.</blockquote>
+                <p class="founder-links"><a href="https://www.linkedin.com/in/ronit-mexson/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/ronitmexson2924" target="_blank" rel="noopener">GitHub</a><a href="https://ronitmexson.netlify.app/" target="_blank" rel="noopener">Portfolio</a></p>
+                <button type="button" class="founder-flip founder-unflip">Back to photo</button>
+              </div>
+            </div>
+          </article>
+          <article class="founder tint-mint">
+            <div class="founder-inner">
+              <div class="founder-face founder-front">
+                <img src="https://skillmantle.com/founders/garv.webp" alt="Garv Gupta" width="480" height="560" loading="lazy" decoding="async">
+                <h3>Garv Gupta</h3>
+                <p class="founder-post">COO</p>
+                <button type="button" class="founder-flip" aria-expanded="false">Meet Garv</button>
+              </div>
+              <div class="founder-face founder-back" inert>
+                <h3>Garv Gupta</h3>
+                <p class="founder-role">COO</p>
+                <p class="founder-focus">Operations &amp; Growth</p>
+                <blockquote>I make sure the platform runs smoothly, the community thrives, and our vision turns into real impact for learners, connecting our technology, our users and our mission.</blockquote>
+                <p class="founder-links"><a href="https://www.linkedin.com/in/garv-gupta-42ab85347/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/GarvGupta04" target="_blank" rel="noopener">GitHub</a><a href="https://garv-gupta-portfolio.onrender.com/" target="_blank" rel="noopener">Portfolio</a></p>
+                <button type="button" class="founder-flip founder-unflip">Back to photo</button>
+              </div>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
     <!-- Pricing -->
     <section class="section" id="pricing">
       <div class="container">
-        <div class="section-head">
-          <h2>Invest in your AI superpower</h2>
+        <div class="section-head section-head-center">
+          <h2>Invest in your <em>AI superpower</em></h2>
           <p>Start free with every lesson and the Practice Arena. Pro adds your personalised roadmap and the AI tutor.</p>
         </div>
 
@@ -203,6 +324,7 @@
           </article>
 
           <article class="plan plan-pro">
+            <span class="plan-badge">Most complete</span>
             <h3>SkillMantle Pro</h3>
             <p class="plan-price"><span class="amount">₹149</span> <span class="per">/ month</span></p>
             <p class="plan-desc">Full unlimited access to personalized AI learning, adaptive struggle detection, and priority tutor response.</p>
@@ -252,30 +374,6 @@
             <summary>How do I pay for Pro?</summary>
             <p>You pay through Razorpay on the same page, with any UPI app, a card, net banking or a wallet. Pro unlocks as soon as the payment is confirmed.</p>
           </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- Closing call to action -->
-    <section class="section section-cta" id="getStarted">
-      <div class="container">
-        <div class="cta-card">
-          <svg class="cta-fan" viewBox="0 0 900 420" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-            <g fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 6">
-              <path d="M450 0L-60 420"/><path d="M450 0L60 420"/><path d="M450 0L180 420"/><path d="M450 0L300 420"/>
-              <path d="M450 0L600 420"/><path d="M450 0L720 420"/><path d="M450 0L840 420"/><path d="M450 0L960 420"/>
-            </g>
-          </svg>
-          <h2>Start learning free today.</h2>
-          <p>Lessons and practice are free; the roadmap comes with Pro.</p>
-          <a href="https://skillmantle.com/login?mode=signup" class="btn btn-primary btn-lg">
-            Start Learning Free<span class="pull" aria-hidden="true"></span>
-          </a>
-          <ul class="checks">
-            <li>No credit card required</li>
-            <li>Free plan forever</li>
-            <li>Upgrade anytime</li>
-          </ul>
         </div>
       </div>
     </section>

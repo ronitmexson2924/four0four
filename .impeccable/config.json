@@ -51,6 +51,15 @@
         ],
         "createdAt": "2026-12-08T22:24:39.841Z",
         "reason": "user asked to match skillmantle.com: #F6F3EC is that site's own page background"
+      },
+      {
+        "rule": "icon-tile-stack",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-08T23:10:32.852Z",
+        "reason": "user asked to follow skillmantle.com: its How SkillMantle Works cards stack a coloured icon tile above each title"
       }
     ]
   }
